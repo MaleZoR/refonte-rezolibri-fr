@@ -1,3 +1,12 @@
 name = "refonte-rezolibri-fr"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-16"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "refonte-rezolibri-db"
+database_id = "4eb9c40c-02a3-4e53-abcb-ad7fabd90d0d"
+
+[[r2_buckets]]
+binding = "ASSETS_BUCKET"
+bucket_name = "refonte-rezolibri-assets"

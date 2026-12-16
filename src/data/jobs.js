@@ -40,20 +40,3 @@ export const reassuranceVisuals = [
   { title: 'Révélons votre potentiel', image: '/images/revelons-votre-potentiel-rezolibri.png' },
   { title: 'Un réseau solidaire', image: '/images/reassurance-candidat-solidaire.webp' },
 ]
-
-export const realJobs = [
-  { id: 1, title: 'Agent de sécurité H/F/X', location: 'Paris, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 2, title: 'Canalisateur H/F/X', location: '69720 Saint-Laurent-de-Mure, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 3, title: 'Agent de conditionnement H/F/X', location: '88230 Plainfaing, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 4, title: 'Conseiller-vendeur H/F/X', location: '88230 Plainfaing, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 5, title: 'Opérateur de production H/F/X', location: '88230 Plainfaing, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 6, title: 'Électricien H/F/X', location: '51100 Reims, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 7, title: 'Monteur câbleur armoire électrique H/F/X', location: 'France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 8, title: 'Conseiller-vendeur H/F/X', location: 'Paris, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 9, title: 'Peintre H/F/X', location: 'Carpiquet, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 10, title: 'Gardien H/F/X', location: 'Paris, France', contract: 'CDD', url: 'https://offres.rezolibri.fr/' },
-  { id: 11, title: 'Élagueur H/F/X', location: '93470 Coubron, France', contract: 'Saisonnier', url: 'https://offres.rezolibri.fr/' },
-  { id: 12, title: 'Élagueur grimpeur H/F/X', location: '93470 Coubron, France', contract: 'Saisonnier', url: 'https://offres.rezolibri.fr/' },
-  { id: 13, title: 'Manœuvre H/F/X', location: 'Toulouse, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-  { id: 14, title: 'Plombier chauffagiste H/F/X', location: 'Paris, France', contract: 'Intérim', url: 'https://offres.rezolibri.fr/' },
-]

@@ -10,6 +10,7 @@ import JoinNetworkView from '../views/JoinNetworkView.vue'
 import SendCvView from '../views/SendCvView.vue'
 import ContactView from '../views/ContactView.vue'
 import LegalView from '../views/LegalView.vue'
+import AdminView from '../views/AdminView.vue'
 
 const r = (path, name, component, title, description, props) => ({
   path,
@@ -33,6 +34,7 @@ const routes = [
   r('/envoyer-mon-cv', 'send-cv', SendCvView, 'Déposer mon CV | Rézolibri', 'Mettez toutes les chances de votre côté pour votre recherche d\'emploi avec Rézolibri.'),
   r('/contact', 'contact', ContactView, 'Nous contacter | Rézolibri', 'Contactez l\'équipe Rézolibri ou un manager de carrières près de chez vous.'),
   r('/mentions-legales', 'legal', LegalView, 'Mentions légales et RGPD | Rézolibri', 'Mentions légales, politique de confidentialité et gestion des cookies de SASU COLIBRI SOLUTION RH.'),
+  r('/admin', 'admin', AdminView, 'Back-Office Recruteurs | Rézolibri', 'Espace d\'administration des managers de carrières Rézolibri.'),
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 

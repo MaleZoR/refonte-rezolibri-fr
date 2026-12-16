@@ -1,0 +1,233 @@
+<script setup>
+import { reactive, ref, watch } from 'vue'
+import { X, UploadCloud } from 'lucide-vue-next'
+import { departments, expertiseDomains } from '../data/recruiters'
+
+const props = defineProps({
+  open: Boolean,
+  recruiter: { type: Object, default: null },
+})
+const emit = defineEmits(['close', 'saved'])
+
+const form = reactive({
+  id: '',
+  name: '',
+  zone: '',
+  predilection: '',
+  motto: '',
+  photo: '',
+  email: '',
+  phone: '',
+  linkedin: '',
+  sortOrder: 0,
+  active: true,
+  departments: [],
+  expertises: [],
+})
+
+const uploading = ref(false)
+const saving = ref(false)
+const error = ref('')
+
+watch(
+  () => [props.open, props.recruiter],
+  () => {
+    error.value = ''
+    const r = props.recruiter
+    form.id = r?.id || ''
+    form.name = r?.name || ''
+    form.zone = r?.zone || ''
+    form.predilection = r?.predilection || ''
+    form.motto = r?.motto || ''
+    form.photo = r?.photo || ''
+    form.email = r?.email || ''
+    form.phone = r?.phone || ''
+    form.linkedin = r?.linkedin || ''
+    form.sortOrder = r?.sortOrder ?? 0
+    form.active = r?.active ?? true
+    form.departments = [...(r?.departments || [])]
+    form.expertises = [...(r?.expertises || [])]
+  },
+  { immediate: true }
+)
+
+function toggleItem(list, val) {
+  const idx = list.indexOf(val)
+  if (idx === -1) list.push(val)
+  else list.splice(idx, 1)
+}
+
+async function handleUpload(e) {
+  const file = e.target.files?.[0]
+  if (!file) return
+  uploading.value = true
+  error.value = ''
+  try {
+    const fd = new FormData()
+    fd.append('file', file)
+    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'Upload échoué')
+    form.photo = data.url
+  } catch (err) {
+    error.value = err.message
+  } finally {
+    uploading.value = false
+  }
+}
+
+async function saveRecruiter() {
+  saving.value = true
+  error.value = ''
+  try {
+    const method = form.id ? 'PUT' : 'POST'
+    const res = await fetch('/api/admin/recruiters', {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form }),
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'Enregistrement impossible')
+    emit('saved')
+    emit('close')
+  } catch (err) {
+    error.value = err.message
+  } finally {
+    saving.value = false
+  }
+}
+</script>
+
+<template>
+  <div v-if="props.open" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        aria-label="Fermer"
+        class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center"
+        @click="emit('close')"
+      >
+        <X class="w-5 h-5" />
+      </button>
+
+      <h3 class="text-2xl font-extrabold text-brand-navy mb-6">
+        {{ form.id ? 'Modifier le manager de carrières' : 'Nouveau manager de carrières' }}
+      </h3>
+
+      <form class="space-y-5" @submit.prevent="saveRecruiter">
+        <div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-brand-soft/50 border border-brand-lavender/40">
+          <img
+            v-if="form.photo"
+            :src="form.photo"
+            alt="Aperçu portrait"
+            class="w-20 h-20 rounded-2xl object-cover bg-white border border-brand-lavender shrink-0"
+          />
+          <div v-else class="w-20 h-20 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+            Photo
+          </div>
+          <div class="flex-1 space-y-2 w-full">
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-navy text-white text-xs font-bold cursor-pointer hover:bg-brand-violet">
+              <UploadCloud class="w-4 h-4" />
+              <span>{{ uploading ? 'Upload vers R2...' : 'Importer une photo portrait' }}</span>
+              <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="handleUpload" />
+            </label>
+            <input
+              v-model="form.photo"
+              type="text"
+              placeholder="Ou URL image (/api/media/... ou /images/...)"
+              class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs slash-input"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom complet *</label>
+            <input v-model="form.name" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Zone géographique *</label>
+            <input v-model="form.zone" required type="text" placeholder="Ex : Maine-et-Loire, Loire-Atlantique" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prédilection</label>
+            <input v-model="form.predilection" type="text" placeholder="Ex : BTP, Second œuvre" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ordre d'affichage</label>
+            <input v-model.number="form.sortOrder" type="number" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2.5 text-sm font-bold text-brand-navy cursor-pointer">
+              <input v-model="form.active" type="checkbox" class="w-5 h-5 accent-brand-pink rounded" />
+              <span>Visible sur le site</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Devise / Accroche</label>
+          <input v-model="form.motto" type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail</label>
+            <input v-model="form.email" type="email" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone</label>
+            <input v-model="form.phone" type="tel" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">LinkedIn URL</label>
+            <input v-model="form.linkedin" type="url" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase text-slate-600 mb-2">Domaines d'expertise</p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              v-for="dom in expertiseDomains"
+              :key="dom"
+              type="button"
+              class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+              :class="form.expertises.includes(dom) ? 'bg-brand-navy text-white border-brand-navy' : 'bg-slate-50 text-slate-700 border-slate-300'"
+              @click="toggleItem(form.expertises, dom)"
+            >
+              {{ dom }}
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase text-slate-600 mb-2">Départements couverts</p>
+          <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+            <button
+              v-for="dept in departments"
+              :key="dept"
+              type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors"
+              :class="form.departments.includes(dept.slice(0, 2)) ? 'bg-brand-pink text-white border-brand-pink' : 'bg-white text-slate-700 border-slate-200'"
+              @click="toggleItem(form.departments, dept.slice(0, 2))"
+            >
+              {{ dept }}
+            </button>
+          </div>
+        </div>
+
+        <p v-if="error" class="text-sm font-bold text-red-600">{{ error }}</p>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" class="btn-secondary" @click="emit('close')">Annuler</button>
+          <button type="submit" :disabled="saving" class="btn-primary">
+            {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</template>

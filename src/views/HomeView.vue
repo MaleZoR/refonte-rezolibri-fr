@@ -1,13 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Search, MapPin, Briefcase, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
-import { candidatePillars, reassuranceVisuals, realJobs } from '../data/jobs'
-import { recruitersList } from '../data/recruiters'
+import { candidatePillars, reassuranceVisuals } from '../data/jobs'
 import { articlesList } from '../data/articles'
 
 const router = useRouter()
@@ -25,6 +24,46 @@ const heroQuery = ref('')
 const heroLocation = ref('')
 const jobFilterText = ref('')
 const jobFilterContract = ref('Tous')
+
+const recruiters = ref([])
+const loadingRecruiters = ref(true)
+const jobs = ref([])
+const jobsTotal = ref(0)
+const loadingJobs = ref(true)
+
+async function loadRecruiters() {
+  loadingRecruiters.value = true
+  try {
+    const res = await fetch('/api/recruiters')
+    const data = await res.json()
+    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+  } catch {
+    recruiters.value = []
+  } finally {
+    loadingRecruiters.value = false
+  }
+}
+
+async function loadJobs() {
+  loadingJobs.value = true
+  try {
+    const res = await fetch('/api/jobs?perPage=12')
+    const data = await res.json()
+    if (res.ok && data.ok) {
+      jobs.value = data.offers || []
+      jobsTotal.value = data.total || jobs.value.length
+    }
+  } catch {
+    jobs.value = []
+  } finally {
+    loadingJobs.value = false
+  }
+}
+
+onMounted(() => {
+  loadRecruiters()
+  loadJobs()
+})
 
 const karaokeLines = [
   'Parce que chaque parcours est unique,',
@@ -47,8 +86,10 @@ const stickerStyle = computed(() => {
 })
 
 const filteredJobs = computed(() => {
-  return realJobs.filter((job) => {
-    const matchContract = jobFilterContract.value === 'Tous' || job.contract === jobFilterContract.value
+  return jobs.value.filter((job) => {
+    const matchContract =
+      jobFilterContract.value === 'Tous' ||
+      job.contract.toLowerCase() === jobFilterContract.value.toLowerCase()
     const q = jobFilterText.value.trim().toLowerCase()
     const matchText = !q || job.title.toLowerCase().includes(q) || job.location.toLowerCase().includes(q)
     return matchContract && matchText
@@ -239,23 +280,37 @@ function slideTeam(dir) {
         </div>
 
         <div
+          v-if="loadingRecruiters"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"
+        >
+          <div v-for="n in 5" :key="n" class="h-56 rounded-3xl bg-slate-100 animate-pulse" />
+        </div>
+
+        <div
+          v-else
           ref="teamTrackRef"
           class="flex lg:grid lg:grid-cols-5 gap-5 overflow-x-auto lg:overflow-visible pb-4 snap-x snap-mandatory scroll-smooth"
         >
           <article
-            v-for="(rec, idx) in recruitersList"
+            v-for="(rec, idx) in recruiters"
             :key="rec.id"
-            class="min-w-[260px] lg:min-w-0 snap-start slash-card p-5 flex flex-col justify-between slash-reveal lg:odd:mt-0 lg:even:mt-10"
-            :data-delay="idx * 90"
+            class="min-w-[260px] lg:min-w-0 snap-start slash-card p-5 flex flex-col justify-between lg:odd:mt-0 lg:even:mt-10"
           >
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <img
+                  v-if="rec.photo"
                   :src="rec.photo"
                   :alt="rec.name"
                   class="w-14 h-14 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/50 shrink-0"
                   loading="lazy"
                 />
+                <div
+                  v-else
+                  class="w-14 h-14 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0"
+                >
+                  {{ rec.initials }}
+                </div>
                 <div>
                   <h3 class="font-extrabold text-brand-navy leading-snug">{{ rec.name }}</h3>
                   <p class="text-xs font-semibold text-brand-pink">{{ rec.zone }}</p>
@@ -304,9 +359,9 @@ function slideTeam(dir) {
           </div>
           <div class="slash-reveal" data-delay="120">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
-              +<span class="slash-counter" data-target="14">0</span>
+              +<span>{{ jobsTotal || 50 }}</span>
             </p>
-            <p class="mt-3 text-base font-bold text-slate-200">Opportunités d'emploi actives en intérim, CDD et saisonnier</p>
+            <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi synchronisées en temps réel avec Clicnwork</p>
           </div>
           <div class="slash-reveal" data-delay="240">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
@@ -420,14 +475,19 @@ function slideTeam(dir) {
               class="min-h-[48px] px-4 rounded-xl border border-slate-300 text-sm font-semibold bg-white slash-input"
             >
               <option value="Tous">Tous contrats</option>
-              <option value="Intérim">Intérim</option>
+              <option value="Interim">Intérim</option>
               <option value="CDD">CDD</option>
+              <option value="CDI">CDI</option>
               <option value="Saisonnier">Saisonnier</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div v-if="loadingJobs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div v-for="n in 6" :key="n" class="h-28 rounded-3xl bg-slate-100 animate-pulse" />
+        </div>
+
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <a
             v-for="job in filteredJobs"
             :key="job.id"

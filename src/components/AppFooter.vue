@@ -73,6 +73,7 @@ import { siteConfig } from '../data/siteConfig'
         <div class="flex items-center gap-5">
           <RouterLink to="/mentions-legales" class="hover:text-white">Mentions légales &amp; RGPD</RouterLink>
           <RouterLink to="/contact" class="hover:text-white">Contact</RouterLink>
+          <RouterLink to="/admin" class="hover:text-white opacity-75">Espace Admin</RouterLink>
         </div>
       </div>
     </div>

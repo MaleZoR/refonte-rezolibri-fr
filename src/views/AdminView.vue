@@ -1,0 +1,238 @@
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { Plus, Pencil, Trash2, LogOut, Eye, EyeOff, Lock } from 'lucide-vue-next'
+import AdminRecruiterForm from '../components/AdminRecruiterForm.vue'
+
+const authenticated = ref(false)
+const checking = ref(true)
+const password = ref('')
+const loginError = ref('')
+const loggingIn = ref(false)
+
+const recruiters = ref([])
+const loading = ref(false)
+const search = ref('')
+const modalOpen = ref(false)
+const editingRecruiter = ref(null)
+
+const filtered = computed(() => {
+  const q = search.value.trim().toLowerCase()
+  if (!q) return recruiters.value
+  return recruiters.value.filter(
+    (r) => r.name.toLowerCase().includes(q) || r.zone.toLowerCase().includes(q)
+  )
+})
+
+async function loadRecruiters() {
+  loading.value = true
+  try {
+    const res = await fetch('/api/admin/recruiters')
+    const data = await res.json()
+    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/admin/auth')
+    const data = await res.json()
+    authenticated.value = Boolean(data.authenticated)
+    if (authenticated.value) await loadRecruiters()
+  } finally {
+    checking.value = false
+  }
+})
+
+async function handleLogin() {
+  loginError.value = ''
+  loggingIn.value = true
+  try {
+    const res = await fetch('/api/admin/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: password.value }),
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'Connexion refusée')
+    authenticated.value = true
+    password.value = ''
+    await loadRecruiters()
+  } catch (e) {
+    loginError.value = e.message
+  } finally {
+    loggingIn.value = false
+  }
+}
+
+async function logout() {
+  await fetch('/api/admin/auth', { method: 'DELETE' })
+  authenticated.value = false
+  recruiters.value = []
+}
+
+function openCreate() {
+  editingRecruiter.value = null
+  modalOpen.value = true
+}
+
+function openEdit(rec) {
+  editingRecruiter.value = rec
+  modalOpen.value = true
+}
+
+async function toggleActive(rec) {
+  await fetch('/api/admin/recruiters', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...rec, active: !rec.active }),
+  })
+  await loadRecruiters()
+}
+
+async function removeRecruiter(rec) {
+  if (!window.confirm(`Supprimer définitivement ${rec.name} ?`)) return
+  await fetch(`/api/admin/recruiters?id=${encodeURIComponent(rec.id)}`, { method: 'DELETE' })
+  await loadRecruiters()
+}
+</script>
+
+<template>
+  <div class="min-h-screen bg-brand-cream pt-32 pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div v-if="checking" class="text-center py-20 text-slate-500 font-semibold">Vérification de session...</div>
+
+      <!-- CONNEXION -->
+      <div v-else-if="!authenticated" class="max-w-md mx-auto slash-card p-8 space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-lime flex items-center justify-center">
+            <Lock class="w-6 h-6" />
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold text-brand-navy">Back-Office Rézolibri</h1>
+            <p class="text-xs font-semibold text-slate-500">Gestion des managers de carrières — Espace Cassandre</p>
+          </div>
+        </div>
+
+        <form class="space-y-4" @submit.prevent="handleLogin">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mot de passe administrateur</label>
+            <input
+              v-model="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 slash-input"
+            />
+          </div>
+          <p v-if="loginError" class="text-sm font-bold text-red-600">{{ loginError }}</p>
+          <button type="submit" :disabled="loggingIn" class="btn-primary w-full justify-center">
+            {{ loggingIn ? 'Connexion...' : 'Accéder au back-office' }}
+          </button>
+        </form>
+      </div>
+
+      <!-- TABLEAU DE GESTION -->
+      <div v-else class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="section-tag mb-2">Back-office D1 + R2</span>
+            <h1 class="text-3xl font-extrabold text-brand-navy">Gestion des Managers de Carrières</h1>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="btn-primary" @click="openCreate">
+              <Plus class="w-4 h-4" />
+              <span>Nouveau manager</span>
+            </button>
+            <button type="button" class="btn-secondary" @click="logout">
+              <LogOut class="w-4 h-4" />
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <input
+            v-model="search"
+            type="text"
+            placeholder="Rechercher par nom ou zone..."
+            class="w-full sm:w-80 min-h-[46px] px-4 rounded-xl border border-slate-300 bg-white text-sm slash-input"
+          />
+          <span class="text-sm font-bold text-brand-navy">{{ filtered.length }} fiche(s)</span>
+        </div>
+
+        <div v-if="loading" class="text-center py-12 text-slate-500">Chargement depuis Cloudflare D1...</div>
+
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article
+            v-for="rec in filtered"
+            :key="rec.id"
+            class="slash-card p-5 flex items-center justify-between gap-4"
+            :class="{ 'opacity-60': !rec.active }"
+          >
+            <div class="flex items-center gap-4 min-w-0">
+              <img
+                v-if="rec.photo"
+                :src="rec.photo"
+                :alt="rec.name"
+                class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border border-brand-lavender shrink-0"
+              />
+              <div v-else class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+                {{ rec.name.slice(0, 2).toUpperCase() }}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 class="font-extrabold text-brand-navy truncate">{{ rec.name }}</h2>
+                  <span
+                    class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase"
+                    :class="rec.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'"
+                  >
+                    {{ rec.active ? 'Actif' : 'Masqué' }}
+                  </span>
+                </div>
+                <p class="text-xs font-semibold text-brand-pink truncate">{{ rec.zone }}</p>
+                <p class="text-xs text-slate-500 truncate">{{ rec.predilection || 'Multi-secteurs' }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                :title="rec.active ? 'Masquer' : 'Activer'"
+                class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-brand-soft text-brand-navy flex items-center justify-center"
+                @click="toggleActive(rec)"
+              >
+                <Eye v-if="rec.active" class="w-4 h-4" />
+                <EyeOff v-else class="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                title="Modifier"
+                class="w-10 h-10 rounded-xl bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center"
+                @click="openEdit(rec)"
+              >
+                <Pencil class="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                title="Supprimer"
+                class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
+                @click="removeRecruiter(rec)"
+              >
+                <Trash2 class="w-4 h-4" />
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <AdminRecruiterForm
+      :open="modalOpen"
+      :recruiter="editingRecruiter"
+      @close="modalOpen = false"
+      @saved="loadRecruiters"
+    />
+  </div>
+</template>
