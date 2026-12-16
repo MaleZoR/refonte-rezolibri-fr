@@ -16,6 +16,7 @@ const form = reactive({
   zone: '',
   predilection: '',
   motto: '',
+  bio: '',
   photo: '',
   email: '',
   phone: '',
@@ -40,6 +41,7 @@ watch(
     form.zone = r?.zone || ''
     form.predilection = r?.predilection || ''
     form.motto = r?.motto || ''
+    form.bio = r?.bio || ''
     form.photo = r?.photo || ''
     form.email = r?.email || ''
     form.phone = r?.phone || ''
@@ -171,6 +173,11 @@ async function saveRecruiter() {
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Devise / Accroche</label>
           <input v-model="form.motto" type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Bio / Présentation SEO &amp; GEO</label>
+          <textarea v-model="form.bio" rows="3" placeholder="Présentation détaillée pour sa page profil..." class="w-full p-3.5 rounded-xl border border-slate-300 slash-input text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">

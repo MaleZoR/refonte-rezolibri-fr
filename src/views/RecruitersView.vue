@@ -142,7 +142,7 @@ const filteredRecruiters = computed(() => {
               </blockquote>
             </div>
 
-            <RouterLink to="/contact" class="btn-primary w-full justify-center mt-6 text-sm">
+            <RouterLink :to="`/recruteurs/${rec.id}`" class="btn-primary w-full justify-center mt-6 text-sm">
               <span>Contacter {{ rec.name.split(' ')[0] }}</span>
               <ArrowRight class="w-4 h-4" />
             </RouterLink>

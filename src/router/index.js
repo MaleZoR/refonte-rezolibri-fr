@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import RecruitersView from '../views/RecruitersView.vue'
+import RecruiterDetailView from '../views/RecruiterDetailView.vue'
 import EnterpriseView from '../views/EnterpriseView.vue'
 import EnterpriseSolutionsView from '../views/EnterpriseSolutionsView.vue'
 import GuidesView from '../views/GuidesView.vue'
@@ -23,6 +24,7 @@ const r = (path, name, component, title, description, props) => ({
 const routes = [
   r('/', 'home', HomeView, 'Rézolibri : votre allié pour réussir votre recherche d\'emploi', 'Démarrez votre carrière avec Rézolibri, le réseau de recrutement et de managers de carrières locaux.'),
   r('/recruteurs', 'recruiters', RecruitersView, 'Localisez des recruteurs près de chez vous facilement | Rézolibri', 'Accédez à des fiches détaillées de managers de carrières locaux pour optimiser votre recherche d\'emploi.'),
+  r('/recruteurs/:id', 'recruiter-detail', RecruiterDetailView, 'Manager de carrières Rézolibri', 'Fiche détaillée et contact direct de votre manager de carrières Rézolibri.'),
   r('/espace-entreprises', 'enterprise', EnterpriseView, 'Des solutions RH innovantes pour les entreprises avec Rézolibri', 'Découvrez le géosourcing, l\'offsite, la CVthèque et la cantine des talents.'),
   r('/espace-entreprises-nos-solutions', 'enterprise-solutions', EnterpriseSolutionsView, 'Nos solutions RH : géosourcing, Off-Site, CVthèque | Rézolibri', 'Découvrez nos solutions innovantes pour optimiser votre recrutement de collaborateurs.'),
   r('/espace-candidat-guide-emploi', 'guides-candidat', GuidesView, 'Nos conseils et guides pour réussir votre recherche d\'emploi | Rézolibri', 'Conseils, guides et tutos sur la recherche d\'emploi et la reconversion.', { initialFilter: 'candidats' }),

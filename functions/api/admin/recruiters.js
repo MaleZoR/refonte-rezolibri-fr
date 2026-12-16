@@ -22,6 +22,7 @@ function parseRow(row) {
     predilection: row.predilection,
     expertises,
     motto: row.motto,
+    bio: row.bio || '',
     photo: row.photo,
     email: row.email,
     phone: row.phone,
@@ -54,8 +55,8 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString()
   const id = `${slugify(body.name) || 'manager'}-${Date.now().toString(36)}`
   await context.env.DB.prepare(
-    `INSERT INTO recruiters (id, name, zone, departments, predilection, expertises, motto, photo, email, phone, linkedin, active, sort_order, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO recruiters (id, name, zone, departments, predilection, expertises, motto, bio, photo, email, phone, linkedin, active, sort_order, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   )
     .bind(
       id,
@@ -65,6 +66,7 @@ export async function onRequestPost(context) {
       String(body.predilection || '').trim(),
       JSON.stringify(Array.isArray(body.expertises) ? body.expertises : []),
       String(body.motto || '').trim(),
+      String(body.bio || '').trim(),
       String(body.photo || '').trim(),
       String(body.email || '').trim(),
       String(body.phone || '').trim(),
@@ -91,7 +93,7 @@ export async function onRequestPut(context) {
   const now = new Date().toISOString()
   await context.env.DB.prepare(
     `UPDATE recruiters
-     SET name = ?, zone = ?, departments = ?, predilection = ?, expertises = ?, motto = ?, photo = ?, email = ?, phone = ?, linkedin = ?, active = ?, sort_order = ?, updated_at = ?
+     SET name = ?, zone = ?, departments = ?, predilection = ?, expertises = ?, motto = ?, bio = ?, photo = ?, email = ?, phone = ?, linkedin = ?, active = ?, sort_order = ?, updated_at = ?
      WHERE id = ?`
   )
     .bind(
@@ -101,6 +103,7 @@ export async function onRequestPut(context) {
       String(body.predilection || '').trim(),
       JSON.stringify(Array.isArray(body.expertises) ? body.expertises : []),
       String(body.motto || '').trim(),
+      String(body.bio || '').trim(),
       String(body.photo || '').trim(),
       String(body.email || '').trim(),
       String(body.phone || '').trim(),

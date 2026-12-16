@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://refonte-rezolibri-fr.pages.dev/sitemap.xml

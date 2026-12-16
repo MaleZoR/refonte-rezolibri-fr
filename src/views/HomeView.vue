@@ -329,7 +329,7 @@ function slideTeam(dir) {
               <p class="text-xs italic text-slate-600 leading-relaxed">"{{ rec.motto }}"</p>
             </div>
             <RouterLink
-              to="/recruteurs"
+              :to="`/recruteurs/${rec.id}`"
               class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-royal hover:text-brand-pink"
             >
               <span>Consulter sa fiche</span>

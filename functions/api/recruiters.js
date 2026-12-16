@@ -19,6 +19,7 @@ function mapRecruiter(row) {
     predilection: row.predilection,
     expertises,
     motto: row.motto,
+    bio: row.bio || '',
     photo: row.photo,
     email: row.email,
     phone: row.phone,
