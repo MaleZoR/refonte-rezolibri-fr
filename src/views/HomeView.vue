@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { Search, MapPin, Briefcase, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
+import RzSelect from '../components/ui/RzSelect.vue'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
 import { candidatePillars, reassuranceVisuals } from '../data/jobs'
@@ -23,7 +24,7 @@ const searchTab = ref('job')
 const heroQuery = ref('')
 const heroLocation = ref('')
 const jobFilterText = ref('')
-const jobFilterContract = ref('Tous')
+const jobFilterContract = ref('')
 
 const recruiters = ref([])
 const loadingRecruiters = ref(true)
@@ -85,10 +86,17 @@ const stickerStyle = computed(() => {
   return { transform: `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)` }
 })
 
+const contractOptions = [
+  { label: 'Intérim', value: 'Interim' },
+  { label: 'CDD', value: 'CDD' },
+  { label: 'CDI', value: 'CDI' },
+  { label: 'Saisonnier', value: 'Saisonnier' },
+]
+
 const filteredJobs = computed(() => {
   return jobs.value.filter((job) => {
     const matchContract =
-      jobFilterContract.value === 'Tous' ||
+      !jobFilterContract.value ||
       job.contract.toLowerCase() === jobFilterContract.value.toLowerCase()
     const q = jobFilterText.value.trim().toLowerCase()
     const matchText = !q || job.title.toLowerCase().includes(q) || job.location.toLowerCase().includes(q)
@@ -462,24 +470,21 @@ function slideTeam(dir) {
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Trouver votre job</h2>
           </div>
-          <div class="flex flex-wrap gap-2.5">
+          <div class="flex flex-wrap gap-2.5 items-center">
             <input
               v-model="jobFilterText"
               type="text"
               placeholder="Filtrer par poste ou ville..."
-              class="min-h-[48px] px-4 rounded-xl border border-slate-300 text-sm slash-input"
+              class="min-h-[48px] px-4 rounded-xl border-2 border-brand-lavender/50 text-sm slash-input"
             />
-            <select
-              v-model="jobFilterContract"
-              aria-label="Filtrer par contrat"
-              class="min-h-[48px] px-4 rounded-xl border border-slate-300 text-sm font-semibold bg-white slash-input"
-            >
-              <option value="Tous">Tous contrats</option>
-              <option value="Interim">Intérim</option>
-              <option value="CDD">CDD</option>
-              <option value="CDI">CDI</option>
-              <option value="Saisonnier">Saisonnier</option>
-            </select>
+            <div class="w-48">
+              <RzSelect
+                v-model="jobFilterContract"
+                :options="contractOptions"
+                placeholder="Tous contrats"
+                aria-label="Filtrer par contrat"
+              />
+            </div>
           </div>
         </div>
 

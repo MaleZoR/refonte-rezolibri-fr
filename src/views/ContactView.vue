@@ -1,7 +1,16 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { Phone, Mail, MapPin, CheckCircle2 } from 'lucide-vue-next'
+import RzSelect from '../components/ui/RzSelect.vue'
+import RzCheckbox from '../components/ui/RzCheckbox.vue'
 import { siteConfig } from '../data/siteConfig'
+
+const subjectOptions = [
+  'Je suis un candidat',
+  'Je suis une entreprise',
+  'Je veux devenir manager de carrières',
+  'Autre demande',
+]
 
 const form = reactive({
   prenom: '',
@@ -114,12 +123,7 @@ async function handleSubmit() {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Sujet *</label>
-                <select v-model="form.sujet" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white">
-                  <option>Je suis un candidat</option>
-                  <option>Je suis une entreprise</option>
-                  <option>Je veux devenir manager de carrières</option>
-                  <option>Autre demande</option>
-                </select>
+                <RzSelect v-model="form.sujet" :options="subjectOptions" placeholder="" aria-label="Sujet" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Localisation *</label>
@@ -132,10 +136,9 @@ async function handleSubmit() {
               <textarea v-model="form.message" required rows="4" class="w-full p-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
             </div>
 
-            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
-              <input v-model="form.rgpd" type="checkbox" class="mt-0.5 accent-brand-royal" />
-              <span>J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *</span>
-            </label>
+            <RzCheckbox v-model="form.rgpd">
+              J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *
+            </RzCheckbox>
 
             <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
             <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">

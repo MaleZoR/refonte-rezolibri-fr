@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { UploadCloud, CheckCircle2 } from 'lucide-vue-next'
+import RzCheckbox from '../components/ui/RzCheckbox.vue'
 
 const form = reactive({
   prenom: '',
@@ -117,10 +118,11 @@ async function handleSubmit() {
               </label>
             </div>
 
-            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-2">
-              <input v-model="form.rgpd" type="checkbox" class="mt-0.5 accent-brand-royal" />
-              <span>J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *</span>
-            </label>
+            <div class="pt-2">
+              <RzCheckbox v-model="form.rgpd">
+                J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *
+              </RzCheckbox>
+            </div>
 
             <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
             <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">

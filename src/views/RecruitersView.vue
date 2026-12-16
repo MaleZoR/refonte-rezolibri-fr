@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { MapPin, CheckCircle2, ArrowRight, Search } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
+import RzSelect from '../components/ui/RzSelect.vue'
 import { departments, expertiseDomains, recruiterReasons } from '../data/recruiters'
 
 const route = useRoute()
@@ -66,22 +67,20 @@ const filteredRecruiters = computed(() => {
               class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
             />
           </div>
-          <select
+          <RzSelect
             v-model="selectedDept"
+            :options="departments"
+            placeholder="Tous les départements (25)"
+            searchable
             aria-label="Filtrer par département"
-            class="min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold slash-input"
-          >
-            <option value="">Tous les départements (25)</option>
-            <option v-for="dept in departments" :key="dept" :value="dept">{{ dept }}</option>
-          </select>
-          <select
+          />
+          <RzSelect
             v-model="selectedDomain"
+            :options="expertiseDomains"
+            placeholder="Tous les domaines d'expertise"
+            searchable
             aria-label="Filtrer par domaine d'expertise"
-            class="min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold slash-input"
-          >
-            <option value="">Tous les domaines d'expertise</option>
-            <option v-for="dom in expertiseDomains" :key="dom" :value="dom">{{ dom }}</option>
-          </select>
+          />
         </div>
       </div>
     </section>

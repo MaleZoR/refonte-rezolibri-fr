@@ -1,6 +1,11 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { CheckCircle2 } from 'lucide-vue-next'
+import RzSelect from '../components/ui/RzSelect.vue'
+import RzCheckbox from '../components/ui/RzCheckbox.vue'
+
+const expOptions = ['Aucune', '0-2 ans', '2-5 ans', '5 ans et +']
+const yesNoOptions = ['Oui', 'Non']
 
 const form = reactive({
   nom: '',
@@ -116,45 +121,30 @@ async function handleSubmit() {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Expérience Recrutement *</label>
-                <select v-model="form.expRecrutement" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white">
-                  <option>Aucune</option>
-                  <option>0-2 ans</option>
-                  <option>2-5 ans</option>
-                  <option>5 ans et +</option>
-                </select>
+                <RzSelect v-model="form.expRecrutement" :options="expOptions" placeholder="" aria-label="Expérience Recrutement" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Expérience Développement commercial *</label>
-                <select v-model="form.expCommercial" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white">
-                  <option>Aucune</option>
-                  <option>0-2 ans</option>
-                  <option>2-5 ans</option>
-                  <option>5 ans et +</option>
-                </select>
+                <RzSelect v-model="form.expCommercial" :options="expOptions" placeholder="" aria-label="Expérience Développement commercial" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Travail hybride (distance + site) ? *</label>
-                <select v-model="form.hybride" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white">
-                  <option>Oui</option>
-                  <option>Non</option>
-                </select>
+                <RzSelect v-model="form.hybride" :options="yesNoOptions" placeholder="" aria-label="Travail hybride" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Envisagez-vous de devenir entrepreneur(e) ? *</label>
-                <select v-model="form.entrepreneur" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-white">
-                  <option>Oui</option>
-                  <option>Non</option>
-                </select>
+                <RzSelect v-model="form.entrepreneur" :options="yesNoOptions" placeholder="" aria-label="Entrepreneur" />
               </div>
             </div>
 
-            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-2">
-              <input v-model="form.rgpd" type="checkbox" class="mt-0.5 accent-brand-royal" />
-              <span>J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *</span>
-            </label>
+            <div class="pt-2">
+              <RzCheckbox v-model="form.rgpd">
+                J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *
+              </RzCheckbox>
+            </div>
 
             <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
             <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">

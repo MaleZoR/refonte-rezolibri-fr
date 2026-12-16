@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { ExternalLink, Calculator } from 'lucide-vue-next'
+import RzCheckbox from './ui/RzCheckbox.vue'
 import { siteConfig } from '../data/siteConfig'
 
 const etpCount = ref(8)
@@ -52,13 +53,14 @@ const estimatedNetMonthly = computed(() => Math.round(estimatedMonthlyRevenue.va
             :max="maxEtp"
             step="1"
             :style="{ background: sliderFill }"
-            class="w-full appearance-none h-2.5 rounded-full cursor-pointer accent-brand-pink"
+            class="rz-range w-full h-2.5 rounded-full cursor-pointer"
             aria-label="Curseur ETP par mois"
           />
-          <label class="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-700 cursor-pointer pt-1">
-            <input v-model="isAcre" type="checkbox" class="w-4 h-4 accent-brand-pink rounded" />
-            <span>Je bénéficie de l'ACRE (cotisations réduites la 1re année)</span>
-          </label>
+          <div class="pt-1">
+            <RzCheckbox v-model="isAcre">
+              Je bénéficie de l'ACRE (cotisations réduites la 1re année)
+            </RzCheckbox>
+          </div>
         </div>
       </div>
 

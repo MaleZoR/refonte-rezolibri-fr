@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { Plus, Pencil, Trash2, LogOut, Eye, EyeOff, Lock } from 'lucide-vue-next'
 import AdminRecruiterForm from '../components/AdminRecruiterForm.vue'
+import RzConfirmModal from '../components/ui/RzConfirmModal.vue'
 
 const authenticated = ref(false)
 const checking = ref(true)
@@ -14,6 +15,7 @@ const loading = ref(false)
 const search = ref('')
 const modalOpen = ref(false)
 const editingRecruiter = ref(null)
+const pendingDelete = ref(null)
 
 const filtered = computed(() => {
   const q = search.value.trim().toLowerCase()
@@ -91,9 +93,15 @@ async function toggleActive(rec) {
   await loadRecruiters()
 }
 
-async function removeRecruiter(rec) {
-  if (!window.confirm(`Supprimer définitivement ${rec.name} ?`)) return
-  await fetch(`/api/admin/recruiters?id=${encodeURIComponent(rec.id)}`, { method: 'DELETE' })
+function askDeleteRecruiter(rec) {
+  pendingDelete.value = rec
+}
+
+async function confirmDeleteRecruiter() {
+  if (!pendingDelete.value) return
+  const id = pendingDelete.value.id
+  pendingDelete.value = null
+  await fetch(`/api/admin/recruiters?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
   await loadRecruiters()
 }
 </script>
@@ -218,7 +226,7 @@ async function removeRecruiter(rec) {
                 type="button"
                 title="Supprimer"
                 class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
-                @click="removeRecruiter(rec)"
+                @click="askDeleteRecruiter(rec)"
               >
                 <Trash2 class="w-4 h-4" />
               </button>
@@ -233,6 +241,15 @@ async function removeRecruiter(rec) {
       :recruiter="editingRecruiter"
       @close="modalOpen = false"
       @saved="loadRecruiters"
+    />
+
+    <RzConfirmModal
+      :open="Boolean(pendingDelete)"
+      title="Supprimer ce manager ?"
+      :message="`Voulez-vous vraiment supprimer définitivement ${pendingDelete?.name || ''} ?`"
+      confirm-label="Supprimer"
+      @cancel="pendingDelete = null"
+      @confirm="confirmDeleteRecruiter"
     />
   </div>
 </template>

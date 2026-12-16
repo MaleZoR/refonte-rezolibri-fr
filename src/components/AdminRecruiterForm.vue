@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref, watch } from 'vue'
 import { X, UploadCloud } from 'lucide-vue-next'
+import RzCheckbox from './ui/RzCheckbox.vue'
 import { departments, expertiseDomains } from '../data/recruiters'
 
 const props = defineProps({
@@ -161,10 +162,9 @@ async function saveRecruiter() {
             <input v-model.number="form.sortOrder" type="number" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
           </div>
           <div class="flex items-end pb-2">
-            <label class="inline-flex items-center gap-2.5 text-sm font-bold text-brand-navy cursor-pointer">
-              <input v-model="form.active" type="checkbox" class="w-5 h-5 accent-brand-pink rounded" />
-              <span>Visible sur le site</span>
-            </label>
+            <RzCheckbox v-model="form.active" variant="switch">
+              <span class="font-bold text-brand-navy">Visible sur le site</span>
+            </RzCheckbox>
           </div>
         </div>
 

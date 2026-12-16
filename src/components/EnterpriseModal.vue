@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { X, CheckCircle2 } from 'lucide-vue-next'
+import RzCheckbox from './ui/RzCheckbox.vue'
 
 const props = defineProps({
   open: Boolean,
@@ -97,10 +98,9 @@ async function submitForm() {
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre demande *</label>
           <textarea v-model="form.message" required rows="3" class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
         </div>
-        <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
-          <input v-model="form.rgpd" type="checkbox" class="mt-0.5 accent-brand-royal" />
-          <span>J'accepte que mes données soient traitées par COLIBRI SOLUTION RH dans le cadre de ma demande (RGPD). *</span>
-        </label>
+        <RzCheckbox v-model="form.rgpd">
+          J'accepte que mes données soient traitées par COLIBRI SOLUTION RH dans le cadre de ma demande (RGPD). *
+        </RzCheckbox>
         <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
         <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">
           {{ loading ? 'Envoi en cours...' : 'Envoyer ma demande' }}
