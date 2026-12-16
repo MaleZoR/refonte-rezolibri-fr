@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-vue-next'
 import IncomeSimulator from '../components/IncomeSimulator.vue'
 import FaqTabs from '../components/FaqTabs.vue'
+import HighlightWord from '../components/HighlightWord.vue'
 import { useRevealOnScroll } from '../composables/useScrollEffects'
 import { recruiterCorePillars, recruiterAdvantageCards } from '../data/recruiterProgram'
 
@@ -20,7 +21,7 @@ useRevealOnScroll(pageRef)
             Espace Recruteurs Indépendants
           </span>
           <h1 class="hero-line-enter hero-delay-1 text-4xl sm:text-5xl font-extrabold leading-tight">
-            Recrutez autrement <span class="font-display text-brand-lime">avec Rézolibri</span>
+            Recrutez <HighlightWord variant="stabilo" tone="lime">autrement</HighlightWord> avec Rézolibri
           </h1>
           <p class="hero-line-enter hero-delay-2 text-base sm:text-lg text-slate-100/90 leading-relaxed max-w-2xl">
             Liberté, accompagnement, succès : rejoignez Rézolibri et dynamisez votre carrière en devenant manager de carrières, avec un réseau solidaire et des outils performants.
@@ -67,7 +68,9 @@ useRevealOnScroll(pageRef)
           <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-brand-lime text-xs font-extrabold uppercase tracking-wider mb-3">
             Pourquoi nous rejoindre
           </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold">Les avantages de Rézolibri</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold">
+            Les <HighlightWord variant="wing" tone="lime">avantages</HighlightWord> de Rézolibri
+          </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

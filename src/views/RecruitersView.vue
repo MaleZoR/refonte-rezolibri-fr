@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { MapPin, CheckCircle2, ArrowRight, Search } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
+import HighlightWord from '../components/HighlightWord.vue'
 import { departments, expertiseDomains, recruitersList, recruiterReasons } from '../data/recruiters'
 
 const route = useRoute()
@@ -34,7 +35,7 @@ const filteredRecruiters = computed(() => {
           Annuaire Rézolibri
         </span>
         <h1 class="text-3xl sm:text-5xl font-extrabold max-w-3xl leading-tight">
-          Trouvez votre manager de carrière Rézolibri
+          Trouvez votre <HighlightWord variant="stabilo" tone="pink">manager de carrière</HighlightWord> Rézolibri
         </h1>
         <p class="mt-4 text-slate-100/90 max-w-2xl text-base sm:text-lg">
           Accédez aux fiches détaillées de nos recruteurs indépendants locaux pour optimiser votre recherche d'emploi ou vos recrutements.

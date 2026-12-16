@@ -106,4 +106,36 @@
     color: transparent;
     -webkit-text-fill-color: transparent;
   }
+
+  .hw-stabilo-bg {
+    transform: skewX(-6deg) rotate(-1.5deg) scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .is-drawn .hw-stabilo-bg {
+    transform: skewX(-6deg) rotate(-1.5deg) scaleX(1);
+  }
+
+  .hw-wing-path {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .is-drawn .hw-wing-path {
+    stroke-dashoffset: 0;
+  }
+
+  .hw-wing-spark {
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: center;
+    transition: opacity 0.35s ease 0.75s, transform 0.35s ease 0.75s;
+  }
+
+  .is-drawn .hw-wing-spark {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

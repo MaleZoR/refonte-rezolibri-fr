@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { Building2, ArrowRight, CheckCircle2 } from 'lucide-vue-next'
 import EnterpriseModal from '../components/EnterpriseModal.vue'
+import HighlightWord from '../components/HighlightWord.vue'
 import { enterpriseSectors, enterpriseSolutions } from '../data/solutions'
 import { articlesList } from '../data/articles'
 
@@ -19,7 +20,7 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
             Espace Entreprises
           </span>
           <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
-            Trouvez les talents <span class="font-display text-brand-lime">qui feront grandir votre entreprise</span>
+            Trouvez les <HighlightWord variant="stabilo" tone="lime">talents</HighlightWord> qui feront grandir votre entreprise
           </h1>
           <p class="text-base sm:text-lg text-slate-100/90 leading-relaxed">
             Parce que chaque besoin est unique, nous vous aidons à recruter les bons profils, simplement et efficacement. Un accompagnement humain et flexible pour construire une équipe performante et engagée !
@@ -71,7 +72,9 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="section-tag mb-3">Sur-mesure</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Des solutions qui font la différence</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
+              Des solutions qui font la <HighlightWord variant="wing" tone="pink">différence</HighlightWord>
+            </h2>
           </div>
           <RouterLink to="/espace-entreprises-nos-solutions" class="btn-secondary shrink-0">
             Voir le détail des 4 solutions

@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Search, MapPin, Briefcase, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
+import HighlightWord from '../components/HighlightWord.vue'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
 import { candidatePillars, reassuranceVisuals, realJobs } from '../data/jobs'
@@ -88,9 +89,9 @@ function slideTeam(dir) {
               <Sparkles class="w-4 h-4 text-brand-pink" />
               Votre réseau de recrutement humain &amp; local
             </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
-              <span class="block hero-line-enter hero-delay-1">Révélez votre potentiel,</span>
-              <span class="block hero-line-enter hero-delay-2 font-display text-brand-pink">boostez votre avenir pro</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight">
+              <span class="block hero-line-enter hero-delay-1">Révélez votre <HighlightWord variant="stabilo" tone="pink">potentiel</HighlightWord>,</span>
+              <span class="block hero-line-enter hero-delay-2 mt-1">boostez votre avenir pro</span>
             </h1>
             <p class="hero-line-enter hero-delay-3 text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
               Parce que chaque parcours est unique, nous vous accompagnons à trouver l'opportunité qui vous correspond. Un accompagnement humain et personnalisé pour donner un nouvel élan à votre carrière !
@@ -211,7 +212,7 @@ function slideTeam(dir) {
               Proximité &amp; terrain
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-              Vos managers de carrières <span class="font-display text-brand-pink">locaux</span>
+              Vos managers de carrières <HighlightWord variant="wing" tone="pink">locaux</HighlightWord>
             </h2>
           </div>
           <div class="flex items-center gap-3">
@@ -282,7 +283,9 @@ function slideTeam(dir) {
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
           <div class="slash-reveal">
             <p class="text-xs font-extrabold uppercase tracking-widest text-brand-lime mb-2">Rézolibri en chiffres</p>
-            <h2 class="text-3xl sm:text-5xl font-extrabold">Une nouvelle dynamique d'emploi</h2>
+            <h2 class="text-3xl sm:text-5xl font-extrabold">
+              Une nouvelle <HighlightWord variant="wing" tone="lime">dynamique</HighlightWord> d'emploi
+            </h2>
           </div>
           <div
             :style="stickerStyle"
@@ -321,7 +324,7 @@ function slideTeam(dir) {
         <div class="text-center max-w-3xl mx-auto mb-12 slash-reveal">
           <span class="section-tag mb-3">Accompagnement étape par étape</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-            Votre futur job <span class="font-display text-brand-pink">n'attend plus que vous !</span>
+            Votre futur job <HighlightWord variant="wing" tone="pink">n'attend plus que vous !</HighlightWord>
           </h2>
         </div>
 
@@ -369,7 +372,7 @@ function slideTeam(dir) {
             Notre engagement
           </span>
           <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-            Faites le choix d'un recrutement qui vous ressemble
+            Faites le choix d'un recrutement qui vous <HighlightWord variant="wing" tone="lime">ressemble</HighlightWord>
           </h2>
           <p class="text-slate-100/90 leading-relaxed">
             Votre talent mérite d'être remarqué. Que vous soyez candidat, entreprise ou futur manager de carrières indépendant, Rézolibri place l'humain au cœur de chaque mise en relation.
@@ -467,7 +470,7 @@ function slideTeam(dir) {
           <div>
             <span class="section-tag bg-white mb-3">Guides &amp; conseils</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-              Actualités &amp; Conseils <span class="font-display text-brand-pink">pour booster votre carrière</span>
+              Actualités &amp; Conseils pour <HighlightWord variant="wing" tone="pink">booster votre carrière</HighlightWord>
             </h2>
           </div>
           <RouterLink to="/espace-candidat-guide-emploi" class="btn-purple shrink-0">Voir toutes les actualités</RouterLink>

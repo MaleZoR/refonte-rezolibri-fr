@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { CheckCircle2, PhoneCall } from 'lucide-vue-next'
 import EnterpriseModal from '../components/EnterpriseModal.vue'
+import HighlightWord from '../components/HighlightWord.vue'
 import { enterpriseSolutions } from '../data/solutions'
 
 const modalOpen = ref(false)
@@ -15,7 +16,7 @@ const modalOpen = ref(false)
           Nos solutions RH
         </span>
         <h1 class="text-3xl sm:text-5xl font-extrabold max-w-3xl leading-tight">
-          Des solutions qui font la différence
+          Des solutions qui font la <HighlightWord variant="stabilo" tone="lime">différence</HighlightWord>
         </h1>
         <p class="mt-4 text-slate-100/90 max-w-2xl text-base sm:text-lg">
           Rézolibri, un monde de possibilités pour votre entreprise : géosourcing, CVthèque partagée, Off-Site et sourcing digital personnalisé.
