@@ -57,7 +57,7 @@ async function handleSubmit() {
 
 <template>
   <div>
-    <section class="bg-gradient-to-r from-brand-navy via-brand-royal to-brand-violet text-white py-14">
+    <section class="bg-brand-navy text-white pt-32 pb-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
           Devenez un expert en intérim et recrutement en tant qu'indépendant !

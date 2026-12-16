@@ -11,7 +11,7 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
 
 <template>
   <div>
-    <section class="relative overflow-hidden bg-brand-navy text-white py-16 lg:py-20">
+    <section class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">

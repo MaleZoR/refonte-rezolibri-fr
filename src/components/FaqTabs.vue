@@ -28,10 +28,10 @@ function selectTab(id) {
           v-for="tab in faqTabs"
           :key="tab.id"
           type="button"
-          class="min-h-[48px] px-5 py-2.5 rounded-xl font-bold text-sm transition-all"
+          class="min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm transition-all duration-300"
           :class="activeTab === tab.id
-            ? 'bg-gradient-to-r from-brand-royal to-brand-violet text-white shadow-md'
-            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+            ? 'bg-brand-navy text-white shadow-lg scale-[1.02]'
+            : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
           @click="selectTab(tab.id)"
         >
           {{ tab.label }}
@@ -47,7 +47,8 @@ function selectTab(id) {
         <div
           v-for="(item, idx) in tab.items"
           :key="item.q"
-          class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/60"
+          class="border border-brand-lavender/40 rounded-2xl overflow-hidden bg-brand-cream transition-colors duration-300"
+          :class="{ 'bg-white shadow-md': openIndex === idx }"
         >
           <button
             type="button"
@@ -56,12 +57,17 @@ function selectTab(id) {
           >
             <span>{{ item.q }}</span>
             <ChevronDown
-              class="w-5 h-5 shrink-0 text-brand-electric transition-transform duration-200"
+              class="w-5 h-5 shrink-0 text-brand-pink transition-transform duration-300"
               :class="{ 'rotate-180': openIndex === idx }"
             />
           </button>
-          <div v-if="openIndex === idx" class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed bg-white">
-            {{ item.a }}
+          <div
+            class="overflow-hidden transition-all duration-500 ease-in-out bg-white"
+            :style="{ maxHeight: openIndex === idx ? '320px' : '0px', opacity: openIndex === idx ? 1 : 0 }"
+          >
+            <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+              {{ item.a }}
+            </div>
           </div>
         </div>
       </div>

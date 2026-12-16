@@ -30,7 +30,7 @@ const filteredArticles = computed(() => {
 
 <template>
   <div>
-    <section class="bg-gradient-to-r from-brand-navy via-brand-royal to-brand-violet text-white py-14 lg:py-20">
+    <section class="bg-brand-navy text-white pt-32 pb-14 lg:pt-36 lg:pb-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-4">
           Ressources &amp; Guides

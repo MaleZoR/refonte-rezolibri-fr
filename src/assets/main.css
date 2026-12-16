@@ -15,25 +15,62 @@
   }
 }
 
+@keyframes slashSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-gradient-to-r from-brand-pink to-brand-pinkHover shadow-glow hover:opacity-95 active:scale-[0.99] transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-gradient-to-r from-brand-pink to-brand-pinkHover shadow-glow hover:opacity-95 active:scale-[0.99] transition-all duration-300;
   }
 
   .btn-purple {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-brand-navy hover:bg-brand-violet transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-brand-navy hover:bg-brand-violet transition-all duration-300;
   }
 
   .btn-lime {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-extrabold text-brand-ink bg-brand-lime hover:bg-brand-limeHover transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-extrabold text-brand-ink bg-brand-lime hover:bg-brand-limeHover transition-all duration-300;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-brand-navy bg-white border-2 border-brand-navy/25 hover:border-brand-violet hover:bg-brand-soft transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-brand-navy bg-white border-2 border-brand-navy/25 hover:border-brand-violet hover:bg-brand-soft transition-all duration-300;
   }
 
   .btn-cyan {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-brand-pink hover:bg-brand-pinkHover shadow-glow transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-brand-pink hover:bg-brand-pinkHover shadow-glow transition-all duration-300;
+  }
+
+  .btn-slash-outline {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full font-bold text-sm border border-brand-lime text-brand-lime bg-transparent hover:bg-brand-lime hover:text-brand-ink transition-colors duration-300;
+  }
+
+  .btn-slash-invert {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm bg-brand-pink text-white border border-brand-pink hover:bg-brand-navy hover:text-brand-pink transition-colors duration-300;
+  }
+
+  .slash-cta-card {
+    @apply rounded-2xl bg-brand-lime text-brand-ink border-2 border-brand-lime p-5 transition-colors duration-300 hover:bg-brand-ink hover:text-white;
+  }
+
+  .slash-grad-border {
+    padding: 1px;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, #A9FE00 0%, rgba(65, 4, 131, 0) 50%, #FF4DBF 100%);
+  }
+
+  .slash-glass {
+    @apply bg-brand-navy/75 backdrop-blur-[18px] border border-white/25 rounded-2xl;
+  }
+
+  .slash-input {
+    @apply transition-all duration-200 border-2 border-transparent focus:border-brand-pink focus:shadow-[0_0_0_4px_rgba(255,77,191,0.22)] outline-none;
   }
 
   .section-tag {
@@ -41,6 +78,32 @@
   }
 
   .slash-card {
-    @apply bg-white rounded-3xl border border-brand-lavender/35 shadow-card hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200;
+    @apply bg-white rounded-3xl border border-brand-lavender/35 shadow-card hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  .slash-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slash-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-line-enter {
+    animation: slashSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-delay-1 { animation-delay: 0.08s; }
+  .hero-delay-2 { animation-delay: 0.22s; }
+  .hero-delay-3 { animation-delay: 0.36s; }
+
+  .karaoke-line {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 }

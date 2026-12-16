@@ -4,7 +4,7 @@ import { legalSections } from '../data/legal'
 
 <template>
   <div>
-    <section class="bg-brand-navy text-white py-14">
+    <section class="bg-brand-navy text-white pt-32 pb-14">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="text-3xl sm:text-5xl font-extrabold">Mentions légales &amp; RGPD</h1>
         <p class="mt-3 text-slate-200">Informations réglementaires de SASU COLIBRI SOLUTION RH — Rézolibri.</p>

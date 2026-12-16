@@ -7,10 +7,10 @@ const mobileOpen = ref(false)
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <RouterLink to="/" class="flex items-center gap-3 shrink-0 group" @click="mobileOpen = false">
-        <img src="/images/rezolibri-logo.svg" alt="Logo Rézolibri" class="h-9 sm:h-10 w-auto object-contain" />
+  <header class="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-brand-navy/80 backdrop-blur-[18px] border border-white/15 shadow-2xl px-4 sm:px-7 h-20 flex items-center justify-between gap-4 text-white">
+      <RouterLink to="/" class="flex items-center shrink-0" @click="mobileOpen = false">
+        <img src="/images/rezolibri-logo-footer.svg" alt="Logo Rézolibri" class="h-8 sm:h-9 w-auto object-contain" />
       </RouterLink>
 
       <nav class="hidden lg:flex items-center gap-7" aria-label="Navigation principale">
@@ -18,18 +18,23 @@ const mobileOpen = ref(false)
           v-for="item in siteConfig.navigation"
           :key="item.to"
           :to="item.to"
-          class="text-sm font-bold text-slate-700 hover:text-brand-royal transition-colors"
-          active-class="text-brand-royal"
+          class="relative text-xs xl:text-sm font-bold uppercase tracking-wide text-white/90 hover:text-white transition-colors py-2"
+          active-class="text-brand-lime after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-2 after:h-[3px] after:rounded-full after:bg-brand-pink"
         >
           {{ item.label }}
         </RouterLink>
       </nav>
 
       <div class="hidden lg:flex items-center gap-3">
-        <RouterLink to="/contact" class="text-sm font-bold text-slate-600 hover:text-brand-navy px-3 py-2">
-          Contact
-        </RouterLink>
-        <RouterLink :to="siteConfig.ctaNav.to" class="btn-primary text-sm py-2.5 px-5">
+        <a
+          :href="siteConfig.externalLinks.simulator"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-slash-outline"
+        >
+          Simuler
+        </a>
+        <RouterLink :to="siteConfig.ctaNav.to" class="btn-slash-invert">
           <span>{{ siteConfig.ctaNav.label }}</span>
           <ArrowRight class="w-4 h-4" />
         </RouterLink>
@@ -37,7 +42,7 @@ const mobileOpen = ref(false)
 
       <button
         type="button"
-        class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-slate-200 text-brand-navy hover:bg-slate-100"
+        class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-white/20 text-white hover:bg-white/10"
         :aria-expanded="mobileOpen"
         aria-label="Ouvrir le menu"
         @click="mobileOpen = !mobileOpen"
@@ -47,31 +52,43 @@ const mobileOpen = ref(false)
       </button>
     </div>
 
-    <div v-if="mobileOpen" class="lg:hidden border-t border-slate-200 bg-white px-4 py-5 space-y-2">
+    <div
+      v-if="mobileOpen"
+      class="lg:hidden max-w-7xl mx-auto mt-2 pointer-events-auto rounded-2xl bg-brand-navy/95 backdrop-blur-[18px] border border-white/15 px-4 py-5 space-y-2 text-white shadow-2xl"
+    >
       <RouterLink
         v-for="item in siteConfig.navigation"
         :key="item.to"
         :to="item.to"
-        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold text-slate-800 hover:bg-brand-royal/5 hover:text-brand-royal"
+        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold uppercase text-sm text-white/90 hover:bg-white/10"
         @click="mobileOpen = false"
       >
         {{ item.label }}
       </RouterLink>
       <RouterLink
         to="/contact"
-        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold text-slate-800 hover:bg-brand-royal/5"
+        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold uppercase text-sm text-white/90 hover:bg-white/10"
         @click="mobileOpen = false"
       >
         Contact
       </RouterLink>
-      <RouterLink
-        :to="siteConfig.ctaNav.to"
-        class="btn-primary w-full justify-center mt-3"
-        @click="mobileOpen = false"
-      >
-        <span>{{ siteConfig.ctaNav.label }}</span>
-        <ArrowRight class="w-4 h-4" />
-      </RouterLink>
+      <div class="pt-2 grid grid-cols-2 gap-2.5">
+        <a
+          :href="siteConfig.externalLinks.simulator"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-slash-outline w-full justify-center"
+        >
+          Simuler
+        </a>
+        <RouterLink
+          :to="siteConfig.ctaNav.to"
+          class="btn-slash-invert w-full justify-center"
+          @click="mobileOpen = false"
+        >
+          <span>Devenir manager</span>
+        </RouterLink>
+      </div>
     </div>
   </header>
 </template>
