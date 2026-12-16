@@ -1,0 +1,42 @@
+export const legalSections = [
+  {
+    title: '1. Éditeur du site',
+    items: [
+      'Raison sociale : SASU COLIBRI SOLUTION RH (Rézolibri)',
+      'Capital social : 120 000 €',
+      'Immatriculation : 940 118 904 RCS Angers (SIREN 940 118 904)',
+      'Code APE : 7820Z',
+      'Directeur de la publication et responsable de rédaction : Fabrice ANGER',
+      'Siège / gestion éditoriale : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou',
+      'Adresse complémentaire (collecte des données) : 1 bis Avenue du Général Leclerc – Doué-la-Fontaine, 49700 Doué-en-Anjou',
+      'Téléphone : 02 85 35 63 47 — E-mail : contact@rezolibri.fr',
+      'Création historique : Mediapilote (mediapilote.com)',
+    ],
+  },
+  {
+    title: '2. Protection des données personnelles (RGPD)',
+    items: [
+      'Traitement conforme à la loi Informatique et Libertés du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (UE 2016/679).',
+      'Destinataires : collaborateurs habilités de COLIBRI SOLUTION RH et sous-traitant newsletter Brevo.',
+      'Finalités : gestion des candidatures (CV, coordonnées pour missions), demandes des entreprises clientes, candidatures de recruteurs indépendants et envoi de newsletters sur consentement révocable.',
+      'Durées de conservation : Clients 5 ans après la fin de la relation commerciale ; Prospects et prescripteurs 3 ans après le dernier contact ; Newsletters jusqu\'à désinscription ou 3 ans après le dernier contact.',
+    ],
+  },
+  {
+    title: '3. Exercice de vos droits (DPO)',
+    items: [
+      'Vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation, d\'opposition et de portabilité de vos données personnelles.',
+      'Réponse garantie sous 1 mois maximum. En cas de difficulté, vous pouvez introduire une réclamation auprès de la CNIL (cnil.fr).',
+      'Contact par courrier : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou.',
+      'Contact par e-mail : contact@rezolibri.fr ou via la page Contact du site.',
+    ],
+  },
+  {
+    title: '4. Gestion des cookies et droit applicable',
+    items: [
+      'Trois catégories de cookies peuvent être utilisées : cookies fonctionnels (strictement nécessaires, non soumis au consentement), cookies analytiques et cookies de ciblage.',
+      'Pour maîtriser vos cookies : https://www.cnil.fr/fr/cookies-les-outils-pour-les-maitriser',
+      'Le présent site et ses mentions légales sont soumis au droit français ; les juridictions françaises sont seules compétentes.',
+    ],
+  },
+]

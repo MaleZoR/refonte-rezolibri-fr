@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-brand-royal via-brand-electric to-brand-violet shadow-glow hover:opacity-95 active:scale-[0.99] transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl font-bold text-brand-royal bg-white border-2 border-brand-royal/20 hover:border-brand-electric hover:bg-brand-royal/5 transition-all duration-200;
+  }
+
+  .btn-cyan {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-brand-cyan to-brand-teal hover:opacity-95 transition-all duration-200;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-brand-electric/10 text-brand-royal border border-brand-electric/20;
+  }
+
+  .slash-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200;
+  }
+}

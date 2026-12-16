@@ -1,0 +1,138 @@
+<script setup>
+import { ref } from 'vue'
+import { Building2, ArrowRight, CheckCircle2 } from 'lucide-vue-next'
+import EnterpriseModal from '../components/EnterpriseModal.vue'
+import { enterpriseSectors, enterpriseSolutions } from '../data/solutions'
+import { articlesList } from '../data/articles'
+
+const modalOpen = ref(false)
+const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprises' || a.audience === 'both').slice(0, 6)
+</script>
+
+<template>
+  <div>
+    <section class="bg-gradient-to-br from-brand-navy via-brand-royal to-brand-violet text-white py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-sky-200">
+            <Building2 class="w-4 h-4" />
+            Espace Entreprises
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+            Trouvez les talents qui feront grandir votre entreprise
+          </h1>
+          <p class="text-base sm:text-lg text-slate-100/90 leading-relaxed">
+            Parce que chaque besoin est unique, nous vous aidons à recruter les bons profils, simplement et efficacement. Un accompagnement humain et flexible pour construire une équipe performante et engagée !
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="btn-cyan" @click="modalOpen = true">
+              Être rappelé par un recruteur
+            </button>
+            <RouterLink to="/espace-entreprises-nos-solutions" class="inline-flex items-center gap-2 min-h-[48px] px-5 py-3 rounded-xl font-bold bg-white/15 hover:bg-white/25 transition-colors">
+              Découvrir nos solutions
+              <ArrowRight class="w-4 h-4" />
+            </RouterLink>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img
+            src="/images/rezolibri-accueil-entreprise07.webp"
+            alt="Solutions de recrutement Rézolibri pour entreprises"
+            class="w-full h-80 object-cover rounded-3xl shadow-2xl border-4 border-white/20"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 SECTEURS D'EXPERTISE -->
+    <section class="py-14 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
+          Votre futur collaborateur n'attend plus que vous !
+        </h2>
+        <p class="text-slate-600 mb-8">
+          Nos recruteurs spécialisés sont présents sur l'ensemble du territoire dans 7 domaines d'expertise.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span
+            v-for="sector in enterpriseSectors"
+            :key="sector"
+            class="px-5 py-2.5 rounded-xl bg-brand-electric/10 text-brand-navy font-extrabold text-sm border border-brand-electric/20"
+          >
+            {{ sector }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 SOLUTIONS RH -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="section-tag mb-3">Sur-mesure</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Des solutions qui font la différence</h2>
+          </div>
+          <RouterLink to="/espace-entreprises-nos-solutions" class="btn-secondary shrink-0">
+            Voir le détail des 4 solutions
+          </RouterLink>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article v-for="sol in enterpriseSolutions" :key="sol.id" class="slash-card p-6 sm:p-8 space-y-4">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-brand-violet/10 text-brand-violet">
+              Solution {{ sol.number }}
+            </span>
+            <h3 class="text-2xl font-extrabold text-brand-navy">{{ sol.title }}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ sol.summary }}</p>
+            <ul class="space-y-2">
+              <li v-for="b in sol.benefits.slice(0, 2)" :key="b" class="flex items-start gap-2 text-sm font-semibold text-slate-700">
+                <CheckCircle2 class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+                <span>{{ b }}</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS ENTREPRISES -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-4 mb-8">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Actualités &amp; Conseils pour bien recruter</h2>
+          <RouterLink to="/espace-entreprises-guides-pratiques" class="text-sm font-extrabold text-brand-royal hover:text-brand-violet">
+            Voir tous les guides →
+          </RouterLink>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article v-for="art in enterpriseArticles.slice(0, 3)" :key="art.id" class="slash-card overflow-hidden">
+            <img :src="art.image" :alt="art.title" class="w-full h-44 object-cover" loading="lazy" />
+            <div class="p-5">
+              <p class="text-xs font-bold text-brand-cyan mb-1">{{ art.date }}</p>
+              <h3 class="font-extrabold text-brand-navy text-base leading-snug">{{ art.title }}</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-14 bg-brand-navy text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <img src="/images/optimiser-recrutement-rezolibri.webp" alt="Optimiser votre recrutement" class="w-20 h-20 rounded-2xl object-cover hidden sm:block" />
+          <div>
+            <h2 class="text-2xl font-extrabold">Prenez contact avec votre manager de carrière Rézolibri !</h2>
+            <p class="text-sm text-slate-300 mt-1">Faites le choix d'un recrutement qui vous ressemble.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-cyan shrink-0" @click="modalOpen = true">
+          Être rappelé
+        </button>
+      </div>
+    </section>
+
+    <EnterpriseModal :open="modalOpen" @close="modalOpen = false" />
+  </div>
+</template>

@@ -1,0 +1,70 @@
+<script setup>
+import { ref } from 'vue'
+import { ChevronDown } from 'lucide-vue-next'
+import { faqTabs } from '../data/faq'
+
+const activeTab = ref(faqTabs[0].id)
+const openIndex = ref(0)
+
+function selectTab(id) {
+  activeTab.value = id
+  openIndex.value = 0
+}
+</script>
+
+<template>
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="section-tag mb-3">Une question ?</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Foire aux questions Rézolibri</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl mx-auto">
+          Sélectionnez votre profil pour accéder aux réponses clés sur notre fonctionnement.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5 mb-8">
+        <button
+          v-for="tab in faqTabs"
+          :key="tab.id"
+          type="button"
+          class="min-h-[48px] px-5 py-2.5 rounded-xl font-bold text-sm transition-all"
+          :class="activeTab === tab.id
+            ? 'bg-gradient-to-r from-brand-royal to-brand-violet text-white shadow-md'
+            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+          @click="selectTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+
+      <div
+        v-for="tab in faqTabs"
+        v-show="activeTab === tab.id"
+        :key="tab.id"
+        class="space-y-3"
+      >
+        <div
+          v-for="(item, idx) in tab.items"
+          :key="item.q"
+          class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/60"
+        >
+          <button
+            type="button"
+            class="w-full min-h-[56px] px-6 py-4 flex items-center justify-between gap-4 text-left font-bold text-brand-navy hover:bg-white transition-colors"
+            @click="openIndex = openIndex === idx ? -1 : idx"
+          >
+            <span>{{ item.q }}</span>
+            <ChevronDown
+              class="w-5 h-5 shrink-0 text-brand-electric transition-transform duration-200"
+              :class="{ 'rotate-180': openIndex === idx }"
+            />
+          </button>
+          <div v-if="openIndex === idx" class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed bg-white">
+            {{ item.a }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

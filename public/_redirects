@@ -1,0 +1,15 @@
+# Redirections 301 SEO générées automatiquement
+/mentions-legales/ /mentions-legales 301
+/espace-entreprises/ /espace-entreprises 301
+/espace-recruteurs/ /espace-recruteurs 301
+/espace-candidat/guide-emploi/ /espace-candidat-guide-emploi 301
+/recruteurs/ /recruteurs 301
+/espace-entreprises/nos-solutions/ /espace-entreprises-nos-solutions 301
+/espace-entreprises/guides-pratiques/ /espace-entreprises-guides-pratiques 301
+/espace-recruteurs/les-avantages/ /espace-recruteurs-les-avantages 301
+/espace-recruteurs/rejoindre-le-reseau/ /espace-recruteurs-rejoindre-le-reseau 301
+/envoyer-mon-cv/ /envoyer-mon-cv 301
+/category/entreprises/actualites-et-engagements/ /category-entreprises-actualites-et-engagements 301
+
+# Fallback SPA Vue Router
+/* /index.html 200
