@@ -14,9 +14,9 @@ export async function onRequestPost(context) {
 
   try {
     await context.env.DB.prepare(
-      'INSERT INTO analytics_events (id, event_type, path, target, created_at) VALUES (?, ?, ?, ?, ?)'
+      'INSERT INTO analytics_events (event_type, path, target, created_at) VALUES (?, ?, ?, ?)'
     )
-      .bind(crypto.randomUUID(), eventType, path, target, new Date().toISOString())
+      .bind(eventType, path, target, new Date().toISOString())
       .run()
 
     return json({ ok: true }, 201)
