@@ -11,21 +11,21 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
 
 <template>
   <div>
-    <section class="bg-gradient-to-br from-brand-navy via-brand-royal to-brand-violet text-white py-16 lg:py-20">
+    <section class="relative overflow-hidden bg-brand-navy text-white py-16 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-sky-200">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">
             <Building2 class="w-4 h-4" />
             Espace Entreprises
           </span>
           <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
-            Trouvez les talents qui feront grandir votre entreprise
+            Trouvez les talents <span class="font-display text-brand-lime">qui feront grandir votre entreprise</span>
           </h1>
           <p class="text-base sm:text-lg text-slate-100/90 leading-relaxed">
             Parce que chaque besoin est unique, nous vous aidons à recruter les bons profils, simplement et efficacement. Un accompagnement humain et flexible pour construire une équipe performante et engagée !
           </p>
           <div class="flex flex-wrap gap-3">
-            <button type="button" class="btn-cyan" @click="modalOpen = true">
+            <button type="button" class="btn-lime" @click="modalOpen = true">
               Être rappelé par un recruteur
             </button>
             <RouterLink to="/espace-entreprises-nos-solutions" class="inline-flex items-center gap-2 min-h-[48px] px-5 py-3 rounded-xl font-bold bg-white/15 hover:bg-white/25 transition-colors">
@@ -79,15 +79,20 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article v-for="sol in enterpriseSolutions" :key="sol.id" class="slash-card p-6 sm:p-8 space-y-4">
-            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-brand-violet/10 text-brand-violet">
-              Solution {{ sol.number }}
-            </span>
-            <h3 class="text-2xl font-extrabold text-brand-navy">{{ sol.title }}</h3>
+          <article v-for="sol in enterpriseSolutions" :key="sol.id" class="slash-card p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="space-y-2">
+                <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-brand-limeSoft text-brand-ink border border-brand-lime">
+                  Solution {{ sol.number }}
+                </span>
+                <h3 class="text-2xl font-extrabold text-brand-navy">{{ sol.title }}</h3>
+              </div>
+              <img :src="sol.image" :alt="sol.title" class="w-20 h-20 object-contain shrink-0" loading="lazy" />
+            </div>
             <p class="text-sm text-slate-600 leading-relaxed">{{ sol.summary }}</p>
             <ul class="space-y-2">
               <li v-for="b in sol.benefits.slice(0, 2)" :key="b" class="flex items-start gap-2 text-sm font-semibold text-slate-700">
-                <CheckCircle2 class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+                <CheckCircle2 class="w-4 h-4 text-brand-violet shrink-0 mt-0.5" />
                 <span>{{ b }}</span>
               </li>
             </ul>

@@ -8,6 +8,7 @@ export const candidatePillars = [
     ctaHref: 'https://offres.rezolibri.fr/',
     external: true,
     image: '/images/rezolibri-accueil-candidat01.webp',
+    picto: '/images/icon-trouver-offre.svg',
   },
   {
     id: 'managers',
@@ -18,6 +19,7 @@ export const candidatePillars = [
     ctaTo: '/recruteurs',
     external: false,
     image: '/images/rezolibri-accueil-candidat02.webp',
+    picto: '/images/picto-accompagnement.svg',
   },
   {
     id: 'suivi',
@@ -28,6 +30,7 @@ export const candidatePillars = [
     ctaTo: '/envoyer-mon-cv',
     external: false,
     image: '/images/rezolibri-accueil-candidat03.webp',
+    picto: '/images/picto-suivi-candidature.svg',
   },
 ]
 

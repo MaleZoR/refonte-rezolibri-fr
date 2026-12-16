@@ -39,19 +39,20 @@ function handleHeroSearch() {
 
 <template>
   <div>
-    <!-- HERO FAÇON SLASH + ADN RÉZOLIBRI -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-royal to-brand-violet text-white">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,124,186,0.35),transparent_55%)]" />
+    <!-- HERO FAÇON SLASH + VRAIE CHARTE RÉZOLIBRI (#410483 + #FF4DBF) -->
+    <section class="relative overflow-hidden bg-brand-navy text-white">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[36px] border-brand-pink/35 pointer-events-none" />
+      <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full border-[28px] border-brand-lavender/20 pointer-events-none" />
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-sky-200">
-              <Sparkles class="w-4 h-4" />
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
+              <Sparkles class="w-4 h-4 text-brand-pink" />
               Votre réseau de recrutement humain &amp; local
             </span>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
               Révélez votre potentiel,
-              <span class="text-sky-300">boostez votre avenir pro</span>
+              <span class="font-display text-brand-pink">boostez votre avenir pro</span>
             </h1>
             <p class="text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
               Parce que chaque parcours est unique, nous vous accompagnons à trouver l'opportunité qui vous correspond. Un accompagnement humain et personnalisé pour donner un nouvel élan à votre carrière !
@@ -177,12 +178,15 @@ function handleHeroSearch() {
           >
             <div>
               <div class="flex items-center gap-3 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-royal to-brand-violet text-white font-extrabold flex items-center justify-center text-base shrink-0">
-                  {{ rec.initials }}
-                </div>
+                <img
+                  :src="rec.photo"
+                  :alt="rec.name"
+                  class="w-14 h-14 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/50 shrink-0"
+                  loading="lazy"
+                />
                 <div>
                   <h3 class="font-extrabold text-brand-navy leading-snug">{{ rec.name }}</h3>
-                  <p class="text-xs font-semibold text-brand-cyan">{{ rec.zone }}</p>
+                  <p class="text-xs font-semibold text-brand-pink">{{ rec.zone }}</p>
                 </div>
               </div>
               <p class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Prédilection</p>
@@ -202,12 +206,12 @@ function handleHeroSearch() {
     </section>
 
     <!-- 3 PILIERS CANDIDATS -->
-    <section class="py-16 lg:py-20 bg-slate-50">
+    <section class="py-16 lg:py-20 bg-brand-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12">
           <span class="section-tag mb-3">Accompagnement étape par étape</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-            Votre futur job n'attend plus que vous !
+            Votre futur job <span class="font-display text-brand-pink">n'attend plus que vous !</span>
           </h2>
         </div>
 
@@ -216,6 +220,9 @@ function handleHeroSearch() {
             <img :src="pillar.image" :alt="pillar.title" class="w-full h-52 object-cover" loading="lazy" />
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div>
+                <div class="w-11 h-11 rounded-2xl bg-brand-soft flex items-center justify-center mb-3 p-2">
+                  <img :src="pillar.picto" :alt="pillar.title" class="w-full h-full object-contain" />
+                </div>
                 <h3 class="text-xl font-extrabold text-brand-navy mb-2">{{ pillar.title }}</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">{{ pillar.description }}</p>
               </div>
@@ -240,7 +247,7 @@ function handleHeroSearch() {
     </section>
 
     <!-- MANIFESTE & RÉASSURANCE RÉZOLIBRI -->
-    <section class="py-16 lg:py-20 bg-gradient-to-r from-brand-navy via-brand-royal to-brand-deep text-white">
+    <section class="py-16 lg:py-20 bg-brand-navy text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-5 space-y-5">
@@ -350,14 +357,14 @@ function handleHeroSearch() {
       </div>
     </section>
 
-    <!-- ACTUALITÉS & CONSEILS -->
-    <section class="py-16 lg:py-20 bg-slate-50">
+    <!-- ACTUALITÉS & CONSEILS (FOND LAVANDE OFFICIEL #F0E5FF) -->
+    <section class="py-16 lg:py-20 bg-brand-soft">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span class="section-tag mb-3">Guides &amp; conseils</span>
+            <span class="section-tag bg-white mb-3">Guides &amp; conseils</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-              Actualités &amp; Conseils pour booster votre carrière
+              Actualités &amp; Conseils <span class="font-display text-brand-pink">pour booster votre carrière</span>
             </h2>
           </div>
           <RouterLink to="/espace-candidat-guide-emploi" class="btn-secondary shrink-0">

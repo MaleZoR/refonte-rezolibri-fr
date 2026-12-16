@@ -10,15 +10,7 @@ const mobileOpen = ref(false)
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <RouterLink to="/" class="flex items-center gap-3 shrink-0 group" @click="mobileOpen = false">
-        <img src="/favicon.png" alt="Logo Rézolibri" class="w-10 h-10 rounded-xl object-contain" />
-        <div class="leading-tight">
-          <span class="text-xl font-extrabold tracking-tight text-brand-navy group-hover:text-brand-electric transition-colors">
-            Rézolibri
-          </span>
-          <span class="block text-[11px] font-semibold text-brand-cyan tracking-wide uppercase">
-            Réseau de recrutement
-          </span>
-        </div>
+        <img src="/images/rezolibri-logo.svg" alt="Logo Rézolibri" class="h-9 sm:h-10 w-auto object-contain" />
       </RouterLink>
 
       <nav class="hidden lg:flex items-center gap-7" aria-label="Navigation principale">

@@ -31,17 +31,24 @@ import { recruiterCorePillars, recruiterAdvantageCards } from '../data/recruiter
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 space-y-4">
-          <h2 class="text-xl font-extrabold">Rézolibri : indépendant, mais jamais seul !</h2>
-          <ul class="space-y-3">
-            <li v-for="p in recruiterCorePillars" :key="p.title" class="flex items-start gap-3">
-              <CheckCircle2 class="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
-              <div>
-                <p class="font-bold text-sm">{{ p.title }}</p>
-                <p class="text-xs text-slate-200">{{ p.description }}</p>
-              </div>
-            </li>
-          </ul>
+        <div class="lg:col-span-5 space-y-5">
+          <img
+            src="/images/rezolibri-recruteur01.png"
+            alt="Devenir manager de carrières indépendant Rézolibri"
+            class="w-full h-64 object-cover rounded-3xl shadow-2xl border-4 border-white/20"
+          />
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 space-y-4">
+            <h2 class="text-xl font-extrabold">Rézolibri : indépendant, mais jamais seul !</h2>
+            <ul class="space-y-3">
+              <li v-for="p in recruiterCorePillars" :key="p.title" class="flex items-start gap-3">
+                <CheckCircle2 class="w-5 h-5 text-brand-lime shrink-0 mt-0.5" />
+                <div>
+                  <p class="font-bold text-sm">{{ p.title }}</p>
+                  <p class="text-xs text-slate-200">{{ p.description }}</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

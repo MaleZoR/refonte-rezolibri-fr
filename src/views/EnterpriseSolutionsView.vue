@@ -40,7 +40,8 @@ const modalOpen = ref(false)
             <p class="text-slate-700 leading-relaxed">{{ sol.summary }}</p>
             <p class="text-sm text-slate-600 leading-relaxed">{{ sol.details }}</p>
           </div>
-          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+          <div class="lg:col-span-5 bg-brand-soft/60 rounded-2xl p-6 border border-brand-lavender/40 space-y-4">
+            <img :src="sol.image" :alt="sol.title" class="w-full h-44 object-contain rounded-xl bg-white p-3" loading="lazy" />
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-navy">Bénéfices clés</h3>
             <ul class="space-y-2.5">
               <li v-for="b in sol.benefits" :key="b" class="flex items-start gap-2.5 text-sm font-semibold text-slate-700">

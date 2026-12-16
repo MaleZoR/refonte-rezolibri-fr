@@ -9,11 +9,7 @@ import { siteConfig } from '../data/siteConfig'
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <img src="/favicon.png" alt="Rézolibri" class="w-10 h-10 rounded-xl bg-white p-1" />
-            <div>
-              <p class="text-xl font-extrabold">{{ siteConfig.brandName }}</p>
-              <p class="text-xs text-sky-300">{{ siteConfig.legalName }}</p>
-            </div>
+            <img src="/images/rezolibri-logo-footer.svg" alt="Rézolibri" class="h-9 w-auto" />
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
             Révélez votre potentiel, boostez votre avenir pro. Un accompagnement humain et local pour candidats, entreprises et managers de carrières.

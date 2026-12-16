@@ -80,12 +80,15 @@ const filteredRecruiters = computed(() => {
           <article v-for="rec in filteredRecruiters" :key="rec.id" class="slash-card p-6 flex flex-col justify-between">
             <div class="space-y-4">
               <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-royal to-brand-violet text-white font-extrabold text-lg flex items-center justify-center shrink-0">
-                  {{ rec.initials }}
-                </div>
+                <img
+                  :src="rec.photo"
+                  :alt="rec.name"
+                  class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/60 shrink-0"
+                  loading="lazy"
+                />
                 <div>
                   <h2 class="text-xl font-extrabold text-brand-navy">{{ rec.name }}</h2>
-                  <p class="text-sm font-semibold text-brand-cyan flex items-center gap-1 mt-0.5">
+                  <p class="text-sm font-semibold text-brand-pink flex items-center gap-1 mt-0.5">
                     <MapPin class="w-4 h-4 shrink-0" />
                     {{ rec.zone }}
                   </p>

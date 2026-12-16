@@ -13,6 +13,7 @@ export const enterpriseSolutions = [
     id: 'geosourcing',
     number: '01',
     title: 'Géosourcing',
+    image: '/images/geosourcing-illustration.png',
     subtitle: "Rézolibri, l'intelligence géosourcée au service de votre recrutement",
     summary:
       'Analyse en temps réel des bassins d\'emploi avec une approche proactive et ciblée. Nous ne nous contentons pas d\'attendre les candidatures.',
@@ -29,6 +30,7 @@ export const enterpriseSolutions = [
     id: 'cvtheque',
     number: '02',
     title: 'CVthèque partagée',
+    image: '/images/cvtheque-illustration.png',
     subtitle: 'La force du collectif au service de votre recrutement',
     summary:
       'Une base de talents constamment enrichie pour des recrutements plus rapides et plus précis.',
@@ -45,6 +47,7 @@ export const enterpriseSolutions = [
     id: 'off-site',
     number: '03',
     title: 'Off-Site',
+    image: '/images/offsite-illustration.png',
     subtitle: 'La flexibilité du recrutement intérimaire, directement chez vous',
     summary:
       'Un accompagnement ponctuel, sur site, pour un recrutement plus rapide et efficace lors de vos pics d\'activité.',
@@ -61,6 +64,7 @@ export const enterpriseSolutions = [
     id: 'cantine-talents',
     number: '04',
     title: 'Sourcing personnalisé (La Cantine des Talents)',
+    image: '/images/cantine-illustration.png',
     subtitle: 'Optimisez votre recrutement avec notre service de sourcing digital personnalisé',
     summary:
       'Une solution innovante née d\'un partenariat stratégique pour toucher les candidats passifs là où ils se trouvent.',
