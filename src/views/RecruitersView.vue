@@ -5,27 +5,51 @@ import { MapPin, CheckCircle2, ArrowRight, Search } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
-import { departments, expertiseDomains, recruiterReasons } from '../data/recruiters'
+import FranceMap from '../components/FranceMap.vue'
+import { departments as fallbackDepts, expertiseDomains as fallbackDomains, recruiterReasons } from '../data/recruiters'
 
 const route = useRoute()
 const searchText = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const selectedDept = ref('')
 const selectedDomain = ref('')
+const selectedRegion = ref('')
+const regionDepts = ref([])
 
+const departments = ref(fallbackDepts)
+const expertiseDomains = ref(fallbackDomains)
 const recruiters = ref([])
 const loading = ref(true)
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/recruiters')
-    const data = await res.json()
-    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+    const [recRes, taxRes] = await Promise.all([
+      fetch('/api/recruiters'),
+      fetch('/api/taxonomies'),
+    ])
+    const recData = await recRes.json()
+    if (recRes.ok && recData.ok) recruiters.value = recData.recruiters || []
+
+    const taxData = await taxRes.json()
+    if (taxRes.ok && taxData.ok) {
+      if (taxData.departments?.length) departments.value = taxData.departments.map((d) => d.label)
+      if (taxData.domains?.length) expertiseDomains.value = taxData.domains.map((d) => d.label)
+    }
   } catch {
     recruiters.value = []
   } finally {
     loading.value = false
   }
 })
+
+function handleSelectRegion(region) {
+  if (!region || selectedRegion.value === region.name) {
+    selectedRegion.value = ''
+    regionDepts.value = []
+    return
+  }
+  selectedRegion.value = region.name
+  regionDepts.value = region.departments || []
+}
 
 const filteredRecruiters = computed(() => {
   return recruiters.value.filter((rec) => {
@@ -37,8 +61,11 @@ const filteredRecruiters = computed(() => {
       rec.predilection.toLowerCase().includes(q)
     const deptCode = selectedDept.value ? selectedDept.value.slice(0, 2) : ''
     const matchDept = !deptCode || (rec.departments || []).includes(deptCode)
+    const matchRegion =
+      !regionDepts.value.length ||
+      (rec.departments || []).some((d) => regionDepts.value.includes(d))
     const matchDomain = !selectedDomain.value || (rec.expertises || []).includes(selectedDomain.value)
-    return matchText && matchDept && matchDomain
+    return matchText && matchDept && matchRegion && matchDomain
   })
 })
 </script>
@@ -47,14 +74,14 @@ const filteredRecruiters = computed(() => {
   <div>
     <section class="bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-4">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime mb-4">
           Annuaire Rézolibri
         </span>
         <h1 class="text-3xl sm:text-5xl font-extrabold max-w-3xl leading-tight">
           Trouvez votre <HighlightWord variant="stabilo" tone="pink">manager de carrière</HighlightWord> Rézolibri
         </h1>
         <p class="mt-4 text-slate-100/90 max-w-2xl text-base sm:text-lg">
-          Accédez aux fiches détaillées de nos recruteurs indépendants locaux pour optimiser votre recherche d'emploi ou vos recrutements.
+          Filtrez par région sur la carte interactive, par département ou par domaine d'expertise.
         </p>
 
         <div class="mt-8 bg-white rounded-2xl p-4 shadow-xl text-slate-900 grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -70,7 +97,7 @@ const filteredRecruiters = computed(() => {
           <RzSelect
             v-model="selectedDept"
             :options="departments"
-            placeholder="Tous les départements (25)"
+            placeholder="Tous les départements"
             searchable
             aria-label="Filtrer par département"
           />
@@ -85,68 +112,78 @@ const filteredRecruiters = computed(() => {
       </div>
     </section>
 
-    <section class="py-14 lg:py-20 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-sm font-extrabold text-brand-royal mb-6">
-          <span v-if="loading">Chargement des managers de carrières...</span>
-          <span v-else>{{ filteredRecruiters.length }} manager(s) de carrières affiché(s)</span>
-        </p>
-
-        <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div v-for="n in 3" :key="n" class="h-72 rounded-3xl bg-white border border-slate-200 animate-pulse" />
+    <section class="py-12 lg:py-16 bg-brand-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+          <FranceMap
+            :recruiters="recruiters"
+            :selected-region="selectedRegion"
+            @select-region="handleSelectRegion"
+          />
         </div>
 
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article v-for="rec in filteredRecruiters" :key="rec.id" class="slash-card p-6 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="flex items-center gap-4">
-                <img
-                  v-if="rec.photo"
-                  :src="rec.photo"
-                  :alt="rec.name"
-                  class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/60 shrink-0"
-                  loading="lazy"
-                />
-                <div
-                  v-else
-                  class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold text-lg flex items-center justify-center shrink-0"
-                >
-                  {{ rec.initials }}
+        <div class="lg:col-span-7">
+          <p class="text-sm font-extrabold text-brand-royal mb-5">
+            <span v-if="loading">Chargement des managers de carrières...</span>
+            <span v-else>{{ filteredRecruiters.length }} manager(s) de carrières affiché(s)</span>
+          </p>
+
+          <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div v-for="n in 4" :key="n" class="h-72 rounded-3xl bg-white border border-slate-200 animate-pulse" />
+          </div>
+
+          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <article v-for="rec in filteredRecruiters" :key="rec.id" class="slash-card p-6 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center gap-4">
+                  <img
+                    v-if="rec.photo"
+                    :src="rec.photo"
+                    :alt="rec.name"
+                    class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/60 shrink-0"
+                    loading="lazy"
+                  />
+                  <div
+                    v-else
+                    class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold text-lg flex items-center justify-center shrink-0"
+                  >
+                    {{ rec.initials }}
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-extrabold text-brand-navy">{{ rec.name }}</h2>
+                    <p class="text-sm font-semibold text-brand-pink flex items-center gap-1 mt-0.5">
+                      <MapPin class="w-4 h-4 shrink-0" />
+                      {{ rec.zone }}
+                    </p>
+                  </div>
                 </div>
+
                 <div>
-                  <h2 class="text-xl font-extrabold text-brand-navy">{{ rec.name }}</h2>
-                  <p class="text-sm font-semibold text-brand-pink flex items-center gap-1 mt-0.5">
-                    <MapPin class="w-4 h-4 shrink-0" />
-                    {{ rec.zone }}
-                  </p>
+                  <p class="text-xs font-extrabold uppercase text-slate-400">Prédilection</p>
+                  <p class="text-sm font-bold text-slate-800">{{ rec.predilection || 'Multi-secteurs' }}</p>
                 </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <span
+                    v-for="exp in rec.expertises"
+                    :key="exp"
+                    class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-navy text-xs font-bold"
+                  >
+                    {{ exp }}
+                  </span>
+                </div>
+
+                <blockquote v-if="rec.motto" class="text-sm italic text-slate-600 border-l-4 border-brand-pink pl-3">
+                  "{{ rec.motto }}"
+                </blockquote>
               </div>
 
-              <div>
-                <p class="text-xs font-extrabold uppercase text-slate-400">Prédilection</p>
-                <p class="text-sm font-bold text-slate-800">{{ rec.predilection || 'Multi-secteurs' }}</p>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5">
-                <span
-                  v-for="exp in rec.expertises"
-                  :key="exp"
-                  class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-navy text-xs font-bold"
-                >
-                  {{ exp }}
-                </span>
-              </div>
-
-              <blockquote v-if="rec.motto" class="text-sm italic text-slate-600 border-l-4 border-brand-pink pl-3">
-                "{{ rec.motto }}"
-              </blockquote>
-            </div>
-
-            <RouterLink :to="`/recruteurs/${rec.id}`" class="btn-primary w-full justify-center mt-6 text-sm">
-              <span>Contacter {{ rec.name.split(' ')[0] }}</span>
-              <ArrowRight class="w-4 h-4" />
-            </RouterLink>
-          </article>
+              <RouterLink :to="`/recruteurs/${rec.id}`" class="btn-primary w-full justify-center mt-6 text-sm">
+                <span>Contacter {{ rec.name.split(' ')[0] }}</span>
+                <ArrowRight class="w-4 h-4" />
+              </RouterLink>
+            </article>
+          </div>
         </div>
       </div>
     </section>

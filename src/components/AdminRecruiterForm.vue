@@ -1,8 +1,22 @@
 <script setup>
-import { reactive, ref, watch } from 'vue'
+import { reactive, ref, watch, onMounted } from 'vue'
 import { X, UploadCloud } from 'lucide-vue-next'
 import RzCheckbox from './ui/RzCheckbox.vue'
-import { departments, expertiseDomains } from '../data/recruiters'
+import { departments as fallbackDepts, expertiseDomains as fallbackDomains } from '../data/recruiters'
+
+const departments = ref(fallbackDepts)
+const expertiseDomains = ref(fallbackDomains)
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/taxonomies')
+    const data = await res.json()
+    if (res.ok && data.ok) {
+      if (data.departments?.length) departments.value = data.departments.map((d) => d.label)
+      if (data.domains?.length) expertiseDomains.value = data.domains.map((d) => d.label)
+    }
+  } catch {}
+})
 
 const props = defineProps({
   open: Boolean,

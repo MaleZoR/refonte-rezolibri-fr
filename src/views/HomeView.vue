@@ -5,10 +5,11 @@ import { Search, MapPin, Briefcase, ArrowRight, ArrowDown, ChevronLeft, ChevronR
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
+import ReviewsSection from '../components/ReviewsSection.vue'
+import { trackEvent } from '../utils/tracker'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
 import { candidatePillars, reassuranceVisuals } from '../data/jobs'
-import { articlesList } from '../data/articles'
 
 const router = useRouter()
 const pageRef = ref(null)
@@ -31,6 +32,7 @@ const loadingRecruiters = ref(true)
 const jobs = ref([])
 const jobsTotal = ref(0)
 const loadingJobs = ref(true)
+const homeArticles = ref([])
 
 async function loadRecruiters() {
   loadingRecruiters.value = true
@@ -61,9 +63,20 @@ async function loadJobs() {
   }
 }
 
+async function loadArticles() {
+  try {
+    const res = await fetch('/api/articles')
+    const data = await res.json()
+    if (res.ok && data.ok) homeArticles.value = (data.articles || []).slice(0, 6)
+  } catch {
+    homeArticles.value = []
+  }
+}
+
 onMounted(() => {
   loadRecruiters()
   loadJobs()
+  loadArticles()
 })
 
 const karaokeLines = [
@@ -103,8 +116,6 @@ const filteredJobs = computed(() => {
     return matchContract && matchText
   })
 })
-
-const homeArticles = articlesList.slice(0, 6)
 
 function handleHeroSearch() {
   if (searchTab.value === 'job') {
@@ -500,6 +511,7 @@ function slideTeam(dir) {
             target="_blank"
             rel="noopener noreferrer"
             class="slash-card p-5 flex items-center justify-between gap-4 group"
+            @click="trackEvent('click_offer', '/', job.title)"
           >
             <div>
               <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase bg-brand-soft text-brand-navy mb-2">
@@ -542,28 +554,30 @@ function slideTeam(dir) {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article
+          <RouterLink
             v-for="(art, idx) in homeArticles"
             :key="art.id"
-            class="slash-card overflow-hidden flex flex-col slash-reveal"
-            :data-delay="idx * 80"
+            :to="`/guides/${art.slug}`"
+            class="slash-card overflow-hidden flex flex-col group"
           >
-            <img :src="art.image" :alt="art.title" class="w-full h-48 object-cover" loading="lazy" />
+            <img v-if="art.image" :src="art.image" :alt="art.title" class="w-full h-48 object-cover" loading="lazy" />
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold text-brand-pink mb-2">{{ art.date }}</p>
-                <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-2">{{ art.title }}</h3>
+                <p class="text-xs font-bold text-brand-pink mb-2">{{ art.publishedDate }}</p>
+                <h3 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors leading-snug mb-2">{{ art.title }}</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">{{ art.excerpt }}</p>
               </div>
-              <RouterLink to="/espace-candidat-guide-emploi" class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-navy hover:text-brand-pink">
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-navy group-hover:text-brand-pink">
                 <span>Lire le guide</span>
                 <ArrowRight class="w-4 h-4" />
-              </RouterLink>
+              </span>
             </div>
-          </article>
+          </RouterLink>
         </div>
       </div>
     </section>
+
+    <ReviewsSection />
 
     <FaqTabs />
   </div>

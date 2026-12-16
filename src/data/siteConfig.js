@@ -23,8 +23,9 @@ export const siteConfig = {
   ],
   navigation: [
     { label: 'Trouver un job', to: '/envoyer-mon-cv' },
-    { label: 'Managers de carrières', to: '/recruteurs' },
+    { label: 'Managers', to: '/recruteurs' },
     { label: 'Entreprises', to: '/espace-entreprises' },
+    { label: 'Qui sommes-nous', to: '/qui-sommes-nous' },
     { label: 'Guides', to: '/espace-candidat-guide-emploi' },
   ],
   ctaNav: {

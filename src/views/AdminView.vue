@@ -2,6 +2,11 @@
 import { ref, computed, onMounted } from 'vue'
 import { Plus, Pencil, Trash2, LogOut, Eye, EyeOff, Lock } from 'lucide-vue-next'
 import AdminRecruiterForm from '../components/AdminRecruiterForm.vue'
+import AdminArticlesTab from '../components/admin/AdminArticlesTab.vue'
+import AdminTaxonomiesTab from '../components/admin/AdminTaxonomiesTab.vue'
+import AdminTeamTab from '../components/admin/AdminTeamTab.vue'
+import AdminReviewsTab from '../components/admin/AdminReviewsTab.vue'
+import AdminStatsTab from '../components/admin/AdminStatsTab.vue'
 import RzConfirmModal from '../components/ui/RzConfirmModal.vue'
 
 const authenticated = ref(false)
@@ -9,6 +14,16 @@ const checking = ref(true)
 const password = ref('')
 const loginError = ref('')
 const loggingIn = ref(false)
+
+const activeTab = ref('recruiters')
+const tabs = [
+  { id: 'recruiters', label: 'Recruteurs' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'taxonomies', label: 'Localisations & Domaines' },
+  { id: 'team', label: 'Équipe' },
+  { id: 'reviews', label: 'Avis' },
+  { id: 'stats', label: 'Statistiques' },
+]
 
 const recruiters = ref([])
 const loading = ref(false)
@@ -93,10 +108,6 @@ async function toggleActive(rec) {
   await loadRecruiters()
 }
 
-function askDeleteRecruiter(rec) {
-  pendingDelete.value = rec
-}
-
 async function confirmDeleteRecruiter() {
   if (!pendingDelete.value) return
   const id = pendingDelete.value.id
@@ -108,7 +119,7 @@ async function confirmDeleteRecruiter() {
 
 <template>
   <div class="min-h-screen bg-brand-cream pt-32 pb-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div v-if="checking" class="text-center py-20 text-slate-500 font-semibold">Vérification de session...</div>
 
       <!-- CONNEXION -->
@@ -119,7 +130,7 @@ async function confirmDeleteRecruiter() {
           </div>
           <div>
             <h1 class="text-2xl font-extrabold text-brand-navy">Back-Office Rézolibri</h1>
-            <p class="text-xs font-semibold text-slate-500">Gestion des managers de carrières — Espace Cassandre</p>
+            <p class="text-xs font-semibold text-slate-500">Espace Cassandre — Marketing &amp; Réseau</p>
           </div>
         </div>
 
@@ -141,98 +152,117 @@ async function confirmDeleteRecruiter() {
         </form>
       </div>
 
-      <!-- TABLEAU DE GESTION -->
+      <!-- HUB 6 ONGLETS -->
       <div v-else class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="section-tag mb-2">Back-office D1 + R2</span>
-            <h1 class="text-3xl font-extrabold text-brand-navy">Gestion des Managers de Carrières</h1>
+            <h1 class="text-3xl font-extrabold text-brand-navy">Espace Cassandre — Pilotage Rézolibri</h1>
           </div>
-          <div class="flex flex-wrap gap-3">
+          <button type="button" class="btn-secondary self-start" @click="logout">
+            <LogOut class="w-4 h-4" />
+            <span>Déconnexion</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pb-2 border-b border-brand-lavender/40">
+          <button
+            v-for="tab in tabs"
+            :key="tab.id"
+            type="button"
+            class="min-h-[44px] px-5 py-2 rounded-full text-sm font-bold transition-all"
+            :class="activeTab === tab.id ? 'bg-brand-navy text-white shadow-md' : 'bg-white text-brand-navy border border-brand-lavender/50 hover:bg-brand-soft'"
+            @click="activeTab = tab.id"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+
+        <!-- ONGLET RECRUTEURS -->
+        <div v-if="activeTab === 'recruiters'" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <input
+              v-model="search"
+              type="text"
+              placeholder="Rechercher par nom ou zone..."
+              class="w-full sm:w-80 min-h-[46px] px-4 rounded-xl border border-slate-300 bg-white text-sm slash-input"
+            />
             <button type="button" class="btn-primary" @click="openCreate">
               <Plus class="w-4 h-4" />
               <span>Nouveau manager</span>
             </button>
-            <button type="button" class="btn-secondary" @click="logout">
-              <LogOut class="w-4 h-4" />
-              <span>Déconnexion</span>
-            </button>
+          </div>
+
+          <div v-if="loading" class="text-center py-12 text-slate-500">Chargement depuis Cloudflare D1...</div>
+
+          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <article
+              v-for="rec in filtered"
+              :key="rec.id"
+              class="slash-card p-5 flex items-center justify-between gap-4"
+              :class="{ 'opacity-60': !rec.active }"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <img
+                  v-if="rec.photo"
+                  :src="rec.photo"
+                  :alt="rec.name"
+                  class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border border-brand-lavender shrink-0"
+                />
+                <div v-else class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+                  {{ rec.name.slice(0, 2).toUpperCase() }}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-extrabold text-brand-navy truncate">{{ rec.name }}</h2>
+                    <span
+                      class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase"
+                      :class="rec.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'"
+                    >
+                      {{ rec.active ? 'Actif' : 'Masqué' }}
+                    </span>
+                  </div>
+                  <p class="text-xs font-semibold text-brand-pink truncate">{{ rec.zone }}</p>
+                  <p class="text-xs text-slate-500 truncate">{{ rec.predilection || 'Multi-secteurs' }}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  :title="rec.active ? 'Masquer' : 'Activer'"
+                  class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-brand-soft text-brand-navy flex items-center justify-center"
+                  @click="toggleActive(rec)"
+                >
+                  <Eye v-if="rec.active" class="w-4 h-4" />
+                  <EyeOff v-else class="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  title="Modifier"
+                  class="w-10 h-10 rounded-xl bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center"
+                  @click="openEdit(rec)"
+                >
+                  <Pencil class="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  title="Supprimer"
+                  class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
+                  @click="pendingDelete = rec"
+                >
+                  <Trash2 class="w-4 h-4" />
+                </button>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-4">
-          <input
-            v-model="search"
-            type="text"
-            placeholder="Rechercher par nom ou zone..."
-            class="w-full sm:w-80 min-h-[46px] px-4 rounded-xl border border-slate-300 bg-white text-sm slash-input"
-          />
-          <span class="text-sm font-bold text-brand-navy">{{ filtered.length }} fiche(s)</span>
-        </div>
-
-        <div v-if="loading" class="text-center py-12 text-slate-500">Chargement depuis Cloudflare D1...</div>
-
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <article
-            v-for="rec in filtered"
-            :key="rec.id"
-            class="slash-card p-5 flex items-center justify-between gap-4"
-            :class="{ 'opacity-60': !rec.active }"
-          >
-            <div class="flex items-center gap-4 min-w-0">
-              <img
-                v-if="rec.photo"
-                :src="rec.photo"
-                :alt="rec.name"
-                class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border border-brand-lavender shrink-0"
-              />
-              <div v-else class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
-                {{ rec.name.slice(0, 2).toUpperCase() }}
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <h2 class="font-extrabold text-brand-navy truncate">{{ rec.name }}</h2>
-                  <span
-                    class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase"
-                    :class="rec.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'"
-                  >
-                    {{ rec.active ? 'Actif' : 'Masqué' }}
-                  </span>
-                </div>
-                <p class="text-xs font-semibold text-brand-pink truncate">{{ rec.zone }}</p>
-                <p class="text-xs text-slate-500 truncate">{{ rec.predilection || 'Multi-secteurs' }}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                :title="rec.active ? 'Masquer' : 'Activer'"
-                class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-brand-soft text-brand-navy flex items-center justify-center"
-                @click="toggleActive(rec)"
-              >
-                <Eye v-if="rec.active" class="w-4 h-4" />
-                <EyeOff v-else class="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                title="Modifier"
-                class="w-10 h-10 rounded-xl bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center"
-                @click="openEdit(rec)"
-              >
-                <Pencil class="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                title="Supprimer"
-                class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
-                @click="askDeleteRecruiter(rec)"
-              >
-                <Trash2 class="w-4 h-4" />
-              </button>
-            </div>
-          </article>
-        </div>
+        <AdminArticlesTab v-else-if="activeTab === 'articles'" />
+        <AdminTaxonomiesTab v-else-if="activeTab === 'taxonomies'" />
+        <AdminTeamTab v-else-if="activeTab === 'team'" />
+        <AdminReviewsTab v-else-if="activeTab === 'reviews'" />
+        <AdminStatsTab v-else-if="activeTab === 'stats'" />
       </div>
     </div>
 

@@ -45,6 +45,9 @@ import { siteConfig } from '../data/siteConfig'
             <li><RouterLink to="/espace-entreprises-nos-solutions" class="hover:text-white">Nos solutions RH</RouterLink></li>
             <li><RouterLink to="/espace-recruteurs" class="hover:text-white">Devenir manager de carrières</RouterLink></li>
             <li><RouterLink to="/espace-recruteurs-les-avantages" class="hover:text-white">Avantages du réseau</RouterLink></li>
+            <li><RouterLink to="/espace-recruteurs-guides" class="hover:text-white">Guides Recruteurs</RouterLink></li>
+            <li><RouterLink to="/qui-sommes-nous" class="hover:text-white">Qui sommes-nous</RouterLink></li>
+            <li><RouterLink to="/donner-mon-avis" class="hover:text-white">Donner mon avis</RouterLink></li>
             <li><a :href="siteConfig.externalLinks.simulator" target="_blank" rel="noopener noreferrer" class="hover:text-white">Simulateur de revenus</a></li>
           </ul>
         </div>

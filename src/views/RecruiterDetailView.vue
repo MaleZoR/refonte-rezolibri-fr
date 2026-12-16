@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, ExternalLink, CheckCircle2, ChevronDown, ArrowRigh
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
+import { trackEvent } from '../utils/tracker'
 import { siteConfig } from '../data/siteConfig'
 import { recruiterReasons } from '../data/recruiters'
 
@@ -253,13 +254,21 @@ onUnmounted(() => {
 
               <!-- 3 CARTES CONTACT DIRECT FAÇON SLASH -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <a :href="contactPhoneHref" class="slash-glass p-4 hover:bg-white/20 transition-colors">
+                <a
+                  :href="contactPhoneHref"
+                  class="slash-glass p-4 hover:bg-white/20 transition-colors"
+                  @click="trackEvent('click_phone', `/recruteurs/${recruiter.id}`, recruiter.name)"
+                >
                   <p class="text-xs uppercase font-extrabold text-brand-lime flex items-center gap-1.5">
                     <Phone class="w-3.5 h-3.5" /> Téléphone
                   </p>
                   <p class="font-bold text-sm mt-1 truncate">{{ contactPhone }}</p>
                 </a>
-                <a :href="`mailto:${contactEmail}`" class="slash-glass p-4 hover:bg-white/20 transition-colors">
+                <a
+                  :href="`mailto:${contactEmail}`"
+                  class="slash-glass p-4 hover:bg-white/20 transition-colors"
+                  @click="trackEvent('click_email', `/recruteurs/${recruiter.id}`, recruiter.name)"
+                >
                   <p class="text-xs uppercase font-extrabold text-brand-pinkSoft flex items-center gap-1.5">
                     <Mail class="w-3.5 h-3.5" /> E-mail
                   </p>
