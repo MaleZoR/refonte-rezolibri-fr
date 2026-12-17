@@ -281,7 +281,7 @@ function slideTeam(dir) {
 <template>
   <div ref="pageRef">
     <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN ÉPURÉE + DOUBLE CTA) -->
-    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24 lg:min-h-[72vh] flex items-center">
+    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white min-h-screen min-h-[100dvh] pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center">
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"

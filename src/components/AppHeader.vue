@@ -1,9 +1,12 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { Menu, X, ArrowRight } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
 
+const route = useRoute()
 const mobileOpen = ref(false)
+const headerRevealed = ref(route.path !== '/')
 const morph = ref(0)
 const scrollProgress = ref(0)
 const viewportWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1440)
@@ -11,6 +14,7 @@ const hoverPill = ref({ left: 0, width: 0, height: 36, visible: false })
 
 let targetMorph = 0
 let raf = 0
+let revealTimer = null
 let reducedMotion = false
 
 const lerp = (a, b, t) => a + (b - a) * t
@@ -34,6 +38,10 @@ function tick() {
 
 function updateScroll() {
   const y = window.scrollY || 0
+  if (!headerRevealed.value && y > 10) {
+    clearTimeout(revealTimer)
+    headerRevealed.value = true
+  }
   targetMorph = Math.min(1, Math.max(0, y / 180))
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight
   scrollProgress.value = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0
@@ -45,15 +53,33 @@ function onResize() {
   updateScroll()
 }
 
+watch(
+  () => route.path,
+  (path) => {
+    if (path !== '/') {
+      clearTimeout(revealTimer)
+      headerRevealed.value = true
+    }
+  }
+)
+
 onMounted(() => {
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   viewportWidth.value = window.innerWidth || 1440
+  if (reducedMotion || route.path !== '/' || (window.scrollY || 0) > 20) {
+    headerRevealed.value = true
+  } else {
+    revealTimer = setTimeout(() => {
+      headerRevealed.value = true
+    }, 2000)
+  }
   updateScroll()
   window.addEventListener('scroll', updateScroll, { passive: true })
   window.addEventListener('resize', onResize, { passive: true })
 })
 
 onUnmounted(() => {
+  clearTimeout(revealTimer)
   cancelAnimationFrame(raf)
   window.removeEventListener('scroll', updateScroll)
   window.removeEventListener('resize', onResize)
@@ -81,6 +107,9 @@ const headerWrapperStyle = computed(() => {
     top: `${lerp(12, 0, t).toFixed(1)}px`,
     paddingLeft: `${pad.toFixed(1)}px`,
     paddingRight: `${pad.toFixed(1)}px`,
+    transform: headerRevealed.value ? 'translate3d(0, 0, 0)' : 'translate3d(0, -140%, 0)',
+    opacity: headerRevealed.value ? 1 : 0,
+    transition: 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease-out',
   }
 })
 
@@ -167,7 +196,8 @@ const burgerStyle = computed(() => {
 <template>
   <header class="fixed inset-x-0 z-50 pointer-events-none" :style="headerWrapperStyle">
     <div
-      class="relative mx-auto w-full pointer-events-auto backdrop-blur-[20px] flex items-center will-change-transform"
+      class="relative mx-auto w-full backdrop-blur-[20px] flex items-center will-change-transform"
+      :class="headerRevealed ? 'pointer-events-auto' : 'pointer-events-none'"
       :style="barStyle"
     >
       <div class="max-w-7xl mx-auto w-full px-4 sm:px-7 flex items-center justify-between gap-4">
