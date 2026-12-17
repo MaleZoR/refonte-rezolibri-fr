@@ -199,8 +199,8 @@ function slideTeam(dir) {
 
 <template>
   <div ref="pageRef">
-    <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN EN BACKGROUND + PARALLAX + DOUBLE RECHERCHE) -->
-    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24 lg:min-h-[78vh] flex items-center">
+    <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN ÉPURÉE + DOUBLE CTA) -->
+    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-24 lg:pt-36 lg:pb-28 lg:min-h-[74vh] flex items-center">
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"
@@ -240,98 +240,89 @@ function slideTeam(dir) {
         <Pause v-if="videoPlaying" class="w-4 h-4" />
         <Play v-else class="w-4 h-4 ml-0.5" />
       </button>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            <span class="hero-line-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
-              <Sparkles class="w-4 h-4 text-brand-pink" />
-              Votre réseau de recrutement humain &amp; local
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight">
-              <span class="block hero-line-enter hero-delay-1">Révélez votre <HighlightWord variant="stabilo" tone="pink">potentiel</HighlightWord>,</span>
-              <span class="block hero-line-enter hero-delay-2 mt-1">boostez votre avenir pro</span>
-            </h1>
-            <p class="hero-line-enter hero-delay-3 text-base sm:text-lg text-slate-100/90 max-w-xl leading-relaxed">
-              Un accompagnement humain et local pour trouver le bon poste ou lancer votre activité d'indépendant.
-            </p>
-
-            <!-- DOUBLE BARRE DE RECHERCHE À SWITCH COULEUR DYNAMIQUE FAÇON SLASH -->
-            <div
-              class="hero-line-enter hero-delay-3 rounded-2xl p-3 sm:p-4 shadow-2xl transition-colors duration-300"
-              :class="searchTab === 'job' ? 'bg-brand-pink text-white' : 'bg-brand-lime text-brand-ink'"
-            >
-              <div class="flex flex-wrap gap-2 mb-3">
-                <button
-                  type="button"
-                  class="px-4 py-2 rounded-xl text-sm font-extrabold transition-all"
-                  :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-white/60 text-brand-ink hover:bg-white'"
-                  @click="searchTab = 'job'"
-                >
-                  Trouver un job
-                </button>
-                <button
-                  type="button"
-                  class="px-4 py-2 rounded-xl text-sm font-extrabold transition-all"
-                  :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-white/25 text-white hover:bg-white/35'"
-                  @click="searchTab = 'recruiter'"
-                >
-                  Trouver un manager de carrières
-                </button>
-              </div>
-              <form class="grid grid-cols-1 sm:grid-cols-12 gap-2.5" @submit.prevent="handleHeroSearch">
-                <div class="sm:col-span-5 relative text-brand-ink">
-                  <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    v-model="heroQuery"
-                    type="text"
-                    :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
-                    class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-white text-sm slash-input"
-                  />
-                </div>
-                <div class="sm:col-span-4 relative text-brand-ink">
-                  <MapPin class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    v-model="heroLocation"
-                    type="text"
-                    placeholder="Où ? (ville, département)"
-                    class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-white text-sm slash-input"
-                  />
-                </div>
-                <div class="sm:col-span-3">
-                  <button
-                    type="submit"
-                    class="w-full min-h-[48px] px-4 rounded-xl font-extrabold text-sm bg-brand-navy text-white hover:bg-brand-violet transition-colors duration-200"
-                  >
-                    Rechercher
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 lg:self-end hero-line-enter hero-delay-2 will-change-transform" :style="mediaFloatStyle">
-            <!-- CARTE CTA SECONDAIRE INVERSIBLE FAÇON SLASH -->
-            <RouterLink to="/espace-recruteurs" class="block slash-cta-card group">
-              <div class="flex items-center justify-between gap-4">
-                <div>
-                  <p class="text-xs font-extrabold uppercase tracking-wider opacity-80">Devenir manager de carrières</p>
-                  <p class="text-lg font-extrabold mt-0.5">Je me lance avec Rézolibri — indépendant, mais jamais seul !</p>
-                </div>
-                <span class="w-12 h-12 rounded-full bg-brand-ink text-brand-lime group-hover:bg-brand-lime group-hover:text-brand-ink flex items-center justify-center shrink-0 transition-colors duration-300">
-                  <ArrowRight class="w-5 h-5" />
-                </span>
-              </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-3xl space-y-6">
+          <span class="hero-line-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
+            <Sparkles class="w-4 h-4 text-brand-pink" />
+            Votre réseau de recrutement humain &amp; local
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight">
+            <span class="block hero-line-enter hero-delay-1">Révélez votre <HighlightWord variant="stabilo" tone="pink">potentiel</HighlightWord>,</span>
+            <span class="block hero-line-enter hero-delay-2 mt-1">boostez votre avenir pro</span>
+          </h1>
+          <p class="hero-line-enter hero-delay-3 text-base sm:text-lg text-slate-100/90 max-w-xl leading-relaxed">
+            Un accompagnement humain et local pour trouver le bon poste ou lancer votre activité d'indépendant.
+          </p>
+          <div class="hero-line-enter hero-delay-3 flex flex-wrap gap-3.5 pt-2">
+            <RouterLink to="/espace-recruteurs" class="btn-lime">
+              <span>Devenir manager de carrières</span>
+              <ArrowRight class="w-4 h-4" />
+            </RouterLink>
+            <RouterLink to="/simulateur?src=hero" class="btn-slash-outline">
+              Simuler mes revenus
             </RouterLink>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- DOCK DE RECHERCHE CHARNIÈRE SOUS LE HERO -->
+    <div class="relative z-20 -mt-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border-2 border-brand-soft">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button
+            type="button"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+            :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
+            @click="searchTab = 'job'"
+          >
+            Trouver un job
+          </button>
+          <button
+            type="button"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+            :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
+            @click="searchTab = 'recruiter'"
+          >
+            Trouver un manager de carrières
+          </button>
+        </div>
+        <form class="grid grid-cols-1 sm:grid-cols-12 gap-2.5" @submit.prevent="handleHeroSearch">
+          <div class="sm:col-span-5 relative text-brand-ink">
+            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              v-model="heroQuery"
+              type="text"
+              :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
+              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
+            />
+          </div>
+          <div class="sm:col-span-4 relative text-brand-ink">
+            <MapPin class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              v-model="heroLocation"
+              type="text"
+              placeholder="Où ? (ville, département)"
+              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
+            />
+          </div>
+          <div class="sm:col-span-3">
+            <button
+              type="submit"
+              class="w-full min-h-[48px] px-4 rounded-xl font-extrabold text-sm bg-brand-pink text-white hover:bg-brand-navy transition-colors duration-200 cursor-pointer"
+            >
+              Rechercher
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- BLOC MANIFESTE BENTO LUMINEUX RÉZOLIBRI -->
     <section
       id="manifeste-karaoke"
       ref="karaokeRef"
-      class="bg-brand-soft py-16 lg:py-24 border-y border-brand-lavender/40"
+      class="bg-brand-soft pt-24 pb-16 lg:pt-28 lg:pb-24 -mt-8 border-b border-brand-lavender/40"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Colonne Gauche : Jauge + Karaoké -->
@@ -407,6 +398,23 @@ function slideTeam(dir) {
     />
 
     <HomeTeamSupport />
+
+    <!-- CTA INDÉPENDANT MAIS JAMAIS SEUL (SOUS L'ÉQUIPE SIÈGE) -->
+    <div class="bg-brand-cream pb-16 -mt-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <RouterLink to="/espace-recruteurs" class="block slash-cta-card group">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider opacity-80">Devenir manager de carrières</p>
+              <p class="text-lg sm:text-xl font-extrabold mt-0.5">Je me lance avec Rézolibri — indépendant, mais jamais seul !</p>
+            </div>
+            <span class="w-12 h-12 rounded-full bg-brand-ink text-brand-lime group-hover:bg-brand-lime group-hover:text-brand-ink flex items-center justify-center shrink-0 transition-colors duration-300">
+              <ArrowRight class="w-5 h-5" />
+            </span>
+          </div>
+        </RouterLink>
+      </div>
+    </div>
 
     <!-- BANDEAU COMPTEURS ANIMÉS XXL + STICKER ROTATIF AU SCROLL FAÇON SLASH -->
     <section class="relative overflow-hidden py-16 lg:py-24 bg-brand-ink text-white">
