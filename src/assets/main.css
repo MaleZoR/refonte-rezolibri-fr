@@ -6,12 +6,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Figtree', 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
   }
 
   body {
     padding-bottom: env(safe-area-inset-bottom);
     background-color: #FCFAF7;
     color: #232034;
+    overflow-x: clip;
   }
 
   * {

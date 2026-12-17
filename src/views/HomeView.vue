@@ -6,6 +6,8 @@ import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
 import ReviewsSection from '../components/ReviewsSection.vue'
+import HomeSpotlight from '../components/HomeSpotlight.vue'
+import HomeTeamSupport from '../components/HomeTeamSupport.vue'
 import { trackEvent } from '../utils/tracker'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
@@ -47,21 +49,10 @@ function shuffleList(list) {
 async function loadRecruiters() {
   loadingRecruiters.value = true
   try {
-    const [recRes, geoRes] = await Promise.all([
-      fetch('/api/recruiters'),
-      fetch('/api/geo').catch(() => null),
-    ])
+    const recRes = await fetch('/api/recruiters')
     const data = await recRes.json()
     if (recRes.ok && data.ok) recruiters.value = data.recruiters || []
-
-    let dept = ''
-    if (geoRes && geoRes.ok) {
-      const geo = await geoRes.json()
-      if (geo.ok && geo.department) dept = geo.department
-    }
-    const locals = dept ? recruiters.value.filter((r) => (r.departments || []).includes(dept)) : []
-    const rest = dept ? recruiters.value.filter((r) => !(r.departments || []).includes(dept)) : recruiters.value
-    homeRecruiters.value = [...shuffleList(locals), ...shuffleList(rest)].slice(0, 8)
+    homeRecruiters.value = shuffleList(recruiters.value).slice(0, 8)
   } catch {
     recruiters.value = []
     homeRecruiters.value = []
@@ -358,126 +349,13 @@ function slideTeam(dir) {
       </div>
     </section>
 
-    <!-- CARROUSEL MANAGERS EN QUINCONCE FAÇON SLASH -->
-    <section class="py-16 lg:py-24 bg-white overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 slash-reveal">
-          <div>
-            <span class="section-tag mb-3">
-              <Users class="w-4 h-4" />
-              Proximité &amp; terrain
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-              Vos managers de carrières <HighlightWord variant="wing" tone="pink">locaux</HighlightWord>
-            </h2>
-          </div>
-          <div class="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Précédent"
-              class="w-12 h-12 rounded-full border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors duration-300"
-              @click="slideTeam(-1)"
-            >
-              <ChevronLeft class="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Suivant"
-              class="w-12 h-12 rounded-full border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors duration-300"
-              @click="slideTeam(1)"
-            >
-              <ChevronRight class="w-5 h-5" />
-            </button>
-            <RouterLink to="/recruteurs" class="btn-secondary ml-2">
-              Carte &amp; tous les managers
-            </RouterLink>
-          </div>
-        </div>
+    <HomeSpotlight
+      :recruiters="homeRecruiters"
+      :jobs-count-by-agency="jobsCountByAgency"
+      :loading="loadingRecruiters"
+    />
 
-        <div
-          v-if="loadingRecruiters"
-          class="flex gap-5 overflow-hidden"
-        >
-          <div v-for="n in 5" :key="n" class="shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl bg-slate-100 animate-pulse" />
-        </div>
-
-        <div
-          v-else
-          ref="teamTrackRef"
-          class="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
-        >
-          <RouterLink
-            v-for="rec in homeRecruiters"
-            :key="rec.id"
-            :to="`/recruteurs/${rec.id}`"
-            class="group relative shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl overflow-hidden snap-start shadow-card hover:shadow-2xl transition-all duration-300 bg-brand-navy block"
-          >
-            <img
-              v-if="rec.photo"
-              :src="rec.photo"
-              :alt="rec.name"
-              class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <div
-              v-else
-              class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-royal to-brand-pink text-white text-5xl font-extrabold"
-            >
-              {{ rec.initials }}
-            </div>
-
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/45 to-brand-navy/10" />
-
-            <div class="absolute top-4 left-4 right-4 flex items-start justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-brand-navy/65 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold truncate max-w-[175px]">
-                {{ rec.zone }}
-              </span>
-              <span
-                v-if="rec.clicnworkAgencyUid && jobsCountByAgency[rec.clicnworkAgencyUid]"
-                class="px-2.5 py-1 rounded-full bg-brand-lime text-brand-ink text-[11px] font-extrabold shrink-0"
-              >
-                {{ jobsCountByAgency[rec.clicnworkAgencyUid] }} offre(s)
-              </span>
-            </div>
-
-            <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-lime mb-1 truncate">
-                {{ rec.predilection }}
-              </p>
-              <h3 class="text-2xl font-extrabold leading-tight mb-1.5">{{ rec.name }}</h3>
-              <p class="text-xs italic text-slate-200/90 line-clamp-2 mb-4">"{{ rec.motto }}"</p>
-              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white group-hover:text-brand-lime transition-colors">
-                <span>Découvrir sa fiche</span>
-                <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-              </span>
-            </div>
-          </RouterLink>
-
-          <RouterLink
-            to="/espace-recruteurs"
-            class="group relative shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl overflow-hidden snap-start shadow-card hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-brand-navy via-brand-royal to-brand-pink p-6 flex flex-col justify-between text-white"
-          >
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-[11px] font-extrabold uppercase tracking-wider">
-                Territoires ouverts
-              </span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-extrabold leading-tight mb-3">
-                Et si c'était vous sur votre département ?
-              </h3>
-              <p class="text-sm text-white/85 leading-relaxed">
-                Rejoignez le réseau Rézolibri en tant que Manager de carrières indépendant, avec 0 commission prélevée sur vos filleuls.
-              </p>
-            </div>
-            <span class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-brand-lime text-brand-ink font-extrabold text-sm group-hover:bg-brand-limeHover transition-colors">
-              <span>Devenir Manager</span>
-              <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-            </span>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
+    <HomeTeamSupport />
 
     <!-- BANDEAU COMPTEURS ANIMÉS XXL + STICKER ROTATIF AU SCROLL FAÇON SLASH -->
     <section class="relative overflow-hidden py-16 lg:py-24 bg-brand-ink text-white">
