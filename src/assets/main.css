@@ -179,35 +179,54 @@
   .rz-range {
     -webkit-appearance: none;
     appearance: none;
+    background: transparent;
+  }
+
+  .rz-range::-webkit-slider-runnable-track {
+    height: 10px;
+    background: transparent;
+    border: none;
+  }
+
+  .rz-range::-moz-range-track {
+    height: 10px;
+    background: transparent;
+    border: none;
   }
 
   .rz-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+    margin-top: -8px;
     border-radius: 9999px;
     background: #FFFFFF;
-    border: 4px solid #FF4DBF;
-    box-shadow: 0 4px 14px rgba(255, 77, 191, 0.45);
+    border: 4px solid #FF0AA5;
+    box-shadow: 0 4px 14px rgba(62, 0, 126, 0.25);
     cursor: pointer;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
   .rz-range::-webkit-slider-thumb:hover {
     transform: scale(1.12);
-    border-color: #FF0AA5;
+    border-color: #3E007E;
   }
 
   .rz-range::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 9999px;
     background: #FFFFFF;
-    border: 4px solid #FF4DBF;
-    box-shadow: 0 4px 14px rgba(255, 77, 191, 0.45);
+    border: 4px solid #FF0AA5;
+    box-shadow: 0 4px 14px rgba(62, 0, 126, 0.25);
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .rz-range::-moz-range-thumb:hover {
+    transform: scale(1.12);
+    border-color: #3E007E;
   }
 
   .manifesto-dots {

@@ -18,10 +18,6 @@ const sliderPercent = computed(() => {
   return ((clamped - 0.5) / 49.5) * 100
 })
 
-const sliderTrackStyle = computed(() => ({
-  background: `linear-gradient(90deg, #A9FE00 0%, #FF4DBF ${sliderPercent.value}%, #E5E7EB ${sliderPercent.value}%)`,
-}))
-
 function stepEtp(delta) {
   const next = Math.min(100, Math.max(0.5, Math.round((props.etp + delta) * 2) / 2))
   emit('update:etp', next)
@@ -108,18 +104,25 @@ function handleTargetInput(e) {
       </div>
 
       <div>
-        <input
-          :value="Math.min(etp, 50)"
-          type="range"
-          min="0.5"
-          max="50"
-          step="0.5"
-          aria-label="Curseur ETP"
-          class="rz-range w-full min-h-[44px] py-2"
-          :style="sliderTrackStyle"
-          @input="(e) => emit('update:etp', parseFloat(e.target.value))"
-        />
-        <div class="flex justify-between text-xs font-bold text-slate-400 mt-1.5">
+        <div class="relative flex items-center min-h-[44px]">
+          <div class="w-full h-2.5 rounded-full bg-brand-lavender/35 overflow-hidden pointer-events-none">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-brand-navy via-brand-royal to-brand-pink"
+              :style="{ width: `${sliderPercent}%` }"
+            />
+          </div>
+          <input
+            :value="Math.min(etp, 50)"
+            type="range"
+            min="0.5"
+            max="50"
+            step="0.5"
+            aria-label="Curseur ETP"
+            class="rz-range absolute inset-0 w-full h-full bg-transparent cursor-pointer"
+            @input="(e) => emit('update:etp', parseFloat(e.target.value))"
+          />
+        </div>
+        <div class="flex justify-between text-xs font-bold text-slate-400 mt-1">
           <span>0,5 ETP</span>
           <span>15 ETP</span>
           <span>30 ETP</span>
