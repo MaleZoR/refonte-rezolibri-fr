@@ -246,19 +246,27 @@ const steps = [
                 class="grid gap-3 w-full"
                 :class="recruiters.length > 5 ? 'grid-cols-6' : 'grid-cols-5'"
               >
-                <img
+                <RouterLink
                   v-for="rec in featuredRecruiters"
                   :key="rec.id"
-                  :src="rec.photo"
-                  :alt="rec.name"
-                  class="w-full aspect-square rounded-full object-cover border-2 border-white/25 bg-brand-soft shadow-md"
-                />
-                <span
+                  :to="`/recruteurs/${rec.id}`"
+                  :title="`${rec.name} — ${rec.zone}`"
+                  class="group block rounded-full"
+                >
+                  <img
+                    :src="rec.photo"
+                    :alt="rec.name"
+                    class="w-full aspect-square rounded-full object-cover border-2 border-white/25 bg-brand-soft shadow-md group-hover:scale-105 group-hover:border-brand-lime transition-all duration-200"
+                  />
+                </RouterLink>
+                <RouterLink
                   v-if="recruiters.length > 5"
-                  class="w-full aspect-square rounded-full bg-brand-lime text-brand-ink border-2 border-white/25 font-extrabold text-sm flex items-center justify-center shadow-md"
+                  to="/recruteurs"
+                  title="Voir tous les Managers de carrières"
+                  class="w-full aspect-square rounded-full bg-brand-lime text-brand-ink border-2 border-white/25 font-extrabold text-sm flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-200"
                 >
                   +{{ recruiters.length - 5 }}
-                </span>
+                </RouterLink>
               </div>
               <p class="text-xs sm:text-sm text-slate-200 font-medium">
                 Votre CV est lu par de vrais <strong class="text-white">Managers de carrières locaux</strong>.
