@@ -15,6 +15,20 @@ function selectTab(id) {
   openIndex.value = 0
 }
 
+function parseFaqSegments(text) {
+  const segments = []
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g
+  let last = 0
+  let match
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) segments.push({ text: text.slice(last, match.index) })
+    segments.push({ label: match[1], to: match[2] })
+    last = match.index + match[0].length
+  }
+  if (last < text.length) segments.push({ text: text.slice(last) })
+  return segments
+}
+
 let faqScriptEl = null
 
 onMounted(() => {
@@ -25,7 +39,7 @@ onMounted(() => {
     t.items.map((item) => ({
       '@type': 'Question',
       name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
+      acceptedAnswer: { '@type': 'Answer', text: item.a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
     }))
   )
   faqScriptEl = document.createElement('script')
@@ -98,7 +112,16 @@ onUnmounted(() => {
             :style="{ maxHeight: openIndex === idx ? '640px' : '0px', opacity: openIndex === idx ? 1 : 0 }"
           >
             <div class="px-4 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
-              {{ item.a }}
+              <template v-for="(seg, sIdx) in parseFaqSegments(item.a)" :key="sIdx">
+                <RouterLink
+                  v-if="seg.to"
+                  :to="seg.to"
+                  class="text-brand-pink font-bold underline decoration-brand-pink/50 hover:text-brand-royal transition"
+                >
+                  {{ seg.label }}
+                </RouterLink>
+                <template v-else>{{ seg.text }}</template>
+              </template>
             </div>
           </div>
         </div>

@@ -9,7 +9,7 @@ export const faqTabs = [
       },
       {
         q: 'Comment prendre contact avec un recruteur ?',
-        a: 'Rendez-vous sur l\'annuaire Managers de carrières (/recruteurs) pour filtrer par département ou domaine d\'expertise, ou déposez directement votre CV via le formulaire dédié (/envoyer-mon-cv).',
+        a: 'Rendez-vous sur l\'[annuaire Managers de carrières](/recruteurs) pour filtrer par département ou domaine d\'expertise, ou déposez directement votre CV via le [formulaire dédié](/envoyer-mon-cv).',
       },
       {
         q: 'Puis-je contacter plusieurs recruteurs ?',
@@ -49,7 +49,7 @@ export const faqTabs = [
       },
       {
         q: 'Comment fonctionne la rémunération chez Rézolibri ?',
-        a: 'Chaque manager de carrières démarre avec 0 € de droit d\'entrée et un pack mensuel fixe donnant accès aux outils (CRM, CVthèque, jobboards) et au support administratif du siège. Vous pouvez estimer votre revenu net en ligne sur le simulateur (/simulateur).',
+        a: 'Chaque manager de carrières démarre avec 0 € de droit d\'entrée et un pack mensuel fixe donnant accès aux outils (CRM, CVthèque, jobboards) et au support administratif du siège. Vous pouvez estimer votre activité en ligne sur notre [simulateur de revenus](/simulateur).',
       },
       {
         q: 'Quel statut juridique faut-il pour devenir manager de carrières ?',
@@ -61,7 +61,7 @@ export const faqTabs = [
       },
       {
         q: 'Comment rejoindre le réseau des Colibris ?',
-        a: 'Remplissez le formulaire de prise de contact (/espace-recruteurs-rejoindre-le-reseau) pour être rappelé rapidement et échanger sur votre projet professionnel.',
+        a: 'Remplissez le [formulaire de prise de contact](/espace-recruteurs-rejoindre-le-reseau) pour être rappelé rapidement et échanger sur votre projet professionnel.',
       },
     ],
   },
