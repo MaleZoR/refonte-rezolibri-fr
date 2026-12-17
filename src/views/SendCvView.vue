@@ -10,11 +10,22 @@ const DEFAULT_AGENCY = '1749133145266x811487441563156500'
 
 const route = useRoute()
 const recruiters = ref([])
+const featuredRecruiters = ref([])
+const visitorGeo = ref(null)
 const targetManager = ref('')
 const cvFile = ref(null)
 const dragging = ref(false)
 const parsingCv = ref(false)
 const cvPrefilled = ref(false)
+
+function shuffle(list) {
+  const arr = [...list]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
 
 const form = reactive({
   prenom: '',
@@ -32,13 +43,21 @@ const loading = ref(false)
 const error = ref('')
 const success = ref('')
 
+const activeDept = computed(() => {
+  const match = String(form.localisation || '').match(/\b(\d{2}|2A|2B)\b/i)
+  if (match) return match[1].toUpperCase()
+  return visitorGeo.value?.department || ''
+})
+
 const agencyOptions = computed(() => {
-  const mapped = recruiters.value
-    .filter((r) => r.clicnworkAgencyUid)
-    .map((r) => ({ label: `${r.name} — ${r.zone}`, value: r.clicnworkAgencyUid }))
+  const dept = activeDept.value
+  const mapped = recruiters.value.filter((r) => r.clicnworkAgencyUid)
+  const local = dept ? mapped.filter((r) => (r.departments || []).includes(dept)) : []
+  const others = dept ? mapped.filter((r) => !(r.departments || []).includes(dept)) : mapped
   return [
+    ...local.map((r) => ({ label: `📍 ${r.name} — ${r.zone}`, value: r.clicnworkAgencyUid })),
     { label: 'Rézolibri — Orientation automatique (toute la France)', value: DEFAULT_AGENCY },
-    ...mapped,
+    ...others.map((r) => ({ label: `${r.name} — ${r.zone}`, value: r.clicnworkAgencyUid })),
   ]
 })
 
@@ -48,10 +67,23 @@ const selectedRecruiter = computed(() =>
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/recruiters')
-    const data = await res.json()
-    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+    const [recRes, geoRes] = await Promise.all([
+      fetch('/api/recruiters'),
+      fetch('/api/geo').catch(() => null),
+    ])
+    const data = await recRes.json()
+    if (recRes.ok && data.ok) recruiters.value = data.recruiters || []
+
+    if (geoRes && geoRes.ok) {
+      const geo = await geoRes.json()
+      if (geo.ok) visitorGeo.value = geo
+    }
   } catch {}
+
+  const dept = visitorGeo.value?.department || ''
+  const locals = dept ? recruiters.value.filter((r) => (r.departments || []).includes(dept)) : []
+  const rest = dept ? recruiters.value.filter((r) => !(r.departments || []).includes(dept)) : recruiters.value
+  featuredRecruiters.value = [...shuffle(locals), ...shuffle(rest)].slice(0, 5)
 
   if (typeof route.query.manager === 'string' && route.query.manager.trim()) {
     const q = route.query.manager.trim()
@@ -60,6 +92,12 @@ onMounted(async () => {
       (r) => r.id === q || r.name.toLowerCase() === q.toLowerCase()
     )
     if (found?.clicnworkAgencyUid) form.agency = found.clicnworkAgencyUid
+  } else if (dept) {
+    const localWithUid = locals.find((r) => r.clicnworkAgencyUid)
+    if (localWithUid) form.agency = localWithUid.clicnworkAgencyUid
+    if (!form.localisation) {
+      form.localisation = visitorGeo.value?.city ? `${visitorGeo.value.city} (${dept})` : dept
+    }
   }
 })
 
@@ -206,15 +244,21 @@ const steps = [
               </div>
             </div>
 
-            <div v-if="recruiters.length" class="pt-2 flex items-center gap-4">
-              <div class="flex -space-x-2.5">
+            <div v-if="featuredRecruiters.length" class="pt-2 flex items-center gap-4">
+              <div class="flex -space-x-2.5 items-center">
                 <img
-                  v-for="rec in recruiters.slice(0, 5)"
+                  v-for="rec in featuredRecruiters"
                   :key="rec.id"
                   :src="rec.photo"
                   :alt="rec.name"
                   class="w-10 h-10 rounded-full object-cover border-2 border-brand-navy bg-brand-soft"
                 />
+                <span
+                  v-if="recruiters.length > 5"
+                  class="w-10 h-10 rounded-full bg-brand-lime text-brand-ink border-2 border-brand-navy font-extrabold text-xs flex items-center justify-center"
+                >
+                  +{{ recruiters.length - 5 }}
+                </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-200 font-medium">
                 Votre CV est lu par de vrais <strong class="text-white">Managers de carrières locaux</strong>.
@@ -304,6 +348,7 @@ const steps = [
                     v-model="form.agency"
                     :options="agencyOptions"
                     placeholder="Orientation automatique"
+                    searchable
                     aria-label="Choisir un manager de carrières"
                   />
                 </div>

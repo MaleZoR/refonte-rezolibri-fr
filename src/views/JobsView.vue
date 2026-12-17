@@ -178,6 +178,7 @@ onMounted(fetchJobs)
                 v-model="agencyFilter"
                 :options="agencyOptions"
                 placeholder="Tous les managers"
+                searchable
                 aria-label="Filtrer par manager"
               />
             </div>
