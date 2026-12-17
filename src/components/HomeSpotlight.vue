@@ -112,10 +112,14 @@ onBeforeUnmount(() => {
                     <span class="text-lg font-extrabold text-white">Votre photo ici</span>
                     <span class="text-xs font-bold uppercase tracking-wider text-brand-pinkSoft mt-1">Le prochain Colibri</span>
                   </div>
-                  <span class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold shadow-lg">
+                  <RouterLink
+                    to="/espace-recruteurs"
+                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
+                  >
                     <Sparkles class="w-3.5 h-3.5" />
-                    0 € droit d'entrée
-                  </span>
+                    <span>0 € droit d'entrée</span>
+                    <ArrowRight class="w-3.5 h-3.5" />
+                  </RouterLink>
                 </div>
               </div>
 
@@ -176,13 +180,16 @@ onBeforeUnmount(() => {
                     {{ active.initials }}
                   </div>
 
-                  <span
+                  <RouterLink
                     v-if="active.clicnworkAgencyUid && jobsCountByAgency[active.clicnworkAgencyUid]"
-                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold shadow-lg"
+                    :to="{ path: '/offres', query: { agency: active.clicnworkAgencyUid } }"
+                    :title="`Voir les offres de ${active.name}`"
+                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
                   >
                     <Briefcase class="w-3.5 h-3.5" />
-                    {{ jobsCountByAgency[active.clicnworkAgencyUid] }} offre(s) en cours
-                  </span>
+                    <span>{{ jobsCountByAgency[active.clicnworkAgencyUid] }} offre(s) en cours</span>
+                    <ArrowRight class="w-3.5 h-3.5" />
+                  </RouterLink>
                 </div>
               </div>
 
