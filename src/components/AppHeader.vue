@@ -6,6 +6,8 @@ import { siteConfig } from '../data/siteConfig'
 const mobileOpen = ref(false)
 const morph = ref(0)
 const scrollProgress = ref(0)
+const viewportWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1440)
+const hoverPill = ref({ left: 0, width: 0, height: 36, visible: false })
 
 let targetMorph = 0
 let raf = 0
@@ -38,15 +40,48 @@ function updateScroll() {
   if (!raf) raf = requestAnimationFrame(tick)
 }
 
+function onResize() {
+  viewportWidth.value = window.innerWidth || 1440
+  updateScroll()
+}
+
 onMounted(() => {
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  viewportWidth.value = window.innerWidth || 1440
   updateScroll()
   window.addEventListener('scroll', updateScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onUnmounted(() => {
   cancelAnimationFrame(raf)
   window.removeEventListener('scroll', updateScroll)
+  window.removeEventListener('resize', onResize)
+})
+
+function onItemEnter(e) {
+  const el = e.currentTarget
+  if (!el) return
+  hoverPill.value = {
+    left: el.offsetLeft,
+    width: el.offsetWidth,
+    height: el.offsetHeight,
+    visible: true,
+  }
+}
+
+function clearHover() {
+  hoverPill.value = { ...hoverPill.value, visible: false }
+}
+
+const headerWrapperStyle = computed(() => {
+  const t = morph.value
+  const pad = viewportWidth.value < 640 ? lerp(12, 0, t) : lerp(24, 0, t)
+  return {
+    top: `${lerp(12, 0, t).toFixed(1)}px`,
+    paddingLeft: `${pad.toFixed(1)}px`,
+    paddingRight: `${pad.toFixed(1)}px`,
+  }
 })
 
 const barStyle = computed(() => {
@@ -54,27 +89,50 @@ const barStyle = computed(() => {
   const bgR = lerpChannel(255, 65, t)
   const bgG = lerpChannel(255, 4, t)
   const bgB = lerpChannel(255, 131, t)
-  const bgA = lerp(0.96, 0.88, t).toFixed(3)
+  const bgA = lerp(0.96, 0.9, t).toFixed(3)
 
   const brR = lerpChannel(196, 255, t)
   const brG = lerpChannel(159, 77, t)
   const brB = lerpChannel(255, 191, t)
-  const brA = lerp(0.45, 0.38, t).toFixed(3)
+  const brA = lerp(0.45, 0.35, t).toFixed(3)
 
   const txtR = lerpChannel(65, 255, t)
   const txtG = lerpChannel(4, 255, t)
   const txtB = lerpChannel(131, 255, t)
 
+  const vw = viewportWidth.value
+  const startMax = Math.min(1280, vw)
   const shadowA = lerp(0.14, 0.42, t).toFixed(3)
 
   return {
     backgroundColor: `rgba(${bgR}, ${bgG}, ${bgB}, ${bgA})`,
     borderColor: `rgba(${brR}, ${brG}, ${brB}, ${brA})`,
+    borderTopWidth: t > 0.96 ? '0px' : '1px',
+    borderLeftWidth: t > 0.96 ? '0px' : '1px',
+    borderRightWidth: t > 0.96 ? '0px' : '1px',
+    borderBottomWidth: '1px',
     color: `rgb(${txtR}, ${txtG}, ${txtB})`,
-    height: `${lerp(80, 64, t).toFixed(1)}px`,
-    maxWidth: `${lerp(1280, 1152, t).toFixed(0)}px`,
-    borderRadius: `${lerp(16, 40, t).toFixed(1)}px`,
+    height: `${lerp(80, 66, t).toFixed(1)}px`,
+    maxWidth: `${lerp(startMax, vw, t).toFixed(0)}px`,
+    borderRadius: `${lerp(16, 0, t).toFixed(1)}px`,
     boxShadow: `0 18px 42px -12px rgba(65, 4, 131, ${shadowA})`,
+  }
+})
+
+const hoverPillStyle = computed(() => {
+  const t = morph.value
+  const p = hoverPill.value
+  return {
+    transform: `translate3d(${p.left}px, -50%, 0)`,
+    width: `${p.width}px`,
+    height: `${p.height}px`,
+    opacity: p.visible ? 1 : 0,
+    background:
+      t > 0.5
+        ? 'linear-gradient(90deg, rgba(255, 77, 191, 0.34), rgba(169, 254, 0, 0.26))'
+        : 'rgba(255, 77, 191, 0.13)',
+    border: t > 0.5 ? '1px solid rgba(169, 254, 0, 0.42)' : '1px solid rgba(255, 77, 191, 0.3)',
+    boxShadow: t > 0.5 ? '0 0 20px rgba(255, 77, 191, 0.32)' : '0 4px 12px rgba(65, 4, 131, 0.08)',
   }
 })
 
@@ -107,83 +165,94 @@ const burgerStyle = computed(() => {
 </script>
 
 <template>
-  <header class="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+  <header class="fixed inset-x-0 z-50 pointer-events-none" :style="headerWrapperStyle">
     <div
-      class="relative mx-auto pointer-events-auto backdrop-blur-[20px] border px-4 sm:px-7 flex items-center justify-between gap-4 will-change-transform"
+      class="relative mx-auto w-full pointer-events-auto backdrop-blur-[20px] flex items-center will-change-transform"
       :style="barStyle"
     >
-      <RouterLink to="/" class="relative flex items-center shrink-0 h-8 sm:h-9" @click="mobileOpen = false">
-        <img
-          src="/images/rezolibri-logo.svg"
-          alt="Logo Rézolibri"
-          width="155"
-          height="36"
-          fetchpriority="high"
-          decoding="async"
-          class="h-8 sm:h-9 w-auto object-contain"
-          :style="{ opacity: (1 - morph).toFixed(3) }"
-        />
-        <img
-          src="/images/rezolibri-logo-footer.svg"
-          alt=""
-          aria-hidden="true"
-          width="155"
-          height="36"
-          decoding="async"
-          class="absolute inset-0 h-8 sm:h-9 w-auto object-contain pointer-events-none"
-          :style="{ opacity: morph.toFixed(3) }"
-        />
-      </RouterLink>
+      <div class="max-w-7xl mx-auto w-full px-4 sm:px-7 flex items-center justify-between gap-4">
+        <RouterLink to="/" class="relative flex items-center shrink-0 h-8 sm:h-9" @click="mobileOpen = false">
+          <img
+            src="/images/rezolibri-logo.svg"
+            alt="Logo Rézolibri"
+            width="155"
+            height="36"
+            fetchpriority="high"
+            decoding="async"
+            class="h-8 sm:h-9 w-auto object-contain"
+            :style="{ opacity: (1 - morph).toFixed(3) }"
+          />
+          <img
+            src="/images/rezolibri-logo-footer.svg"
+            alt=""
+            aria-hidden="true"
+            width="155"
+            height="36"
+            decoding="async"
+            class="absolute inset-0 h-8 sm:h-9 w-auto object-contain pointer-events-none"
+            :style="{ opacity: morph.toFixed(3) }"
+          />
+        </RouterLink>
 
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Navigation principale">
-        <RouterLink
-          v-for="item in siteConfig.navigation"
-          :key="item.to"
-          :to="item.to"
-          class="relative whitespace-nowrap text-xs xl:text-sm font-bold uppercase tracking-wide opacity-90 hover:opacity-100 hover:text-brand-pink transition-opacity py-2"
-          active-class="!opacity-100 text-brand-pink after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-2 after:h-[3px] after:rounded-full after:bg-brand-pink"
+        <nav
+          class="hidden lg:flex relative items-center gap-1 xl:gap-2"
+          aria-label="Navigation principale"
+          @mouseleave="clearHover"
         >
-          {{ item.label }}
-        </RouterLink>
-      </nav>
+          <span
+            class="pointer-events-none absolute top-1/2 left-0 rounded-full transition-all duration-300 ease-out"
+            :style="hoverPillStyle"
+          />
+          <RouterLink
+            v-for="item in siteConfig.navigation"
+            :key="item.to"
+            :to="item.to"
+            class="relative z-10 whitespace-nowrap px-3.5 py-2 rounded-full text-xs xl:text-sm font-bold uppercase tracking-wide opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-200"
+            active-class="!opacity-100 text-brand-pink after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:-bottom-0.5 after:h-[2.5px] after:rounded-full after:bg-brand-pink"
+            @mouseenter="onItemEnter"
+          >
+            {{ item.label }}
+          </RouterLink>
+        </nav>
 
-      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-        <RouterLink
-          to="/simulateur?src=header"
-          class="inline-flex items-center justify-center whitespace-nowrap px-4 sm:px-5 rounded-full border-2 text-xs xl:text-sm font-extrabold hover:bg-white/10"
-          :style="simulerBtnStyle"
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+          <RouterLink
+            to="/simulateur?src=header"
+            class="inline-flex items-center justify-center whitespace-nowrap px-4 sm:px-5 rounded-full border-2 text-xs xl:text-sm font-extrabold hover:scale-[1.03] hover:bg-white/10 transition-transform duration-200"
+            :style="simulerBtnStyle"
+          >
+            Simuler
+          </RouterLink>
+          <RouterLink
+            :to="siteConfig.ctaNav.to"
+            class="btn-primary whitespace-nowrap hover:scale-[1.03] transition-transform duration-200"
+            :style="{ minHeight: `${lerp(48, 42, morph).toFixed(1)}px` }"
+          >
+            <span>{{ siteConfig.ctaNav.label }}</span>
+            <ArrowRight class="w-4 h-4" />
+          </RouterLink>
+        </div>
+
+        <button
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border hover:bg-white/10"
+          :style="burgerStyle"
+          :aria-expanded="mobileOpen"
+          aria-label="Ouvrir le menu"
+          @click="mobileOpen = !mobileOpen"
         >
-          Simuler
-        </RouterLink>
-        <RouterLink
-          :to="siteConfig.ctaNav.to"
-          class="btn-primary whitespace-nowrap"
-          :style="{ minHeight: `${lerp(48, 42, morph).toFixed(1)}px` }"
-        >
-          <span>{{ siteConfig.ctaNav.label }}</span>
-          <ArrowRight class="w-4 h-4" />
-        </RouterLink>
+          <X v-if="mobileOpen" class="w-6 h-6" />
+          <Menu v-else class="w-6 h-6" />
+        </button>
       </div>
 
-      <button
-        type="button"
-        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border hover:bg-white/10"
-        :style="burgerStyle"
-        :aria-expanded="mobileOpen"
-        aria-label="Ouvrir le menu"
-        @click="mobileOpen = !mobileOpen"
-      >
-        <X v-if="mobileOpen" class="w-6 h-6" />
-        <Menu v-else class="w-6 h-6" />
-      </button>
-
-      <!-- Barre de progression de lecture continue -->
+      <!-- Barre de progression de lecture pleine largeur -->
       <div
-        class="absolute bottom-0 left-7 right-7 h-[3px] rounded-full bg-white/15 overflow-hidden pointer-events-none"
+        class="absolute bottom-0 inset-x-0 h-[3px] bg-white/15 overflow-hidden pointer-events-none"
         :style="{ opacity: morph.toFixed(3) }"
       >
         <div
-          class="h-full rounded-full bg-gradient-to-r from-brand-lime via-brand-pink to-brand-pinkLight"
+          class="h-full bg-gradient-to-r from-brand-lime via-brand-pink to-brand-pinkLight"
           :style="{ width: `${scrollProgress}%` }"
         />
       </div>
