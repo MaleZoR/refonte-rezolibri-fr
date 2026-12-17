@@ -172,12 +172,12 @@ onMounted(async () => {
                   v-if="member.photoUrl || member.photo || member.avatar"
                   :src="member.photoUrl || member.photo || member.avatar"
                   :alt="member.name"
-                  class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-soft shrink-0"
+                  class="w-20 h-20 rounded-full object-cover object-top shrink-0 drop-shadow-md"
                   loading="lazy"
                 />
                 <div
                   v-else
-                  class="w-16 h-16 rounded-2xl bg-brand-navy text-brand-lime font-extrabold text-xl flex items-center justify-center shrink-0"
+                  class="w-20 h-20 rounded-full bg-brand-navy text-brand-lime font-extrabold text-xl flex items-center justify-center shrink-0"
                 >
                   {{ getInitials(member.name) }}
                 </div>

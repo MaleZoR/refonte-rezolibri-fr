@@ -59,37 +59,57 @@ const pillars = [
         <div class="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-brand-royal/30 blur-3xl pointer-events-none" />
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <article
-              v-for="m in displayMembers"
-              :key="m.id"
-              class="rounded-3xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between hover:border-brand-pink/60 transition-colors duration-300"
-            >
-              <div>
-                <div class="relative aspect-square rounded-2xl overflow-hidden bg-brand-navy/60 mb-4">
-                  <img
-                    v-if="m.photo"
-                    :src="m.photo"
-                    :alt="m.name"
-                    class="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                  <a
-                    v-if="m.linkedin"
-                    :href="m.linkedin"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :aria-label="`LinkedIn de ${m.name}`"
-                    class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-white text-brand-navy flex items-center justify-center shadow-lg hover:bg-brand-lime transition-colors"
-                  >
-                    <Linkedin class="w-4 h-4" />
-                  </a>
+          <div class="lg:col-span-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <article
+                v-for="m in displayMembers"
+                :key="m.id"
+                class="rounded-3xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between hover:border-brand-pink/60 transition-colors duration-300"
+              >
+                <div>
+                  <div class="relative aspect-square rounded-2xl overflow-hidden bg-brand-navy/60 mb-4">
+                    <img
+                      v-if="m.photo"
+                      :src="m.photo"
+                      :alt="m.name"
+                      class="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <a
+                      v-if="m.linkedin"
+                      :href="m.linkedin"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :aria-label="`LinkedIn de ${m.name}`"
+                      class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-white text-brand-navy flex items-center justify-center shadow-lg hover:bg-brand-lime transition-colors"
+                    >
+                      <Linkedin class="w-4 h-4" />
+                    </a>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-white leading-tight">{{ m.name }}</h3>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-brand-lime mt-1">{{ m.role }}</p>
+                  <p v-if="m.bio" class="text-xs text-slate-300 leading-relaxed mt-2.5 line-clamp-3">{{ m.bio }}</p>
                 </div>
-                <h3 class="text-lg font-extrabold text-white leading-tight">{{ m.name }}</h3>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-brand-lime mt-1">{{ m.role }}</p>
-                <p v-if="m.bio" class="text-xs text-slate-300 leading-relaxed mt-2.5 line-clamp-3">{{ m.bio }}</p>
+              </article>
+            </div>
+
+            <RouterLink
+              v-if="members.length > 2"
+              to="/qui-sommes-nous"
+              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-lime/60 transition-colors"
+            >
+              <div class="flex -space-x-2">
+                <img
+                  v-for="m in members.slice(2, 6)"
+                  :key="m.id"
+                  :src="m.photo"
+                  :alt="m.name"
+                  class="w-9 h-9 rounded-full object-cover object-top border-2 border-brand-ink bg-brand-navy"
+                />
               </div>
-            </article>
+              <span class="text-xs font-bold text-slate-200">+ {{ members.length - 2 }} autres personnes au support</span>
+              <ArrowRight class="w-4 h-4 text-brand-lime shrink-0" />
+            </RouterLink>
           </div>
 
           <div class="lg:col-span-6 space-y-6">
