@@ -95,9 +95,6 @@ onMounted(async () => {
   } else if (dept) {
     const localWithUid = locals.find((r) => r.clicnworkAgencyUid)
     if (localWithUid) form.agency = localWithUid.clicnworkAgencyUid
-    if (!form.localisation) {
-      form.localisation = visitorGeo.value?.city ? `${visitorGeo.value.city} (${dept})` : dept
-    }
   }
 })
 
@@ -244,18 +241,21 @@ const steps = [
               </div>
             </div>
 
-            <div v-if="featuredRecruiters.length" class="pt-2 flex items-center gap-4">
-              <div class="flex -space-x-2.5 items-center">
+            <div v-if="featuredRecruiters.length" class="pt-2 space-y-3 w-full">
+              <div
+                class="grid gap-3 w-full"
+                :class="recruiters.length > 5 ? 'grid-cols-6' : 'grid-cols-5'"
+              >
                 <img
                   v-for="rec in featuredRecruiters"
                   :key="rec.id"
                   :src="rec.photo"
                   :alt="rec.name"
-                  class="w-10 h-10 rounded-full object-cover border-2 border-brand-navy bg-brand-soft"
+                  class="w-full aspect-square rounded-full object-cover border-2 border-white/25 bg-brand-soft shadow-md"
                 />
                 <span
                   v-if="recruiters.length > 5"
-                  class="w-10 h-10 rounded-full bg-brand-lime text-brand-ink border-2 border-brand-navy font-extrabold text-xs flex items-center justify-center"
+                  class="w-full aspect-square rounded-full bg-brand-lime text-brand-ink border-2 border-white/25 font-extrabold text-sm flex items-center justify-center shadow-md"
                 >
                   +{{ recruiters.length - 5 }}
                 </span>
