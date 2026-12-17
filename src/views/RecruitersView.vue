@@ -13,8 +13,7 @@ const route = useRoute()
 const searchText = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const selectedDept = ref('')
 const selectedDomain = ref('')
-const selectedRegion = ref('')
-const regionDepts = ref([])
+const selectedMapDept = ref(null)
 
 const departments = ref(fallbackDepts)
 const expertiseDomains = ref(fallbackDomains)
@@ -42,26 +41,29 @@ onMounted(async () => {
   }
 })
 
-function handleSelectRegion(region) {
-  if (!region || selectedRegion.value === region.name) {
-    selectedRegion.value = ''
-    regionDepts.value = []
+function handleSelectDepartment(dep) {
+  if (!dep || selectedMapDept.value?.code === dep.code) {
+    selectedMapDept.value = null
     return
   }
-  selectedRegion.value = region.name
-  regionDepts.value = region.departments || []
+  selectedMapDept.value = { code: dep.code, name: dep.name }
+  selectedDept.value = ''
 }
 
 function resetFilters() {
   searchText.value = ''
   selectedDept.value = ''
   selectedDomain.value = ''
-  selectedRegion.value = ''
-  regionDepts.value = []
+  selectedMapDept.value = null
 }
 
+const activeDeptCode = computed(() => {
+  if (selectedMapDept.value?.code) return selectedMapDept.value.code
+  return selectedDept.value ? selectedDept.value.slice(0, 2) : ''
+})
+
 const activeTerritoryLabel = computed(() => {
-  if (selectedRegion.value) return selectedRegion.value
+  if (selectedMapDept.value) return `${selectedMapDept.value.code} – ${selectedMapDept.value.name}`
   if (selectedDept.value) return selectedDept.value
   if (searchText.value.trim()) return searchText.value.trim()
   return 'votre territoire'
@@ -75,13 +77,13 @@ const filteredRecruiters = computed(() => {
       rec.name.toLowerCase().includes(q) ||
       rec.zone.toLowerCase().includes(q) ||
       rec.predilection.toLowerCase().includes(q)
-    const deptCode = selectedDept.value ? selectedDept.value.slice(0, 2) : ''
-    const matchDept = !deptCode || (rec.departments || []).includes(deptCode)
-    const matchRegion =
-      !regionDepts.value.length ||
-      (rec.departments || []).some((d) => regionDepts.value.includes(d))
+    const code = activeDeptCode.value
+    const matchDept = !code || (rec.departments || []).some((d) => {
+      if (code === '2A' || code === '2B') return d === code || d === '20'
+      return d === code
+    })
     const matchDomain = !selectedDomain.value || (rec.expertises || []).includes(selectedDomain.value)
-    return matchText && matchDept && matchRegion && matchDomain
+    return matchText && matchDept && matchDomain
   })
 })
 </script>
@@ -133,8 +135,8 @@ const filteredRecruiters = computed(() => {
         <div class="lg:col-span-5">
           <FranceMap
             :recruiters="recruiters"
-            :selected-region="selectedRegion"
-            @select-region="handleSelectRegion"
+            :selected-dept-code="activeDeptCode"
+            @select-department="handleSelectDepartment"
           />
         </div>
 
