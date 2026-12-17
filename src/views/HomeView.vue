@@ -86,12 +86,20 @@ const karaokeLines = [
 ]
 
 function lineGradient(index) {
-  const start = index * 32
-  const local = Math.max(0, Math.min(100, ((karaokeProgress.value - start) / 36) * 100))
+  const start = index * 28
+  const local = Math.max(0, Math.min(100, ((karaokeProgress.value - start) / 38) * 100))
+  const activeColors = ['#FFFFFF', '#FF7AD9', '#A9FE00']
+  const c = activeColors[index] || '#FFFFFF'
   return {
-    backgroundImage: `linear-gradient(to right, #FFFFFF ${local}%, rgba(255,255,255,0.28) ${local}%)`,
+    backgroundImage: `linear-gradient(to right, ${c} ${local}%, rgba(255,255,255,0.22) ${local}%)`,
   }
 }
+
+const manifestoCards = [
+  { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: '0 commission sur vos filleuls, outils & liberté totale.', to: '/espace-recruteurs', tone: 'text-brand-lime border-brand-lime/40 bg-brand-lime/10' },
+  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres Clicnwork en direct & suivi local humain.', to: '/envoyer-mon-cv', tone: 'text-brand-pinkSoft border-brand-pink/40 bg-brand-pink/15' },
+  { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Géosourcing, CVthèque partagée & Off-Site.', to: '/espace-entreprises', tone: 'text-brand-lavender border-brand-lavender/40 bg-brand-lavender/15' },
+]
 
 const stickerStyle = computed(() => {
   const deg = -10 + Math.sin(scrollOffset.value * 0.004) * 6
@@ -256,17 +264,82 @@ function slideTeam(dir) {
       </div>
     </section>
 
-    <!-- BLOC TEXTE RÉVÉLATION KARAOKÉ AU SCROLL FAÇON SLASH -->
-    <section id="manifeste-karaoke" ref="karaokeRef" class="bg-brand-ink py-16 lg:py-24">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2 text-center">
-        <p
-          v-for="(line, idx) in karaokeLines"
-          :key="line"
-          class="karaoke-line text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight"
-          :style="lineGradient(idx)"
-        >
-          {{ line }}
-        </p>
+    <!-- BLOC MANIFESTE KARAOKÉ SIGNATURE RÉZOLIBRI -->
+    <section
+      id="manifeste-karaoke"
+      ref="karaokeRef"
+      class="relative overflow-hidden bg-[#16072B] py-20 lg:py-28 text-white"
+    >
+      <!-- Trame points & halos lumineux -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-35 pointer-events-none"
+        style="background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px); background-size: 28px 28px;"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-pink/25 blur-[110px] pointer-events-none"
+        :style="{ transform: `translate3d(0, ${(scrollOffset * 0.04).toFixed(1)}px, 0)` }"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[32rem] h-[32rem] rounded-full bg-brand-violet/35 blur-[120px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brand-lime/20 blur-[110px] pointer-events-none"
+        :style="{ transform: `translate3d(0, ${(-scrollOffset * 0.03).toFixed(1)}px, 0)` }"
+      />
+      <div aria-hidden="true" class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-pink/60 to-transparent" />
+      <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-lime/60 to-transparent" />
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col items-center gap-3">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-extrabold uppercase tracking-widest text-brand-lime">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-lime opacity-75" />
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-lime" />
+            </span>
+            Manifeste Rézolibri
+          </div>
+          <div class="w-36 h-1 rounded-full bg-white/15 overflow-hidden">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-brand-lime via-brand-pink to-brand-lavender transition-all duration-150"
+              :style="{ width: `${Math.max(12, karaokeProgress)}%` }"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-2 text-center max-w-5xl mx-auto">
+          <p
+            v-for="(line, idx) in karaokeLines"
+            :key="line"
+            class="karaoke-line text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.12] tracking-tight"
+            :style="lineGradient(idx)"
+          >
+            {{ line }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <RouterLink
+            v-for="card in manifestoCards"
+            :key="card.num"
+            :to="card.to"
+            class="group rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-5 hover:bg-white/[0.12] hover:border-white/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-3"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border" :class="card.tone">
+                {{ card.num }} • {{ card.tag }}
+              </span>
+              <ArrowRight class="w-4 h-4 text-white/60 group-hover:text-brand-lime group-hover:translate-x-1 transition-all" />
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-white">{{ card.title }}</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ card.desc }}</p>
+            </div>
+          </RouterLink>
+        </div>
       </div>
     </section>
 
