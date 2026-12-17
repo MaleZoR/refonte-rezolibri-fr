@@ -47,7 +47,12 @@ function regionFill(region) {
 
     <div class="min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-lavender/40 text-xs font-semibold text-brand-navy flex items-center justify-between">
       <span v-if="hovered">
-        {{ hovered.name }} — <strong class="text-brand-pink">{{ hovered.count }}</strong> manager(s)
+        <template v-if="hovered.count > 0">
+          {{ hovered.name }} — <strong class="text-brand-pink">{{ hovered.count }}</strong> manager(s)
+        </template>
+        <template v-else>
+          {{ hovered.name }} — <strong class="text-brand-violet">Territoire disponible !</strong> Devenez le 1er Colibri
+        </template>
       </span>
       <span v-else-if="props.selectedRegion">
         Région active : <strong class="text-brand-royal">{{ props.selectedRegion }}</strong>
@@ -104,7 +109,7 @@ function regionFill(region) {
     <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-600 pt-2 border-t border-brand-soft">
       <span class="inline-flex items-center gap-1.5">
         <span class="w-3.5 h-3.5 rounded-full bg-[#EFE6FF] border border-brand-lavender" />
-        0 manager
+        Territoire à pourvoir
       </span>
       <span class="inline-flex items-center gap-1.5">
         <span class="w-3.5 h-3.5 rounded-full bg-[#5C06B9]" />

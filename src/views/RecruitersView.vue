@@ -1,11 +1,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { MapPin, CheckCircle2, ArrowRight, Search } from 'lucide-vue-next'
+import { MapPin, CheckCircle2, ArrowRight, Search, Sparkles } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
 import FranceMap from '../components/FranceMap.vue'
+import { trackEvent } from '../utils/tracker'
 import { departments as fallbackDepts, expertiseDomains as fallbackDomains, recruiterReasons } from '../data/recruiters'
 
 const route = useRoute()
@@ -50,6 +51,21 @@ function handleSelectRegion(region) {
   selectedRegion.value = region.name
   regionDepts.value = region.departments || []
 }
+
+function resetFilters() {
+  searchText.value = ''
+  selectedDept.value = ''
+  selectedDomain.value = ''
+  selectedRegion.value = ''
+  regionDepts.value = []
+}
+
+const activeTerritoryLabel = computed(() => {
+  if (selectedRegion.value) return selectedRegion.value
+  if (selectedDept.value) return selectedDept.value
+  if (searchText.value.trim()) return searchText.value.trim()
+  return 'votre territoire'
+})
 
 const filteredRecruiters = computed(() => {
   return recruiters.value.filter((rec) => {
@@ -130,6 +146,42 @@ const filteredRecruiters = computed(() => {
 
           <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div v-for="n in 4" :key="n" class="h-72 rounded-3xl bg-white border border-slate-200 animate-pulse" />
+          </div>
+
+          <div v-else-if="filteredRecruiters.length === 0" class="slash-grad-border">
+            <div class="bg-brand-navy text-white rounded-3xl p-8 sm:p-10 space-y-6">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">
+                <Sparkles class="w-4 h-4" />
+                Territoire disponible à pourvoir
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                Devenez le 1er Colibri sur <HighlightWord variant="stabilo" tone="lime">{{ activeTerritoryLabel }}</HighlightWord>
+              </h2>
+              <p class="text-slate-100/90 leading-relaxed">
+                Aucun manager de carrières n'est encore positionné sur cette recherche. C'est l'opportunité idéale pour développer votre activité d'indépendant sur un secteur ouvert avec tout l'écosystème Rézolibri.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
+                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Secteur ouvert à fort potentiel</li>
+                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Outils CRM, CVthèque &amp; Géosourcing</li>
+                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">0 commission prélevée sur vos revenus</li>
+              </ul>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <RouterLink
+                  :to="`/espace-recruteurs-rejoindre-le-reseau?zone=${encodeURIComponent(activeTerritoryLabel)}`"
+                  class="btn-lime"
+                  @click="trackEvent('form_submit', '/recruteurs', `territory:${activeTerritoryLabel}`)"
+                >
+                  <span>Revendiquer cette zone</span>
+                  <ArrowRight class="w-4 h-4" />
+                </RouterLink>
+                <RouterLink to="/espace-recruteurs" class="btn-slash-outline">
+                  Simuler mes revenus
+                </RouterLink>
+                <button type="button" class="text-xs font-bold text-slate-300 hover:text-white underline px-3" @click="resetFilters">
+                  Voir tous les managers
+                </button>
+              </div>
+            </div>
           </div>
 
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-5">

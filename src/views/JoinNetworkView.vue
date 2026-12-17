@@ -1,8 +1,12 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { CheckCircle2 } from 'lucide-vue-next'
+import { reactive, ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { CheckCircle2, MapPin } from 'lucide-vue-next'
 import RzSelect from '../components/ui/RzSelect.vue'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
+
+const route = useRoute()
+const selectedZone = ref('')
 
 const expOptions = ['Aucune', '0-2 ans', '2-5 ans', '5 ans et +']
 const yesNoOptions = ['Oui', 'Non']
@@ -25,6 +29,13 @@ const form = reactive({
 const loading = ref(false)
 const error = ref('')
 const success = ref('')
+
+onMounted(() => {
+  if (typeof route.query.zone === 'string' && route.query.zone.trim()) {
+    selectedZone.value = route.query.zone.trim()
+    form.ville = selectedZone.value
+  }
+})
 
 async function handleSubmit() {
   error.value = ''
@@ -77,6 +88,11 @@ async function handleSubmit() {
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="slash-card p-6 sm:p-10">
           <h2 class="text-2xl font-extrabold text-brand-navy mb-6">Être rappelé</h2>
+
+          <div v-if="selectedZone" class="mb-6 p-4 rounded-2xl bg-brand-limeSoft border border-brand-lime text-brand-ink flex items-center gap-3 text-sm font-bold">
+            <MapPin class="w-5 h-5 text-brand-navy shrink-0" />
+            <span>Territoire sélectionné : <strong>{{ selectedZone }}</strong> — Discutons de votre lancement sur cette zone !</span>
+          </div>
 
           <div v-if="success" class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
             <CheckCircle2 class="w-6 h-6 text-emerald-600 shrink-0" />
