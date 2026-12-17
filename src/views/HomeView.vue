@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause, CheckCircle2 } from 'lucide-vue-next'
+import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
@@ -200,7 +200,7 @@ function slideTeam(dir) {
 <template>
   <div ref="pageRef">
     <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN EN BACKGROUND + PARALLAX + DOUBLE RECHERCHE) -->
-    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24">
+    <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24 lg:min-h-[78vh] flex items-center">
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"
@@ -221,7 +221,7 @@ function slideTeam(dir) {
         alt=""
         class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
       />
-      <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/90 via-brand-navy/75 to-brand-royal/65 pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/65 to-brand-royal/55 pointer-events-none" />
       <div
         class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[36px] border-brand-pink/30 pointer-events-none will-change-transform"
         :style="orbPinkStyle"
@@ -251,8 +251,8 @@ function slideTeam(dir) {
               <span class="block hero-line-enter hero-delay-1">Révélez votre <HighlightWord variant="stabilo" tone="pink">potentiel</HighlightWord>,</span>
               <span class="block hero-line-enter hero-delay-2 mt-1">boostez votre avenir pro</span>
             </h1>
-            <p class="hero-line-enter hero-delay-3 text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
-              Parce que chaque parcours est unique, nous vous accompagnons à trouver l'opportunité qui vous correspond. Un accompagnement humain et personnalisé pour donner un nouvel élan à votre carrière !
+            <p class="hero-line-enter hero-delay-3 text-base sm:text-lg text-slate-100/90 max-w-xl leading-relaxed">
+              Un accompagnement humain et local pour trouver le bon poste ou lancer votre activité d'indépendant.
             </p>
 
             <!-- DOUBLE BARRE DE RECHERCHE À SWITCH COULEUR DYNAMIQUE FAÇON SLASH -->
@@ -309,31 +309,7 @@ function slideTeam(dir) {
             </div>
           </div>
 
-          <div class="lg:col-span-5 space-y-5 hero-line-enter hero-delay-2">
-            <div
-              class="rounded-3xl bg-brand-navy/55 backdrop-blur-md border border-white/20 p-6 space-y-4 shadow-2xl will-change-transform"
-              :style="mediaFloatStyle"
-            >
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-extrabold uppercase tracking-wider text-brand-lime">
-                <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse" />
-                Le modèle Rézolibri
-              </div>
-              <ul class="space-y-3 text-sm font-semibold text-white/95">
-                <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" />
-                  <span>0 € de droit d'entrée &amp; 0 % prélevé sur vos filleuls</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
-                  <span>Offres CDI, CDD &amp; Intérim synchronisées en temps réel</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" />
-                  <span>Des managers de carrières locaux partout en France</span>
-                </li>
-              </ul>
-            </div>
-
+          <div class="lg:col-span-5 lg:self-end hero-line-enter hero-delay-2 will-change-transform" :style="mediaFloatStyle">
             <!-- CARTE CTA SECONDAIRE INVERSIBLE FAÇON SLASH -->
             <RouterLink to="/espace-recruteurs" class="block slash-cta-card group">
               <div class="flex items-center justify-between gap-4">
