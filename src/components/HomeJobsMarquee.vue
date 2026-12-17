@@ -188,6 +188,7 @@ function goSearch() {
             <ArrowRight class="w-4 h-4 text-slate-400 group-hover:text-brand-pink group-hover:translate-x-1 transition-all shrink-0" />
           </div>
         </RouterLink>
+        </div>
       </div>
     </div>
 
