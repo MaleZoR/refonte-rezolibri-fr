@@ -26,14 +26,12 @@ const mobileOpen = ref(false)
       </nav>
 
       <div class="hidden lg:flex items-center gap-3">
-        <a
-          :href="siteConfig.externalLinks.simulator"
-          target="_blank"
-          rel="noopener noreferrer"
+        <RouterLink
+          to="/simulateur?src=header"
           class="btn-slash-outline"
         >
           Simuler
-        </a>
+        </RouterLink>
         <RouterLink :to="siteConfig.ctaNav.to" class="btn-slash-invert">
           <span>{{ siteConfig.ctaNav.label }}</span>
           <ArrowRight class="w-4 h-4" />
@@ -73,14 +71,13 @@ const mobileOpen = ref(false)
         Contact
       </RouterLink>
       <div class="pt-2 grid grid-cols-2 gap-2.5">
-        <a
-          :href="siteConfig.externalLinks.simulator"
-          target="_blank"
-          rel="noopener noreferrer"
+        <RouterLink
+          to="/simulateur?src=header-mobile"
           class="btn-slash-outline w-full justify-center"
+          @click="mobileOpen = false"
         >
           Simuler
-        </a>
+        </RouterLink>
         <RouterLink
           :to="siteConfig.ctaNav.to"
           class="btn-slash-invert w-full justify-center"

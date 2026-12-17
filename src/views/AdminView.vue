@@ -7,6 +7,7 @@ import AdminTaxonomiesTab from '../components/admin/AdminTaxonomiesTab.vue'
 import AdminTeamTab from '../components/admin/AdminTeamTab.vue'
 import AdminReviewsTab from '../components/admin/AdminReviewsTab.vue'
 import AdminStatsTab from '../components/admin/AdminStatsTab.vue'
+import AdminSimulatorTab from '../components/admin/AdminSimulatorTab.vue'
 import RzConfirmModal from '../components/ui/RzConfirmModal.vue'
 
 const authenticated = ref(false)
@@ -23,6 +24,7 @@ const tabs = [
   { id: 'team', label: 'Équipe' },
   { id: 'reviews', label: 'Avis' },
   { id: 'stats', label: 'Statistiques' },
+  { id: 'simulator', label: 'Simulateur' },
 ]
 
 const recruiters = ref([])
@@ -263,6 +265,7 @@ async function confirmDeleteRecruiter() {
         <AdminTeamTab v-else-if="activeTab === 'team'" />
         <AdminReviewsTab v-else-if="activeTab === 'reviews'" />
         <AdminStatsTab v-else-if="activeTab === 'stats'" />
+        <AdminSimulatorTab v-else-if="activeTab === 'simulator'" />
       </div>
     </div>
 

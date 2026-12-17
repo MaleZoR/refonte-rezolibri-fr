@@ -13,7 +13,7 @@ export const siteConfig = {
   addressSecondary: '1 bis Avenue du Général Leclerc – Doué-la-Fontaine, 49700 Doué-en-Anjou',
   externalLinks: {
     offers: '/offres',
-    simulator: 'https://simu.rezolibri.fr/?src=bouton-site',
+    simulator: '/simulateur',
   },
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/company/rezolibri/' },

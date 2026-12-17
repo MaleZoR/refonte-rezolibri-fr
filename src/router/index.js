@@ -18,6 +18,7 @@ import LegalView from '../views/LegalView.vue'
 import AdminView from '../views/AdminView.vue'
 import JobsView from '../views/JobsView.vue'
 import JobDetailView from '../views/JobDetailView.vue'
+import SimulatorView from '../views/SimulatorView.vue'
 
 const r = (path, name, component, title, description, props) => ({
   path,
@@ -45,6 +46,7 @@ const routes = [
   r('/espace-recruteurs', 'become-recruiter', BecomeRecruiterView, 'Développez votre activité de recruteur indépendant avec Rézolibri', 'Découvrez comment Rézolibri aide les managers de carrières indépendants à booster leur activité.'),
   r('/espace-recruteurs-les-avantages', 'recruiter-benefits', RecruiterBenefitsView, 'Les avantages du réseau | Rézolibri', 'Rémunération, formation continue, épanouissement professionnel avec Rézolibri.'),
   r('/espace-recruteurs-rejoindre-le-reseau', 'join-network', JoinNetworkView, 'Rejoindre le réseau | Rézolibri', 'Devenez un expert en intérim et recrutement en tant qu\'indépendant avec Rézolibri.'),
+  r('/simulateur', 'simulator', SimulatorView, 'Simulateur de revenus | Rézolibri', 'Estimez gratuitement votre chiffre d\'affaires et votre revenu net en tant que manager de carrières indépendant Rézolibri.'),
   r('/envoyer-mon-cv', 'send-cv', SendCvView, 'Déposer mon CV | Rézolibri', 'Mettez toutes les chances de votre côté pour votre recherche d\'emploi avec Rézolibri.'),
   r('/contact', 'contact', ContactView, 'Nous contacter | Rézolibri', 'Contactez l\'équipe Rézolibri ou un manager de carrières près de chez vous.'),
   r('/mentions-legales', 'legal', LegalView, 'Mentions légales et RGPD | Rézolibri', 'Mentions légales, politique de confidentialité et gestion des cookies de SASU COLIBRI SOLUTION RH.'),
