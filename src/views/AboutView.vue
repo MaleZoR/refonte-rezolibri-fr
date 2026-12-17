@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Building2, HeartHandshake, MapPin, ShieldCheck, Users, Linkedin, Sparkles } from 'lucide-vue-next'
 import HighlightWord from '../components/HighlightWord.vue'
@@ -27,6 +27,25 @@ const cardThemes = [
     glow: 'bg-brand-pinkLight/35',
   },
 ]
+
+const indexedTeam = computed(() =>
+  team.value.map((member, idx) => ({ ...member, _themeIdx: idx }))
+)
+
+const founderMember = computed(() => {
+  if (!indexedTeam.value.length) return null
+  return (
+    indexedTeam.value.find((m) => (m.role || '').toLowerCase().includes('fondateur')) ||
+    indexedTeam.value[0]
+  )
+})
+
+const otherMembers = computed(() => {
+  if (!founderMember.value) return indexedTeam.value
+  return indexedTeam.value.filter(
+    (m) => (m.id && founderMember.value.id ? m.id !== founderMember.value.id : m !== founderMember.value)
+  )
+})
 
 const values = [
   {
@@ -181,92 +200,167 @@ onMounted(async () => {
           </div>
         </div>
 
-        <div v-else-if="team.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div v-else-if="team.length" class="space-y-10">
+          <!-- Fondateur seul en vedette sur sa ligne -->
           <article
-            v-for="(member, idx) in team"
-            :key="member.id || member.name"
-            class="group relative rounded-3xl bg-white border border-brand-soft/90 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            v-if="founderMember"
+            class="group relative max-w-4xl mx-auto rounded-3xl bg-white border border-brand-soft/90 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
-            <div>
+            <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] items-stretch">
               <div
-                class="relative h-28 bg-gradient-to-br overflow-hidden"
-                :class="cardThemes[idx % cardThemes.length].banner"
+                class="relative p-8 flex items-center justify-center bg-gradient-to-br overflow-hidden"
+                :class="cardThemes[founderMember._themeIdx % cardThemes.length].banner"
               >
                 <div
-                  class="absolute -right-6 -top-8 w-28 h-28 rounded-full blur-xl opacity-70 pointer-events-none"
-                  :class="cardThemes[idx % cardThemes.length].glow"
+                  class="absolute -right-8 -top-8 w-36 h-36 rounded-full blur-2xl opacity-75 pointer-events-none"
+                  :class="cardThemes[founderMember._themeIdx % cardThemes.length].glow"
                 ></div>
                 <div
-                  class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-white/10 pointer-events-none"
+                  class="absolute -left-8 -bottom-10 w-28 h-28 rounded-full bg-white/10 pointer-events-none"
                 ></div>
-                <span
-                  class="absolute top-3.5 right-4 text-2xl font-black tracking-tighter text-white/25 select-none"
+                <div
+                  class="relative w-36 h-36 md:w-40 md:h-40 rounded-full ring-4 ring-white shadow-2xl bg-white overflow-hidden transition-transform duration-300 group-hover:scale-105"
                 >
-                  {{ String(idx + 1).padStart(2, '0') }}
-                </span>
-              </div>
-
-              <div class="px-6 pb-6 text-center">
-                <div class="-mt-16 mb-4 flex justify-center">
+                  <img
+                    v-if="founderMember.photoUrl || founderMember.photo || founderMember.avatar"
+                    :src="founderMember.photoUrl || founderMember.photo || founderMember.avatar"
+                    :alt="founderMember.name"
+                    class="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
                   <div
-                    class="relative w-32 h-32 rounded-full ring-4 ring-white shadow-xl bg-white overflow-hidden transition-transform duration-300 group-hover:scale-105"
+                    v-else
+                    class="w-full h-full bg-brand-navy text-brand-lime font-extrabold text-4xl flex items-center justify-center"
                   >
-                    <img
-                      v-if="member.photoUrl || member.photo || member.avatar"
-                      :src="member.photoUrl || member.photo || member.avatar"
-                      :alt="member.name"
-                      class="w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                    <div
-                      v-else
-                      class="w-full h-full bg-brand-navy text-brand-lime font-extrabold text-3xl flex items-center justify-center"
-                    >
-                      {{ getInitials(member.name) }}
-                    </div>
+                    {{ getInitials(founderMember.name) }}
                   </div>
                 </div>
+              </div>
 
-                <h3 class="text-xl font-extrabold text-brand-navy leading-snug">
-                  {{ member.name }}
-                </h3>
-
-                <div class="mt-2 flex justify-center">
+              <div class="p-7 md:p-9 flex flex-col justify-center text-center md:text-left">
+                <div>
                   <span
-                    class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
-                    :class="cardThemes[idx % cardThemes.length].badge"
+                    class="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
+                    :class="cardThemes[founderMember._themeIdx % cardThemes.length].badge"
                   >
-                    {{ member.role }}
+                    {{ founderMember.role }}
                   </span>
                 </div>
 
-                <p v-if="member.bio" class="mt-4 text-sm text-slate-600 leading-relaxed">
-                  {{ member.bio }}
+                <h3 class="mt-3 text-2xl md:text-3xl font-extrabold text-brand-navy leading-snug">
+                  {{ founderMember.name }}
+                </h3>
+
+                <p v-if="founderMember.bio" class="mt-4 text-base text-slate-600 leading-relaxed">
+                  {{ founderMember.bio }}
                 </p>
+
+                <div
+                  v-if="founderMember.linkedinUrl || founderMember.linkedin"
+                  class="mt-5 flex justify-center md:justify-start"
+                >
+                  <a
+                    :href="founderMember.linkedinUrl || founderMember.linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                  >
+                    <Linkedin class="w-3.5 h-3.5" />
+                    Profil LinkedIn
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div>
-              <div
-                v-if="member.linkedinUrl || member.linkedin"
-                class="px-6 pb-5 flex justify-center"
-              >
-                <a
-                  :href="member.linkedinUrl || member.linkedin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
-                >
-                  <Linkedin class="w-3.5 h-3.5" />
-                  Profil LinkedIn
-                </a>
-              </div>
-              <div
-                class="h-1.5 w-full bg-gradient-to-r origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-                :class="cardThemes[idx % cardThemes.length].accentBar"
-              ></div>
-            </div>
+            <div
+              class="h-1.5 w-full bg-gradient-to-r origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+              :class="cardThemes[founderMember._themeIdx % cardThemes.length].accentBar"
+            ></div>
           </article>
+
+          <!-- Reste de l'équipe centré -->
+          <div v-if="otherMembers.length" class="flex flex-wrap justify-center gap-7">
+            <article
+              v-for="member in otherMembers"
+              :key="member.id || member.name"
+              class="w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)] group relative rounded-3xl bg-white border border-brand-soft/90 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="relative h-28 bg-gradient-to-br overflow-hidden"
+                  :class="cardThemes[member._themeIdx % cardThemes.length].banner"
+                >
+                  <div
+                    class="absolute -right-6 -top-8 w-28 h-28 rounded-full blur-xl opacity-70 pointer-events-none"
+                    :class="cardThemes[member._themeIdx % cardThemes.length].glow"
+                  ></div>
+                  <div
+                    class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-white/10 pointer-events-none"
+                  ></div>
+                </div>
+
+                <div class="px-6 pb-6 text-center">
+                  <div class="-mt-16 mb-4 flex justify-center">
+                    <div
+                      class="relative w-32 h-32 rounded-full ring-4 ring-white shadow-xl bg-white overflow-hidden transition-transform duration-300 group-hover:scale-105"
+                    >
+                      <img
+                        v-if="member.photoUrl || member.photo || member.avatar"
+                        :src="member.photoUrl || member.photo || member.avatar"
+                        :alt="member.name"
+                        class="w-full h-full object-cover object-top"
+                        loading="lazy"
+                      />
+                      <div
+                        v-else
+                        class="w-full h-full bg-brand-navy text-brand-lime font-extrabold text-3xl flex items-center justify-center"
+                      >
+                        {{ getInitials(member.name) }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <h3 class="text-xl font-extrabold text-brand-navy leading-snug">
+                    {{ member.name }}
+                  </h3>
+
+                  <div class="mt-2 flex justify-center">
+                    <span
+                      class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
+                      :class="cardThemes[member._themeIdx % cardThemes.length].badge"
+                    >
+                      {{ member.role }}
+                    </span>
+                  </div>
+
+                  <p v-if="member.bio" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                    {{ member.bio }}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <div
+                  v-if="member.linkedinUrl || member.linkedin"
+                  class="px-6 pb-5 flex justify-center"
+                >
+                  <a
+                    :href="member.linkedinUrl || member.linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                  >
+                    <Linkedin class="w-3.5 h-3.5" />
+                    Profil LinkedIn
+                  </a>
+                </div>
+                <div
+                  class="h-1.5 w-full bg-gradient-to-r origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                  :class="cardThemes[member._themeIdx % cardThemes.length].accentBar"
+                ></div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div v-else class="slash-card p-8 bg-white text-center text-slate-600 font-semibold">
