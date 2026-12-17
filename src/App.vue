@@ -4,12 +4,14 @@ import { useRoute } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import MobileQuickBar from './components/MobileQuickBar.vue'
+import CookieConsentBanner from './components/CookieConsentBanner.vue'
+import { loadCrispIfConsented, consentState } from './utils/cookieConsent'
 
 const route = useRoute()
 let lastCrispState = null
 
 function syncCrispVisibility() {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !consentState.value.chat) return
   let shouldShow = true
   if (route.path.startsWith('/admin')) {
     shouldShow = false
@@ -28,6 +30,7 @@ function syncCrispVisibility() {
 watch(() => route.path, syncCrispVisibility)
 
 onMounted(() => {
+  loadCrispIfConsented(syncCrispVisibility)
   syncCrispVisibility()
   window.addEventListener('scroll', syncCrispVisibility, { passive: true })
   window.addEventListener('resize', syncCrispVisibility, { passive: true })
@@ -47,5 +50,6 @@ onUnmounted(() => {
     </main>
     <AppFooter />
     <MobileQuickBar v-if="!route.path.startsWith('/admin')" />
+    <CookieConsentBanner />
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 import { Phone, Mail, MapPin, Heart } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
+import { openPreferences } from '../utils/cookieConsent'
 </script>
 
 <template>
@@ -76,6 +77,9 @@ import { siteConfig } from '../data/siteConfig'
         <p class="text-center sm:text-left">© {{ new Date().getFullYear() }} {{ siteConfig.brandName }} — {{ siteConfig.legalName }} ({{ siteConfig.rcs }}).</p>
         <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1">
           <RouterLink to="/mentions-legales" class="inline-flex items-center min-h-[44px] hover:text-white">Mentions légales &amp; RGPD</RouterLink>
+          <button type="button" class="inline-flex items-center min-h-[44px] hover:text-white cursor-pointer" @click="openPreferences">
+            Gérer mes cookies
+          </button>
           <RouterLink to="/contact" class="inline-flex items-center min-h-[44px] hover:text-white">Contact</RouterLink>
           <RouterLink to="/admin" class="inline-flex items-center min-h-[44px] hover:text-white opacity-75">Espace Admin</RouterLink>
         </div>

@@ -12,34 +12,34 @@ export const enterpriseSolutions = [
   {
     id: 'geosourcing',
     number: '01',
-    title: 'Géosourcing',
-    ctaLabel: 'Découvrir le géosourcing',
+    title: 'Sourcing territorial',
+    ctaLabel: 'Découvrir le sourcing territorial',
     image: '/images/geosourcing-illustration.png',
-    subtitle: "Rézolibri, l’intelligence géosourcée au service de votre recrutement",
+    subtitle: "Rézolibri, la connaissance fine des bassins d’emploi au service de votre recrutement",
     summary:
-      'Chez Rézolibri, nous utilisons un outil de géosourcing performant pour identifier avec précision les meilleurs talents, où que vous soyez.',
+      'Chez Rézolibri, nous analysons les bassins d’emploi et l’attractivité territoriale pour identifier les viviers de compétences disponibles sur votre secteur.',
     intro:
-      'Chez Rézolibri, nous utilisons un outil de géosourcing performant pour identifier avec précision les meilleurs talents, où que vous soyez.',
+      'Chez Rézolibri, nous analysons les bassins d’emploi et l’attractivité territoriale pour identifier avec précision les viviers de compétences disponibles sur votre secteur.',
     changeTitle: 'Qu’est-ce que cela change pour vous ?',
     sections: [
       {
-        title: 'Des candidats sélectionnés au plus près de vos besoins',
-        text: 'Nous analysons en temps réel les bassins d’emploi pour vous proposer des profils qualifiés dans votre zone géographique.',
+        title: 'Des viviers de compétences identifiés sur votre bassin d’emploi',
+        text: 'Nous analysons en temps réel les bassins d’emploi et diffusons vos offres auprès des candidats mobiles vers votre secteur.',
       },
       {
         title: 'Une approche proactive et ciblée',
-        text: 'Grâce à notre outil, nous ne nous contentons pas d’attendre les candidatures : nous identifions et contactons les talents les plus pertinents pour votre secteur d’activité.',
+        text: 'Grâce à nos outils de sourcing, nous ne nous contentons pas d’attendre les candidatures : nous identifions et contactons les talents les plus pertinents pour votre secteur d’activité.',
       },
       {
         title: 'Un recrutement plus rapide et efficace',
-        text: 'En optimisant la recherche par localisation et critères spécifiques, nous accélérons le processus de mise en relation avec des candidats disponibles et motivés.',
+        text: 'En optimisant la diffusion sur la zone du poste et selon vos critères métier, nous accélérons la mise en relation avec des candidats disponibles et motivés.',
       },
       {
         title: 'Une expertise renforcée pour vos recrutements',
-        text: 'Notre technologie de géosourcing, alliée à notre savoir-faire, nous permet d’anticiper les tendances du marché et d’adapter nos recherches en fonction de vos enjeux. Grâce à notre approche, vous bénéficiez d’un service réactif, précis et sur-mesure, vous assurant des recrutements plus adaptés.',
+        text: 'Notre maîtrise des bassins d’emploi, alliée à notre savoir-faire terrain, nous permet d’anticiper les tendances du marché et d’adapter nos recherches à vos enjeux, favorisant des recrutements mieux adaptés.',
       },
     ],
-    benefitsTitle: 'Pourquoi choisir la solution géosourcing ?',
+    benefitsTitle: 'Pourquoi choisir le sourcing territorial ?',
     benefits: [
       'Une approche innovante du recrutement',
       'Des profils ciblés et qualifiés',
@@ -75,7 +75,7 @@ export const enterpriseSolutions = [
       },
       {
         title: 'Une mise à jour continue pour plus de fiabilité',
-        text: 'Contrairement aux bases de données classiques, notre CVthèque est évolutive et actualisée en permanence, garantissant des informations fiables et des talents réellement disponibles.',
+        text: 'Contrairement aux bases de données classiques, notre CVthèque est évolutive et actualisée en permanence, offrant une base régulièrement actualisée de profils à l’écoute d’opportunités.',
       },
     ],
     benefitsTitle: 'Pourquoi faire confiance à Rézolibri ?',
@@ -120,7 +120,7 @@ export const enterpriseSolutions = [
     benefitsTitle: 'Pourquoi choisir la solution Off-Site ?',
     benefits: [
       'Un gain de temps précieux : moins d’échanges et de délais grâce à la sélection sur place.',
-      'Un recrutement de proximité : meilleure intégration des intérimaires dans votre environnement de travail.',
+      'Une connaissance fine du tissu économique local pour un meilleur accompagnement à la prise de poste.',
       'Une flexibilité totale : bénéficiez de l’accompagnement d’un expert uniquement quand vous en avez besoin.',
       'Aucune exclusivité requise : gardez la liberté de collaborer avec d’autres agences d’intérim.',
     ],
@@ -140,10 +140,10 @@ export const enterpriseSolutions = [
     changeTitle: 'Qu’est-ce que cela change pour vous ?',
     sections: [
       {
-        title: 'Publicité géolocalisée sur les réseaux sociaux',
+        title: 'Diffusion ciblée sur les réseaux sociaux',
         text: 'Grâce à notre partenaire, nous exploitons les leviers puissants que sont TikTok, Instagram et LinkedIn pour diffuser vos offres d’emploi auprès des candidats les plus pertinents :',
         bullets: [
-          'La publicité géolocalisée permet de toucher des profils situés à proximité de vos sites, garantissant une visibilité maximale.',
+          'La diffusion ciblée sur la zone du poste permet d’informer les candidats intéressés par une opportunité dans votre secteur, optimisant la visibilité de vos offres.',
           'Ce dispositif permet de toucher des dizaines de milliers de personnes chaque mois, augmentant le nombre de candidatures de qualité.',
         ],
       },
@@ -156,7 +156,7 @@ export const enterpriseSolutions = [
         text: 'Notre partenariat inclut un processus de pré-qualification des candidats, permettant d’affiner les profils avant leur présentation :',
         bullets: [
           'Les candidats remplissent un formulaire détaillé pour mieux comprendre leurs compétences et motivations.',
-          'Nous vous fournissons uniquement des profils déjà validés, ce qui vous permet de gagner du temps et d’éviter des entretiens inutiles.',
+          'Nous vous présentons une présélection de candidats correspondant aux critères définis ensemble, ce qui vous permet de gagner du temps et d’éviter des entretiens inutiles.',
         ],
       },
     ],

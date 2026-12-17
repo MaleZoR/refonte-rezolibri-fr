@@ -23,7 +23,7 @@ export const expertiseDomains = [
 export const recruiterReasons = [
   'Accompagnement personnalisé pour vos recherches en CDI, CDD ou intérim',
   'Approche humaine, transparente et basée sur la proximité',
-  'Accès à des opportunités et à des talents exclusifs non visibles ailleurs',
+  'Accès à des opportunités d\'entreprises locales et à un vivier de profils accompagnés par le réseau',
   'Conseils stratégiques sur votre CV, lettre de motivation et préparation aux entretiens',
   'Expertise locale pointue sur les bassins d\'emploi de votre territoire',
 ]

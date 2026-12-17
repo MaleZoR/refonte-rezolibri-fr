@@ -57,7 +57,7 @@ function toggleSection(idx) {
           Des solutions qui font la <HighlightWord variant="stabilo" tone="lime">différence</HighlightWord>
         </h1>
         <p class="mt-4 text-slate-100/90 max-w-2xl text-base sm:text-lg leading-relaxed">
-          Géosourcing, CVthèque partagée, Off-Site et sourcing digital : explorez nos 4 leviers sur mesure sans surcharger vos équipes.
+          Sourcing territorial, CVthèque partagée, Off-Site et sourcing digital : explorez nos 4 leviers sur mesure sans surcharger vos équipes.
         </p>
       </div>
     </section>

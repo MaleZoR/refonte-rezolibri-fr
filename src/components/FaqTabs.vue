@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { ChevronDown } from 'lucide-vue-next'
 import { faqTabs } from '../data/faq'
 
@@ -14,6 +14,34 @@ function selectTab(id) {
   activeTab.value = id
   openIndex.value = 0
 }
+
+let faqScriptEl = null
+
+onMounted(() => {
+  if (typeof document === 'undefined') return
+  const existing = document.getElementById('rz-faq-jsonld')
+  if (existing) existing.remove()
+  const mainEntity = faqTabs.flatMap((t) =>
+    t.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    }))
+  )
+  faqScriptEl = document.createElement('script')
+  faqScriptEl.id = 'rz-faq-jsonld'
+  faqScriptEl.type = 'application/ld+json'
+  faqScriptEl.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity,
+  })
+  document.head.appendChild(faqScriptEl)
+})
+
+onUnmounted(() => {
+  faqScriptEl?.remove()
+})
 </script>
 
 <template>

@@ -25,7 +25,7 @@ import HighlightWord from '../components/HighlightWord.vue'
           </span>
           <span class="inline-flex items-center gap-1.5">
             <CheckCircle2 class="w-4 h-4 text-brand-lime" />
-            0 % prélevé sur vos filleuls
+            Abonnement outils transparent
           </span>
           <span class="inline-flex items-center gap-1.5">
             <CheckCircle2 class="w-4 h-4 text-brand-lime" />

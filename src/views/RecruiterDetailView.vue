@@ -98,9 +98,9 @@ function updateSeoAndJsonLd(r) {
         sameAs: r.linkedin ? [r.linkedin] : undefined,
         areaServed: r.zone,
         knowsAbout: r.expertises,
-        worksFor: {
-          '@type': 'EmploymentAgency',
-          name: 'Rézolibri — SASU COLIBRI SOLUTION RH',
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Réseau Rézolibri — SASU COLIBRI SOLUTION RH',
           url: window.location.origin,
         },
         url: canonicalUrl,

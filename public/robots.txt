@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://refonte-rezolibri-fr.pages.dev/sitemap.xml
+Sitemap: https://www.rezolibri.fr/sitemap.xml

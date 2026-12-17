@@ -1,19 +1,15 @@
+import { getCorsHeaders } from './_lib/auth'
+
 const UPSTREAM = 'https://offres.rezolibri.fr/api/v1/applications'
 const DEFAULT_AGENCY = '1749133145266x811487441563156500'
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+export function onRequestOptions({ request }) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(request, 'POST, OPTIONS') })
 }
 
-export function onRequestOptions() {
-  return new Response(null, { status: 204, headers: corsHeaders })
-}
-
-function jsonResp(payload, status = 200) {
-  return Response.json(payload, { status, headers: corsHeaders })
+function jsonResp(payload, status = 200, request = null) {
+  return Response.json(payload, { status, headers: getCorsHeaders(request, 'POST, OPTIONS') })
 }
 
 export async function onRequestPost({ request }) {

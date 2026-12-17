@@ -10,6 +10,7 @@ export const legalSections = [
       'Siège / gestion éditoriale : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou',
       'Adresse complémentaire (collecte des données) : 1 bis Avenue du Général Leclerc – Doué-la-Fontaine, 49700 Doué-en-Anjou',
       'Téléphone : 02 85 35 63 47 — E-mail : contact@rezolibri.fr',
+      'Hébergement : Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis (infrastructure Edge européenne Cloudflare Pages, D1 & R2).',
       'Création historique : Mediapilote (mediapilote.com)',
     ],
   },
@@ -17,13 +18,13 @@ export const legalSections = [
     title: '2. Protection des données personnelles (RGPD)',
     items: [
       'Traitement conforme à la loi Informatique et Libertés du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (UE 2016/679).',
-      'Destinataires : collaborateurs habilités de COLIBRI SOLUTION RH et sous-traitant newsletter Brevo.',
-      'Finalités : gestion des candidatures (CV, coordonnées pour missions), demandes des entreprises clientes, candidatures de recruteurs indépendants et envoi de newsletters sur consentement révocable.',
-      'Durées de conservation : Clients 5 ans après la fin de la relation commerciale ; Prospects et prescripteurs 3 ans après le dernier contact ; Newsletters jusqu\'à désinscription ou 3 ans après le dernier contact.',
+      'Destinataires et sous-traitants : collaborateurs habilités de COLIBRI SOLUTION RH, managers de carrières partenaires du réseau pour le traitement local des candidatures, et prestataires techniques habilités (Cloudflare pour l\'hébergement et l\'orientation géographique IP en mémoire sans stockage, Clicnwork pour la gestion des offres et CV, Resend et Brevo pour les e-mails, Crisp pour le chat en ligne sous réserve de consentement, Calendly pour la prise de rendez-vous).',
+      'Finalités et bases légales : gestion des candidatures et dépôt de CV (mesures précontractuelles), demandes des entreprises clientes et candidatures de recruteurs indépendants (intérêt légitime / mesures précontractuelles), orientation géographique sur l\'annuaire (intérêt légitime), envoi d\'informations ou newsletters (consentement révocable).',
+      'Durées de conservation : CV et dossiers candidats non retenus 2 ans maximum après le dernier contact (sauf demande de suppression antérieure) ; Clients 5 ans après la fin de la relation commerciale ; Prospects et prescripteurs 3 ans après le dernier contact ; Newsletters jusqu\'à désinscription ou 3 ans après le dernier contact.',
     ],
   },
   {
-    title: '3. Exercice de vos droits (DPO)',
+    title: '3. Exercice de vos droits (Contact RGPD)',
     items: [
       'Vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation, d\'opposition et de portabilité de vos données personnelles.',
       'Réponse garantie sous 1 mois maximum. En cas de difficulté, vous pouvez introduire une réclamation auprès de la CNIL (cnil.fr).',
@@ -34,7 +35,8 @@ export const legalSections = [
   {
     title: '4. Gestion des cookies et droit applicable',
     items: [
-      'Trois catégories de cookies peuvent être utilisées : cookies fonctionnels (strictement nécessaires, non soumis au consentement), cookies analytiques et cookies de ciblage.',
+      'Ce site utilise des mécanismes strictement nécessaires au fonctionnement et une mesure d\'audience interne anonyme sans cookie publicitaire ni traceur tiers.',
+      'Le service de chat en ligne (Crisp) est soumis à votre consentement préalable via le gestionnaire de préférences accessible à tout moment depuis le pied de page ("Gérer mes cookies").',
       'Pour maîtriser vos cookies : https://www.cnil.fr/fr/cookies-les-outils-pour-les-maitriser',
       'Le présent site et ses mentions légales sont soumis au droit français ; les juridictions françaises sont seules compétentes.',
     ],

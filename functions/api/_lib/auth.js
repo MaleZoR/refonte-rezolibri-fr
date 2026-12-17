@@ -23,7 +23,26 @@ async function hmacHex(secret, message) {
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
+export function getCorsHeaders(request, methods = 'POST, OPTIONS') {
+  const origin = request?.headers?.get('Origin') || ''
+  const allowed =
+    origin === 'https://www.rezolibri.fr' ||
+    origin === 'https://rezolibri.fr' ||
+    origin === 'https://refonte-rezolibri-fr.pages.dev' ||
+    /^https:\/\/[a-z0-9-]+\.refonte-rezolibri-fr\.pages\.dev$/i.test(origin) ||
+    origin === 'http://localhost:5173'
+      ? origin
+      : 'https://www.rezolibri.fr'
+  return {
+    'Access-Control-Allow-Origin': allowed,
+    'Access-Control-Allow-Methods': methods,
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  }
+}
+
 export async function createSessionCookie(secret) {
+  if (!secret) throw new Error('ADMIN_SESSION_SECRET manquant')
   const exp = Date.now() + 7 * 24 * 60 * 60 * 1000
   const sig = await hmacHex(secret, String(exp))
   const token = `${exp}.${sig}`

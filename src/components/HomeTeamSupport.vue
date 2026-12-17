@@ -38,7 +38,7 @@ const displayMembers = computed(() => {
 const pillars = [
   {
     icon: Compass,
-    text: 'Pour cadrer votre lancement, vous orienter et booster votre démarrage dès le premier jour.',
+    text: 'Pour accompagner votre lancement en toute autonomie, vous orienter et booster votre démarrage dès le premier jour.',
   },
   {
     icon: Rocket,

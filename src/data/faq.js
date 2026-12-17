@@ -26,8 +26,8 @@ export const faqTabs = [
     label: 'Je suis une entreprise',
     items: [
       {
-        q: 'Qu\'est-ce que le Géosourcing et la CVthèque partagée ?',
-        a: 'Le Géosourcing analyse en temps réel les bassins d\'emploi autour de votre site pour sourcer proactivement les profils disponibles. La CVthèque partagée vous donne accès à un vivier qualifié et actualisé quotidiennement par tout le réseau.',
+        q: 'Comment fonctionne votre sourcing territorial et la CVthèque partagée ?',
+        a: 'Nous analysons les bassins d\'emploi de votre secteur pour diffuser vos offres et identifier des viviers de compétences mobiles et disponibles. La CVthèque partagée vous donne accès à un vivier qualifié et actualisé quotidiennement par tout le réseau.',
       },
       {
         q: 'Comment fonctionne l\'accompagnement Off-Site ?',
@@ -48,8 +48,8 @@ export const faqTabs = [
         a: 'Oui : vous êtes indépendant, mais jamais seul. Vous disposez d\'un référent réseau dédié, de formations continues, d\'une suite d\'outils digitaux (CRM, CVthèque, jobboards) et d\'une gestion administrative allégée.',
       },
       {
-        q: 'Comment fonctionne le parrainage chez Rézolibri ?',
-        a: 'Chaque manager de carrières perçoit l\'intégralité de sa rémunération sans qu\'aucune commission ne soit prélevée sur ses revenus. Le parrain perçoit un bonus calculé sur le chiffre d\'affaires généré par son réseau.',
+        q: 'Comment fonctionne la rémunération chez Rézolibri ?',
+        a: 'Chaque manager de carrières développe son activité en toute indépendance selon une grille contractuelle transparente, sans droit d\'entrée, avec un abonnement mensuel fixe aux outils et au support administratif du siège.',
       },
       {
         q: 'Comment rejoindre le réseau des Colibris ?',

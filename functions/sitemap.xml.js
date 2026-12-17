@@ -14,6 +14,7 @@ const STATIC_PATHS = [
   '/espace-recruteurs',
   '/espace-recruteurs-les-avantages',
   '/espace-recruteurs-rejoindre-le-reseau',
+  '/simulateur',
   '/donner-mon-avis',
   '/envoyer-mon-cv',
   '/contact',

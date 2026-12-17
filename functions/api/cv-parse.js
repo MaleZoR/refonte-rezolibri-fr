@@ -1,17 +1,14 @@
+import { getCorsHeaders } from './_lib/auth'
+
 const UPSTREAM = 'https://offres.rezolibri.fr/api/v1/cv/parse'
 const MAX_CV_BYTES = 8 * 1024 * 1024
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
-
-export function onRequestOptions() {
-  return new Response(null, { status: 204, headers: corsHeaders })
+export function onRequestOptions({ request }) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(request, 'POST, OPTIONS') })
 }
 
 export async function onRequestPost({ request }) {
+  const corsHeaders = getCorsHeaders(request, 'POST, OPTIONS')
   try {
     const form = await request.formData()
     const cv = form.get('cv')

@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue'
 import confetti from 'canvas-confetti'
 import { Lock, Unlock, Download, Calendar, ArrowLeft, CheckCircle2, Sparkles } from 'lucide-vue-next'
+import RzCheckbox from '../ui/RzCheckbox.vue'
 import { generateSimulatorPdf } from '../../utils/simulatorPdf'
 import { getSessionId } from '../../utils/simulatorEngine'
 
@@ -34,6 +35,7 @@ const lead = reactive({
   experienceDevComm: '',
   travailHybride: 'Oui',
   envisageEntrepreneur: 'Oui',
+  rgpdConsent: false,
   website: '', // honeypot anti-bot
 })
 
@@ -60,6 +62,10 @@ function downloadPdfOnly() {
 
 async function handleUnlock() {
   submitError.value = ''
+  if (!lead.rgpdConsent) {
+    submitError.value = 'Merci d’accepter la politique de confidentialité pour recevoir votre synthèse.'
+    return
+  }
   submitting.value = true
   try {
     const { base64 } = downloadPdfOnly()
@@ -78,6 +84,7 @@ async function handleUnlock() {
         revenuNet: props.summary.revenuNet,
         charges: [...props.chargesFixes, ...props.chargesVariables],
         pdfBase64: base64,
+        rgpdConsent: lead.rgpdConsent === true,
         lead: { ...lead },
       }),
     })
@@ -106,7 +113,7 @@ async function handleUnlock() {
             {{ unlocked ? 'Projection débloquée' : 'Résultat prêt à débloquer' }}
           </span>
           <p class="text-sm text-slate-200 mt-3">
-            Revenu net d'exploitation mensuel estimé ({{ etp }} ETP)
+            Marge disponible mensuelle estimée avant cotisations sociales et impôts ({{ etp }} ETP)
           </p>
         </div>
 
@@ -115,10 +122,13 @@ async function handleUnlock() {
             class="text-4xl sm:text-5xl font-black tracking-tight transition-all duration-500"
             :class="unlocked ? 'text-brand-lime' : 'text-white blur-md select-none'"
           >
-            {{ unlocked ? `${summary.revenuNet.toLocaleString('fr-FR')} €` : '8 314 €' }}
+            {{ unlocked ? `${summary.revenuNet.toLocaleString('fr-FR')} €` : '• • • • €' }}
           </p>
           <p class="text-xs text-slate-300 mt-1">
             CA mensuel {{ summary.caMensuel.toLocaleString('fr-FR') }} € HT • Charges {{ summary.chargesMensuelles.toLocaleString('fr-FR') }} € HT
+          </p>
+          <p class="text-[11px] text-slate-300/80 mt-2 max-w-md sm:ml-auto">
+            Simulation indicative non contractuelle établie selon vos hypothèses saisies, hors cotisations sociales et fiscalité propres à votre statut juridique.
           </p>
         </div>
       </div>
@@ -215,6 +225,11 @@ async function handleUnlock() {
           </div>
         </div>
       </div>
+
+      <RzCheckbox v-model="lead.rgpdConsent" required>
+        J'accepte que mes données soient traitées par SASU COLIBRI SOLUTION RH pour recevoir ma synthèse et être recontacté, conformément à la
+        <RouterLink to="/mentions-legales" class="text-brand-pink underline font-bold">politique de confidentialité</RouterLink>. *
+      </RzCheckbox>
 
       <p v-if="submitError" class="p-3 rounded-xl bg-brand-pinkSoft text-brand-pink text-xs font-bold">
         {{ submitError }}

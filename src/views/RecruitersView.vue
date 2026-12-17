@@ -178,7 +178,7 @@ const filteredRecruiters = computed(() => {
             <div class="bg-brand-navy text-white rounded-3xl p-8 sm:p-10 space-y-6">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                 <Sparkles class="w-4 h-4" />
-                Territoire disponible à pourvoir
+                Secteur sans manager Rézolibri référencé
               </span>
               <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
                 Devenez le 1er Colibri sur <HighlightWord variant="stabilo" tone="lime">{{ activeTerritoryLabel }}</HighlightWord>
@@ -188,8 +188,8 @@ const filteredRecruiters = computed(() => {
               </p>
               <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
                 <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Secteur ouvert à fort potentiel</li>
-                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Outils CRM, CVthèque &amp; Géosourcing</li>
-                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">0 commission prélevée sur vos revenus</li>
+                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Outils CRM, CVthèque &amp; Sourcing territorial</li>
+                <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Zéro droit d'entrée, grille claire</li>
               </ul>
               <div class="flex flex-wrap gap-3 pt-2">
                 <RouterLink
@@ -197,7 +197,7 @@ const filteredRecruiters = computed(() => {
                   class="btn-lime"
                   @click="trackEvent('form_submit', '/recruteurs', `territory:${activeTerritoryLabel}`)"
                 >
-                  <span>Revendiquer cette zone</span>
+                  <span>Développer ce territoire</span>
                   <ArrowRight class="w-4 h-4" />
                 </RouterLink>
                 <RouterLink to="/espace-recruteurs#simulateur" class="btn-slash-outline">

@@ -58,7 +58,7 @@ import { jobFacets, independenceAssets, ecosystemTools, sponsorshipModel } from 
         </div>
 
         <div class="rounded-2xl bg-gradient-to-r from-brand-navy to-brand-royal text-white p-5 sm:p-8 space-y-5">
-          <h2 class="text-2xl font-extrabold">Modèle collaboratif &amp; Parrainage</h2>
+          <h2 class="text-2xl font-extrabold">Modèle collaboratif &amp; Transparence</h2>
           <p class="text-slate-100 leading-relaxed">{{ sponsorshipModel.rule }}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div v-for="b in sponsorshipModel.benefits" :key="b" class="flex items-center gap-2.5 text-sm font-semibold">

@@ -58,7 +58,7 @@ const values = [
   },
   {
     title: 'Transparence',
-    description: 'Des règles claires pour les candidats, les entreprises et nos managers indépendants. Aucun prélèvement caché sur les filleuls.',
+    description: 'Des règles claires pour les candidats, les entreprises et nos managers indépendants. Grille transparente, zéro droit d\'entrée.',
     icon: ShieldCheck,
   },
   {
@@ -142,7 +142,7 @@ onMounted(async () => {
               </li>
               <li class="flex flex-wrap items-center justify-between gap-2 border-t border-brand-soft pt-3">
                 <span class="text-slate-500">Modèle réseau</span>
-                <span class="font-extrabold text-brand-navy">0 commission sur filleuls</span>
+                <span class="font-extrabold text-brand-navy">Modèle 100 % transparent</span>
               </li>
             </ul>
             <RouterLink to="/recruteurs" class="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-extrabold text-brand-royal hover:text-brand-pink">

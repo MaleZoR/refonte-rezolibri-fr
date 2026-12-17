@@ -239,9 +239,9 @@ function lineGradient(index) {
 }
 
 const manifestoCards = [
-  { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: '0 commission sur vos filleuls, outils & liberté totale.', to: '/espace-recruteurs', badgeClass: 'bg-brand-lime text-brand-ink' },
+  { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: 'Zéro droit d\'entrée, outils Clicnwork & liberté totale.', to: '/espace-recruteurs', badgeClass: 'bg-brand-lime text-brand-ink' },
   { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres en direct & suivi local humain.', to: '/offres', badgeClass: 'bg-brand-pink text-white' },
-  { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Géosourcing, CVthèque partagée & Off-Site.', to: '/espace-entreprises', badgeClass: 'bg-brand-navy text-white' },
+  { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Sourcing territorial, CVthèque partagée & Off-Site.', to: '/espace-entreprises', badgeClass: 'bg-brand-navy text-white' },
 ]
 
 const stickerStyle = computed(() => {

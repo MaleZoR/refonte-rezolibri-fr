@@ -27,6 +27,10 @@ export async function onRequestPost(context) {
     const prenom = String(lead.prenom || '').trim()
     const email = String(lead.email || '').trim()
 
+    if (body.rgpdConsent !== true) {
+      return json({ ok: false, error: 'Le consentement RGPD est obligatoire.' }, 400)
+    }
+
     if (!nom || !prenom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, error: 'Nom, prénom et email valide requis.' }, 400)
     }

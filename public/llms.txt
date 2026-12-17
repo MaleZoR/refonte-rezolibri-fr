@@ -4,19 +4,25 @@
 
 ## Candidats
 - Offres d'emploi en direct (intérim, CDD, CDI, saisonnier) : https://www.rezolibri.fr/offres
-- Dépôt de CV et suivi personnalisé : /envoyer-mon-cv
-- Annuaire des managers de carrières locaux par département et secteur : /recruteurs
-- Guides pratiques recherche d'emploi : /espace-candidat-guide-emploi
+- Dépôt de CV et suivi personnalisé : https://www.rezolibri.fr/envoyer-mon-cv
+- Annuaire des managers de carrières locaux par département et secteur : https://www.rezolibri.fr/recruteurs
+- Guides pratiques recherche d'emploi : https://www.rezolibri.fr/espace-candidat-guide-emploi
 
 ## Entreprises
-- Solutions RH sur mesure : /espace-entreprises-nos-solutions
-  - Géosourcing (analyse en temps réel des bassins d'emploi)
+- Espace Entreprises : https://www.rezolibri.fr/espace-entreprises
+- Solutions RH sur mesure : https://www.rezolibri.fr/espace-entreprises-nos-solutions
+  - Sourcing territorial (analyse des bassins d'emploi)
   - CVthèque partagée qualifiée par le collectif
   - Accompagnement Off-Site ponctuel sans engagement exclusif
-  - Sourcing digital personnalisé La Cantine des Talents (TikTok, Instagram, LinkedIn + site carrière + pré-qualification)
+  - Sourcing digital personnalisé (TikTok, Instagram, LinkedIn + site carrière + pré-qualification)
 - 7 domaines d'expertise : Bâtiment & Travaux publics, Industrie, Transport, Commerce, Hôtellerie & Restauration, Médical, Tertiaire.
 
 ## Managers de carrières indépendants
-- Devenir manager de carrières indépendant : /espace-recruteurs
-- Avantages du réseau et modèle de parrainage sans prélèvement sur les revenus des filleuls : /espace-recruteurs-les-avantages
-- Rejoindre le réseau des Colibris : /espace-recruteurs-rejoindre-le-reseau
+- Devenir manager de carrières indépendant : https://www.rezolibri.fr/espace-recruteurs
+- Avantages du réseau et modèle transparent : https://www.rezolibri.fr/espace-recruteurs-les-avantages
+- Simulateur de revenus d'indépendant : https://www.rezolibri.fr/simulateur
+- Rejoindre le réseau des Colibris : https://www.rezolibri.fr/espace-recruteurs-rejoindre-le-reseau
+
+## Réseau & Avis
+- Qui sommes-nous et équipe siège : https://www.rezolibri.fr/qui-sommes-nous
+- Avis vérifiés : https://www.rezolibri.fr/donner-mon-avis

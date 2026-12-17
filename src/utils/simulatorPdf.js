@@ -57,10 +57,17 @@ export function generateSimulatorPdf({ lead, mode, etp, summary, chargesFixes, c
   doc.setFillColor(169, 254, 0)
   doc.roundedRect(18, afterTableY, 174, 34, 4, 4, 'F')
   doc.setTextColor(35, 32, 52)
-  doc.setFontSize(11)
-  doc.text("REVENU NET D'EXPLOITATION MENSUEL ESTIME", 26, afterTableY + 12)
+  doc.setFontSize(10)
+  doc.text('MARGE DISPONIBLE MENSUELLE ESTIMEE (AVANT COTISATIONS)', 26, afterTableY + 11)
   doc.setFontSize(22)
-  doc.text(`${fmt(summary.revenuNet)} / mois`, 26, afterTableY + 25)
+  doc.text(`${fmt(summary.revenuNet)} / mois`, 26, afterTableY + 24)
+  doc.setFontSize(8.5)
+  doc.setTextColor(71, 85, 105)
+  doc.text(
+    'Simulation indicative non contractuelle, hors cotisations sociales et fiscalite propres a votre statut.',
+    18,
+    afterTableY + 42
+  )
 
   // Page 3 : Détail des charges
   doc.addPage()
@@ -91,7 +98,7 @@ export function generateSimulatorPdf({ lead, mode, etp, summary, chargesFixes, c
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(11.5)
   const stepsText = [
-    '• 0 € de droit d’entrée, 0 commission prélevée sur vos filleuls.',
+    '• 0 € de droit d’entrée, grille transparente et outils Clicnwork inclus dans l’abonnement réseau.',
     '• Outils métiers inclus : Clicnwork, CVthèque partagée, diffusion d’offres temps réel.',
     '• Le siège à Doué-en-Anjou gère la paie, les contrats et la facturation.',
   ]

@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
                 </blockquote>
 
                 <p class="text-sm sm:text-base text-slate-200/85 leading-relaxed line-clamp-3">
-                  Lancez votre activité de recrutement indépendant et intérim avec Rézolibri. Zéro droit d'entrée, 100 % de vos commissions conservées, outils Clicnwork et gestion administrative pris en charge par le siège.
+                  Développez votre activité de consultant en recrutement indépendant adossé à l'agrément ETT et à l'infrastructure Rézolibri. Zéro droit d'entrée, grille de rémunération transparente, outils Clicnwork et gestion administrative portés par le siège.
                 </p>
 
                 <div

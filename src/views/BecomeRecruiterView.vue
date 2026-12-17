@@ -23,7 +23,7 @@ const journeySteps = [
     num: '01',
     title: 'Rejoignez le collectif',
     subtitle: 'Zéro droit d’entrée, zéro barrière',
-    description: 'Un échange humain direct avec Fabrice et le siège pour valider votre projet, votre secteur géographique et vos objectifs. Vous démarrez sans ticket d’entrée ni redevance cachée.',
+    description: 'Un échange humain direct avec Fabrice et le siège pour échanger sur votre projet entrepreneurial, votre zone d’intervention souhaitée et vos ambitions de développement. Vous démarrez sans droit d’entrée (0 €) et avec un abonnement outils mensuel transparent.',
     metric: '0 €',
     metricLabel: 'droit d’entrée',
     icon: Rocket,
@@ -50,9 +50,9 @@ const journeySteps = [
     num: '04',
     title: 'Développez vos revenus librement',
     subtitle: 'Modèle transparent et solidaire',
-    description: 'Votre rémunération reflète directement votre activité, et si vous parrainez de nouveaux Colibris, aucune commission n’est prélevée sur leurs gains.',
-    metric: '0 %',
-    metricLabel: 'prélevé sur vos filleuls',
+    description: 'Votre rémunération reflète directement votre activité selon une grille contractuelle claire dès le premier jour, sans aucun frais caché.',
+    metric: '100 %',
+    metricLabel: 'grille transparente dès le jour 1',
     icon: Users,
   },
 ]
@@ -171,7 +171,7 @@ onUnmounted(() => {
             Votre envol en <HighlightWord variant="stabilo" tone="lime">4 étapes</HighlightWord>
           </h2>
           <p class="mt-3 text-slate-600">
-            Un démarrage cadré par le siège pour devenir indépendant sans jamais rester isolé.
+            Un démarrage accompagné par le siège en toute autonomie pour ne jamais rester isolé.
           </p>
         </div>
 

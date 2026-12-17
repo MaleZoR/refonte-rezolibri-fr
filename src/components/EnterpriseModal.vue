@@ -40,6 +40,7 @@ async function submitForm() {
         email: form.email,
         telephone: form.telephone,
         message: form.message,
+        newsletter: Boolean(form.newsletter),
         website: form.website,
       }),
     })

@@ -11,6 +11,8 @@ const emit = defineEmits(['update:modelValue'])
 const tab = ref('write')
 const textareaRef = ref(null)
 const pasteConverted = ref(false)
+const linkModalOpen = ref(false)
+const linkUrl = ref('https://')
 let pasteTimer = null
 
 const content = computed({
@@ -51,9 +53,16 @@ const prefixLine = async (prefix, placeholder = 'Titre') => {
 }
 
 const insertLink = () => {
-  const url = window.prompt('Adresse du lien (https://...)', 'https://')
-  if (!url) return
-  insertAtCursor('[', `](${url.trim()})`, 'texte du lien')
+  linkUrl.value = 'https://'
+  linkModalOpen.value = !linkModalOpen.value
+}
+
+const confirmInsertLink = () => {
+  const url = linkUrl.value.trim()
+  if (url && url !== 'https://') {
+    insertAtCursor('[', `](${url})`, 'texte du lien')
+  }
+  linkModalOpen.value = false
 }
 
 const onPaste = (e) => {
@@ -159,6 +168,22 @@ const onPaste = (e) => {
           <Eye class="w-3.5 h-3.5" /> Aperçu
         </button>
       </div>
+    </div>
+
+    <div v-if="linkModalOpen && tab === 'write'" class="px-3.5 py-2.5 bg-white border-b border-brand-lavender/40 flex flex-wrap items-center gap-2">
+      <input
+        v-model="linkUrl"
+        type="url"
+        placeholder="https://..."
+        class="flex-1 min-w-[200px] min-h-[44px] px-3 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm text-brand-navy"
+        @keydown.enter.prevent="confirmInsertLink"
+      />
+      <button type="button" class="min-h-[44px] px-3.5 rounded-xl bg-brand-navy text-white text-xs font-bold cursor-pointer" @click="confirmInsertLink">
+        Insérer
+      </button>
+      <button type="button" class="min-h-[44px] px-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer" @click="linkModalOpen = false">
+        Annuler
+      </button>
     </div>
 
     <div v-if="pasteConverted" class="px-3.5 py-2 bg-brand-lime/20 text-brand-navy text-xs font-bold flex items-center gap-1.5">

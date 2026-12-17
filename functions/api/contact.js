@@ -1,19 +1,17 @@
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-  'Content-Type': 'application/json; charset=utf-8',
-}
+import { getCorsHeaders } from './_lib/auth'
 
-function jsonResponse(payload, status = 200) {
+function jsonResponse(payload, status = 200, request = null) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: corsHeaders,
+    headers: {
+      ...getCorsHeaders(request, 'POST, OPTIONS'),
+      'Content-Type': 'application/json; charset=utf-8',
+    },
   })
 }
 
-export function onRequestOptions() {
-  return new Response(null, { status: 204, headers: corsHeaders })
+export function onRequestOptions({ request }) {
+  return new Response(null, { status: 204, headers: getCorsHeaders(request, 'POST, OPTIONS') })
 }
 
 export async function onRequestPost(context) {
@@ -21,7 +19,7 @@ export async function onRequestPost(context) {
   try {
     body = await context.request.json()
   } catch {
-    return jsonResponse({ ok: false, error: 'Corps JSON invalide.' }, 400)
+    return jsonResponse({ ok: false, error: 'Corps JSON invalide.' }, 400, context.request)
   }
 
   // Honeypot anti-spam invisible

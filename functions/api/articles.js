@@ -2,6 +2,13 @@ import { json } from './_lib/auth'
 
 const VALID_AUDIENCES = ['candidats', 'entreprises', 'recruteurs']
 
+function formatFrDate(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 function mapArticle(row) {
   let categories = []
   try { categories = JSON.parse(row.categories || '[]') } catch {}
@@ -15,6 +22,7 @@ function mapArticle(row) {
     content: row.content || '',
     image: row.image || '',
     published: Boolean(row.published),
+    publishedDate: formatFrDate(row.created_at),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }

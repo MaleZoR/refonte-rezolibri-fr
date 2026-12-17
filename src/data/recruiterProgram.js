@@ -29,9 +29,9 @@ export const recruiterAdvantageCards = [
       'Travaillez où vous voulez, à votre rythme, créez votre portefeuille clients et choisissez vos secteurs de prédilection.',
   },
   {
-    title: 'Les avantages du parrainage chez Rézolibri',
+    title: 'Un réseau d\'entraide & de développement collectif',
     description:
-      'Constituez et animez votre propre équipe de managers de carrières pour générer des revenus complémentaires récurrents.',
+      'Échangez vos bonnes pratiques, partagez des opportunités entre managers et profitez de la force d\'un collectif solide.',
   },
 ]
 
@@ -59,11 +59,11 @@ export const ecosystemTools = [
 ]
 
 export const sponsorshipModel = {
-  rule: 'Chez Rézolibri, chaque manager de carrière perçoit l\'intégralité de sa rémunération sans qu\'aucune commission ne soit prélevée sur ses revenus. En tant que parrain, vous bénéficiez simplement d\'un bonus calculé sur le chiffre d\'affaires généré par votre réseau.',
+  rule: 'Chaque manager perçoit sa rémunération en toute indépendance selon la grille contractuelle du réseau, avec un accès transparent aux outils et au support siège.',
   benefits: [
-    'Complément de revenus significatif et récurrent',
+    'Grille contractuelle lisible dès le démarrage',
     'Réseau dynamique, bienveillant et solidaire',
-    'Montée en compétence continue par le mentorat',
-    'Levier de croissance puissant pour votre activité',
+    'Montée en compétence continue par le partage entre pairs',
+    'Zéro droit d\'entrée pour lancer votre activité',
   ],
 }
