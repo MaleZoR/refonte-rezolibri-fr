@@ -266,64 +266,62 @@ function slideTeam(dir) {
       </div>
     </section>
 
-    <!-- DOCK DE RECHERCHE CHARNIÈRE SOUS LE HERO -->
-    <div class="relative z-20 -mt-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border-2 border-brand-soft">
-        <div class="flex flex-wrap gap-2 mb-3">
-          <button
-            type="button"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
-            :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
-            @click="searchTab = 'job'"
-          >
-            Trouver un job
-          </button>
-          <button
-            type="button"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
-            :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
-            @click="searchTab = 'recruiter'"
-          >
-            Trouver un manager de carrières
-          </button>
-        </div>
-        <form class="grid grid-cols-1 sm:grid-cols-12 gap-2.5" @submit.prevent="handleHeroSearch">
-          <div class="sm:col-span-5 relative text-brand-ink">
-            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              v-model="heroQuery"
-              type="text"
-              :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
-            />
-          </div>
-          <div class="sm:col-span-4 relative text-brand-ink">
-            <MapPin class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              v-model="heroLocation"
-              type="text"
-              placeholder="Où ? (ville, département)"
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
-            />
-          </div>
-          <div class="sm:col-span-3">
-            <button
-              type="submit"
-              class="w-full min-h-[48px] px-4 rounded-xl font-extrabold text-sm bg-brand-pink text-white hover:bg-brand-navy transition-colors duration-200 cursor-pointer"
-            >
-              Rechercher
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- BLOC MANIFESTE BENTO LUMINEUX RÉZOLIBRI -->
+    <!-- BLOC MANIFESTE BENTO LUMINEUX RÉZOLIBRI (DOCK RECHERCHE SANS BANDE BLANCHE) -->
     <section
       id="manifeste-karaoke"
       ref="karaokeRef"
-      class="bg-brand-soft pt-24 pb-16 lg:pt-28 lg:pb-24 -mt-8 border-b border-brand-lavender/40"
+      class="relative bg-brand-soft pt-1 pb-16 lg:pb-24 border-b border-brand-lavender/40"
     >
+      <div class="relative z-20 -mt-12 mb-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border-2 border-brand-soft">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button
+              type="button"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
+              @click="searchTab = 'job'"
+            >
+              Trouver un job
+            </button>
+            <button
+              type="button"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
+              @click="searchTab = 'recruiter'"
+            >
+              Trouver un manager de carrières
+            </button>
+          </div>
+          <form class="grid grid-cols-1 sm:grid-cols-12 gap-2.5" @submit.prevent="handleHeroSearch">
+            <div class="sm:col-span-5 relative text-brand-ink">
+              <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                v-model="heroQuery"
+                type="text"
+                :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
+              />
+            </div>
+            <div class="sm:col-span-4 relative text-brand-ink">
+              <MapPin class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                v-model="heroLocation"
+                type="text"
+                placeholder="Où ? (ville, département)"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-slate-200 bg-brand-cream/60 text-sm slash-input"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <button
+                type="submit"
+                class="w-full min-h-[48px] px-4 rounded-xl font-extrabold text-sm bg-brand-pink text-white hover:bg-brand-navy transition-colors duration-200 cursor-pointer"
+              >
+                Rechercher
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Colonne Gauche : Jauge + Karaoké -->
         <div class="lg:col-span-7 space-y-8">
