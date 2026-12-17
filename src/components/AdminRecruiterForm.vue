@@ -131,7 +131,7 @@ async function saveRecruiter() {
       <button
         type="button"
         aria-label="Fermer"
-        class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center"
+        class="btn-close-modal absolute top-4 right-4"
         @click="emit('close')"
       >
         <X class="w-5 h-5" />
@@ -250,7 +250,7 @@ async function saveRecruiter() {
               :key="dom"
               type="button"
               class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
-              :class="form.expertises.includes(dom) ? 'bg-brand-navy text-white border-brand-navy' : 'bg-slate-50 text-slate-700 border-slate-300'"
+              :class="form.expertises.includes(dom) ? 'bg-brand-navy text-white border-brand-navy' : 'bg-brand-cream text-slate-700 border-brand-lavender/50'"
               @click="toggleItem(form.expertises, dom)"
             >
               {{ dom }}
@@ -260,7 +260,7 @@ async function saveRecruiter() {
 
         <div>
           <p class="text-xs font-bold uppercase text-slate-600 mb-2">Départements couverts</p>
-          <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-brand-cream border border-brand-lavender/40">
             <button
               v-for="dept in departments"
               :key="dept"

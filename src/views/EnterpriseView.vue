@@ -1,13 +1,22 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { Building2, ArrowRight, CheckCircle2 } from 'lucide-vue-next'
 import EnterpriseModal from '../components/EnterpriseModal.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import { enterpriseSectors, enterpriseSolutions } from '../data/solutions'
-import { articlesList } from '../data/articles'
 
 const modalOpen = ref(false)
-const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprises' || a.audience === 'both').slice(0, 6)
+const enterpriseArticles = ref([])
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/articles?audience=entreprises')
+    const data = await res.json()
+    if (res.ok && data.ok) enterpriseArticles.value = (data.articles || []).slice(0, 3)
+  } catch {
+    enterpriseArticles.value = []
+  }
+})
 </script>
 
 <template>
@@ -29,8 +38,8 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
             <button type="button" class="btn-lime" @click="modalOpen = true">
               Être rappelé par un recruteur
             </button>
-            <RouterLink to="/espace-entreprises-nos-solutions" class="inline-flex items-center gap-2 min-h-[48px] px-5 py-3 rounded-xl font-bold bg-white/15 hover:bg-white/25 transition-colors">
-              Découvrir nos solutions
+            <RouterLink to="/espace-entreprises-nos-solutions" class="btn-slash-outline">
+              <span>Découvrir nos solutions</span>
               <ArrowRight class="w-4 h-4" />
             </RouterLink>
           </div>
@@ -58,7 +67,7 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
           <span
             v-for="sector in enterpriseSectors"
             :key="sector"
-            class="px-5 py-2.5 rounded-xl bg-brand-electric/10 text-brand-navy font-extrabold text-sm border border-brand-electric/20"
+            class="px-5 py-2.5 rounded-full bg-brand-soft text-brand-navy font-extrabold text-sm border border-brand-lavender/60"
           >
             {{ sector }}
           </span>
@@ -67,7 +76,7 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
     </section>
 
     <!-- 4 SOLUTIONS RH -->
-    <section class="py-16 bg-slate-50">
+    <section class="py-16 bg-brand-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -104,23 +113,30 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
       </div>
     </section>
 
-    <!-- ACTUALITÉS ENTREPRISES -->
-    <section class="py-16 bg-white">
+    <!-- ACTUALITÉS ENTREPRISES (100 % D1) -->
+    <section v-if="enterpriseArticles.length" class="py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-end justify-between gap-4 mb-8">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Actualités &amp; Conseils pour bien recruter</h2>
-          <RouterLink to="/espace-entreprises-guides-pratiques" class="text-sm font-extrabold text-brand-royal hover:text-brand-violet">
+          <RouterLink to="/espace-entreprises-guides-pratiques" class="text-sm font-extrabold text-brand-navy hover:text-brand-pink">
             Voir tous les guides →
           </RouterLink>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article v-for="art in enterpriseArticles.slice(0, 3)" :key="art.id" class="slash-card overflow-hidden">
-            <img :src="art.image" :alt="art.title" class="w-full h-44 object-cover" loading="lazy" />
+          <RouterLink
+            v-for="art in enterpriseArticles"
+            :key="art.id"
+            :to="`/guides/${art.slug}`"
+            class="slash-card overflow-hidden group"
+          >
+            <img v-if="art.image" :src="art.image" :alt="art.title" class="w-full h-44 object-cover" loading="lazy" />
             <div class="p-5">
-              <p class="text-xs font-bold text-brand-cyan mb-1">{{ art.date }}</p>
-              <h3 class="font-extrabold text-brand-navy text-base leading-snug">{{ art.title }}</h3>
+              <p class="text-xs font-bold text-brand-pink mb-1">{{ art.publishedDate }}</p>
+              <h3 class="font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors text-base leading-snug">
+                {{ art.title }}
+              </h3>
             </div>
-          </article>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -135,7 +151,7 @@ const enterpriseArticles = articlesList.filter((a) => a.audience === 'entreprise
             <p class="text-sm text-slate-300 mt-1">Faites le choix d'un recrutement qui vous ressemble.</p>
           </div>
         </div>
-        <button type="button" class="btn-cyan shrink-0" @click="modalOpen = true">
+        <button type="button" class="btn-lime shrink-0" @click="modalOpen = true">
           Être rappelé
         </button>
       </div>

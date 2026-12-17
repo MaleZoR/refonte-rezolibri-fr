@@ -86,7 +86,7 @@ const mobileOpen = ref(false)
           class="btn-slash-invert w-full justify-center"
           @click="mobileOpen = false"
         >
-          <span>Devenir manager</span>
+          <span>{{ siteConfig.ctaNav.label }}</span>
         </RouterLink>
       </div>
     </div>

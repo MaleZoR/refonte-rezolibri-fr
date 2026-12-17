@@ -68,7 +68,7 @@ async function handleSubmit() {
       </div>
     </section>
 
-    <section class="py-14 bg-slate-50">
+    <section class="py-14 bg-brand-cream">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-4 space-y-4">
           <div class="slash-card p-6 space-y-4">
@@ -101,22 +101,22 @@ async function handleSubmit() {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
-                <input v-model="form.prenom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.prenom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
@@ -127,13 +127,13 @@ async function handleSubmit() {
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Localisation *</label>
-                <input v-model="form.localisation" required type="text" placeholder="Ville ou département" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.localisation" required type="text" placeholder="Ville ou département" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Message *</label>
-              <textarea v-model="form.message" required rows="4" class="w-full p-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+              <textarea v-model="form.message" required rows="4" class="w-full p-3.5 rounded-xl border border-slate-300 slash-input" />
             </div>
 
             <RzCheckbox v-model="form.rgpd">

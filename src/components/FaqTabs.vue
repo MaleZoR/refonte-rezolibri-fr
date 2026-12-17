@@ -3,7 +3,11 @@ import { ref } from 'vue'
 import { ChevronDown } from 'lucide-vue-next'
 import { faqTabs } from '../data/faq'
 
-const activeTab = ref(faqTabs[0].id)
+const props = defineProps({
+  defaultTab: { type: String, default: 'candidats' },
+})
+
+const activeTab = ref(props.defaultTab || faqTabs[0].id)
 const openIndex = ref(0)
 
 function selectTab(id) {

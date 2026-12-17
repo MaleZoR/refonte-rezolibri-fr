@@ -88,7 +88,7 @@ useRevealOnScroll(pageRef)
     </section>
 
     <!-- SIMULATEUR DE REVENUS -->
-    <section class="py-16 bg-brand-cream">
+    <section id="simulateur" class="py-16 bg-brand-cream">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 slash-reveal">
         <IncomeSimulator />
       </div>
@@ -107,6 +107,6 @@ useRevealOnScroll(pageRef)
       </div>
     </section>
 
-    <FaqTabs />
+    <FaqTabs default-tab="managers" />
   </div>
 </template>

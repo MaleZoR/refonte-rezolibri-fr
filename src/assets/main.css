@@ -197,4 +197,13 @@
     cursor: pointer;
     transition: transform 0.2s ease;
   }
+
+  .manifesto-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .btn-close-modal {
+    @apply w-10 h-10 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors duration-200;
+  }
 }

@@ -130,7 +130,7 @@ async function confirmDeleteRecruiter() {
           </div>
           <div>
             <h1 class="text-2xl font-extrabold text-brand-navy">Back-Office Rézolibri</h1>
-            <p class="text-xs font-semibold text-slate-500">Espace Cassandre — Marketing &amp; Réseau</p>
+            <p class="text-xs font-semibold text-slate-500">Administration Marketing &amp; Réseau</p>
           </div>
         </div>
 
@@ -157,7 +157,7 @@ async function confirmDeleteRecruiter() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="section-tag mb-2">Back-office D1 + R2</span>
-            <h1 class="text-3xl font-extrabold text-brand-navy">Espace Cassandre — Pilotage Rézolibri</h1>
+            <h1 class="text-3xl font-extrabold text-brand-navy">Back-Office Marketing — Pilotage Rézolibri</h1>
           </div>
           <button type="button" class="btn-secondary self-start" @click="logout">
             <LogOut class="w-4 h-4" />
@@ -231,7 +231,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   :title="rec.active ? 'Masquer' : 'Activer'"
-                  class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-brand-soft text-brand-navy flex items-center justify-center"
+                  class="w-10 h-10 rounded-full bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center transition-colors"
                   @click="toggleActive(rec)"
                 >
                   <Eye v-if="rec.active" class="w-4 h-4" />
@@ -240,7 +240,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   title="Modifier"
-                  class="w-10 h-10 rounded-xl bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center"
+                  class="w-10 h-10 rounded-full bg-brand-soft hover:bg-brand-navy hover:text-white text-brand-navy flex items-center justify-center transition-colors"
                   @click="openEdit(rec)"
                 >
                   <Pencil class="w-4 h-4" />
@@ -248,7 +248,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   title="Supprimer"
-                  class="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center"
+                  class="w-10 h-10 rounded-full bg-brand-pinkSoft hover:bg-brand-pink hover:text-white text-brand-pinkHover flex items-center justify-center transition-colors"
                   @click="pendingDelete = rec"
                 >
                   <Trash2 class="w-4 h-4" />

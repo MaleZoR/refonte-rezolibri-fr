@@ -72,7 +72,7 @@ async function handleSubmit() {
       </div>
     </section>
 
-    <section class="py-14 bg-slate-50">
+    <section class="py-14 bg-brand-cream">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="slash-card p-6 sm:p-10">
           <div v-if="success" class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
@@ -85,34 +85,34 @@ async function handleSubmit() {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom</label>
-                <input v-model="form.prenom" type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.prenom" type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+                <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Poste recherché</label>
-              <input v-model="form.poste" type="text" placeholder="Ex : Électricien, Conseiller-vendeur..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 outline-none focus:border-brand-electric" />
+              <input v-model="form.poste" type="text" placeholder="Ex : Électricien, Conseiller-vendeur..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre CV (pdf, jpg, png, doc, docx, odt — max 8 Mo)</label>
-              <label class="flex items-center justify-center gap-3 p-5 rounded-xl border-2 border-dashed border-brand-electric/40 bg-brand-electric/5 cursor-pointer hover:bg-brand-electric/10 transition-colors">
-                <UploadCloud class="w-6 h-6 text-brand-royal" />
+              <label class="flex items-center justify-center gap-3 p-5 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
+                <UploadCloud class="w-6 h-6 text-brand-navy" />
                 <span class="text-sm font-bold text-brand-navy">{{ form.cvName || 'Sélectionner votre CV' }}</span>
                 <input type="file" accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx,.odt" class="hidden" @change="handleFile" />
               </label>

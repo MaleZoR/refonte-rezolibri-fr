@@ -253,13 +253,12 @@ function slideTeam(dir) {
     <section
       id="manifeste-karaoke"
       ref="karaokeRef"
-      class="relative overflow-hidden bg-[#16072B] py-20 lg:py-28 text-white"
+      class="relative overflow-hidden bg-brand-dark py-20 lg:py-28 text-white"
     >
       <!-- Trame points & halos lumineux -->
       <div
         aria-hidden="true"
-        class="absolute inset-0 opacity-35 pointer-events-none"
-        style="background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px); background-size: 28px 28px;"
+        class="manifesto-dots absolute inset-0 opacity-35 pointer-events-none"
       />
       <div
         aria-hidden="true"
@@ -285,7 +284,7 @@ function slideTeam(dir) {
             <span class="transition-colors duration-300" :class="karaokeProgress >= 10 ? 'text-white' : 'text-white/35'">
               Humain
             </span>
-            <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-[#FF7AD9]' : 'text-white/35'">
+            <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-brand-pinkLight' : 'text-white/35'">
               Local
             </span>
             <span class="transition-colors duration-300" :class="karaokeProgress >= 80 ? 'text-brand-lime' : 'text-white/35'">

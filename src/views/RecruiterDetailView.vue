@@ -289,13 +289,13 @@ onUnmounted(() => {
                   rel="noopener noreferrer"
                   class="slash-glass p-4 hover:bg-white/20 transition-colors"
                 >
-                  <p class="text-xs uppercase font-extrabold text-sky-300 flex items-center gap-1.5">
+                  <p class="text-xs uppercase font-extrabold text-brand-lime flex items-center gap-1.5">
                     <ExternalLink class="w-3.5 h-3.5" /> LinkedIn
                   </p>
                   <p class="font-bold text-sm mt-1">Voir le profil →</p>
                 </a>
                 <RouterLink v-else to="/envoyer-mon-cv" class="slash-glass p-4 hover:bg-white/20 transition-colors">
-                  <p class="text-xs uppercase font-extrabold text-sky-300">Candidature</p>
+                  <p class="text-xs uppercase font-extrabold text-brand-lime">Candidature</p>
                   <p class="font-bold text-sm mt-1">Déposer mon CV →</p>
                 </RouterLink>
               </div>

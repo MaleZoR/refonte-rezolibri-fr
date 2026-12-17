@@ -187,7 +187,7 @@ const filteredRecruiters = computed(() => {
                   <span>Revendiquer cette zone</span>
                   <ArrowRight class="w-4 h-4" />
                 </RouterLink>
-                <RouterLink to="/espace-recruteurs" class="btn-slash-outline">
+                <RouterLink to="/espace-recruteurs#simulateur" class="btn-slash-outline">
                   Simuler mes revenus
                 </RouterLink>
                 <button type="button" class="text-xs font-bold text-slate-300 hover:text-white underline px-3" @click="resetFilters">
@@ -265,7 +265,7 @@ const filteredRecruiters = computed(() => {
           Les bonnes raisons de choisir un manager de carrières Rézolibri
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-          <div v-for="reason in recruiterReasons" :key="reason" class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div v-for="reason in recruiterReasons" :key="reason" class="flex items-start gap-3 p-4 rounded-xl bg-brand-cream border border-brand-lavender/40">
             <CheckCircle2 class="w-5 h-5 text-brand-violet shrink-0 mt-0.5" />
             <p class="text-sm font-semibold text-slate-800">{{ reason }}</p>
           </div>
@@ -283,6 +283,6 @@ const filteredRecruiters = computed(() => {
       </div>
     </section>
 
-    <FaqTabs />
+    <FaqTabs default-tab="candidats" />
   </div>
 </template>

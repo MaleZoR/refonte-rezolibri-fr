@@ -60,7 +60,7 @@ async function submitForm() {
       <button
         type="button"
         aria-label="Fermer"
-        class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center"
+        class="btn-close-modal absolute top-4 right-4"
         @click="emit('close')"
       >
         <X class="w-5 h-5" />
@@ -78,25 +78,25 @@ async function submitForm() {
         <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Société *</label>
-          <input v-model="form.societe" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
+          <input v-model="form.societe" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom / Prénom *</label>
-          <input v-model="form.nom" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
+          <input v-model="form.nom" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email *</label>
-            <input v-model="form.email" required type="email" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
+            <input v-model="form.email" required type="email" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-            <input v-model="form.telephone" required type="tel" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
+            <input v-model="form.telephone" required type="tel" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre demande *</label>
-          <textarea v-model="form.message" required rows="3" class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-brand-electric outline-none" />
+          <textarea v-model="form.message" required rows="3" class="w-full p-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <RzCheckbox v-model="form.rgpd">
           J'accepte que mes données soient traitées par COLIBRI SOLUTION RH dans le cadre de ma demande (RGPD). *

@@ -11,7 +11,7 @@ import { legalSections } from '../data/legal'
       </div>
     </section>
 
-    <section class="py-14 bg-slate-50">
+    <section class="py-14 bg-brand-cream">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <article v-for="sec in legalSections" :key="sec.title" class="slash-card p-6 sm:p-8 space-y-3">
           <h2 class="text-xl font-extrabold text-brand-navy">{{ sec.title }}</h2>

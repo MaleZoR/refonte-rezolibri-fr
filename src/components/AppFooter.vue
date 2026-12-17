@@ -29,7 +29,7 @@ import { siteConfig } from '../data/siteConfig'
         </div>
 
         <div>
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4">Candidats</h3>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-lime mb-4">Candidats</h3>
           <ul class="space-y-2.5 text-sm text-slate-200">
             <li><a :href="siteConfig.externalLinks.offers" target="_blank" rel="noopener noreferrer" class="hover:text-white">Consulter nos offres</a></li>
             <li><RouterLink to="/envoyer-mon-cv" class="hover:text-white">Déposer mon CV</RouterLink></li>
@@ -39,10 +39,11 @@ import { siteConfig } from '../data/siteConfig'
         </div>
 
         <div>
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4">Entreprises &amp; Recruteurs</h3>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-lime mb-4">Entreprises &amp; Recruteurs</h3>
           <ul class="space-y-2.5 text-sm text-slate-200">
             <li><RouterLink to="/espace-entreprises" class="hover:text-white">Espace Entreprises</RouterLink></li>
             <li><RouterLink to="/espace-entreprises-nos-solutions" class="hover:text-white">Nos solutions RH</RouterLink></li>
+            <li><RouterLink to="/espace-entreprises-guides-pratiques" class="hover:text-white">Guides Entreprises</RouterLink></li>
             <li><RouterLink to="/espace-recruteurs" class="hover:text-white">Devenir manager de carrières</RouterLink></li>
             <li><RouterLink to="/espace-recruteurs-les-avantages" class="hover:text-white">Avantages du réseau</RouterLink></li>
             <li><RouterLink to="/espace-recruteurs-guides" class="hover:text-white">Guides Recruteurs</RouterLink></li>
@@ -53,18 +54,18 @@ import { siteConfig } from '../data/siteConfig'
         </div>
 
         <div>
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4">Contact &amp; Siège</h3>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-lime mb-4">Contact &amp; Siège</h3>
           <ul class="space-y-3 text-sm text-slate-200">
             <li class="flex items-start gap-2.5">
-              <Phone class="w-4 h-4 mt-0.5 text-sky-300 shrink-0" />
+              <Phone class="w-4 h-4 mt-0.5 text-brand-pinkSoft shrink-0" />
               <a :href="siteConfig.phoneHref" class="hover:text-white font-semibold">{{ siteConfig.phoneDisplay }}</a>
             </li>
             <li class="flex items-start gap-2.5">
-              <Mail class="w-4 h-4 mt-0.5 text-sky-300 shrink-0" />
+              <Mail class="w-4 h-4 mt-0.5 text-brand-pinkSoft shrink-0" />
               <a :href="`mailto:${siteConfig.email}`" class="hover:text-white">{{ siteConfig.email }}</a>
             </li>
             <li class="flex items-start gap-2.5">
-              <MapPin class="w-4 h-4 mt-0.5 text-sky-300 shrink-0" />
+              <MapPin class="w-4 h-4 mt-0.5 text-brand-pinkSoft shrink-0" />
               <span>{{ siteConfig.addressMain }}</span>
             </li>
           </ul>
