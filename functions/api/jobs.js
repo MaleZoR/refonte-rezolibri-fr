@@ -31,21 +31,47 @@ export async function onRequestGet({ request }) {
       return true
     })
 
+    const agenciesNames = data.facets?.agenciesNames || {}
+    const agenciesCounts = data.facets?.agences || {}
     const agencyMap = new Map()
+
+    const ensureEntry = (uid) => {
+      if (!agencyMap.has(uid)) {
+        agencyMap.set(uid, {
+          uid,
+          name: String(agenciesNames[uid] || '').trim(),
+          offersCount: Number(agenciesCounts[uid] || 0),
+          derivedCount: 0,
+          cities: [],
+          sampleOffer: '',
+        })
+      }
+      return agencyMap.get(uid)
+    }
+
+    for (const uid of Object.keys(agenciesNames)) ensureEntry(uid)
+    for (const uid of Object.keys(agenciesCounts)) ensureEntry(uid)
+
     for (const o of mapped) {
       if (!o.agencyUid) continue
-      let entry = agencyMap.get(o.agencyUid)
-      if (!entry) {
-        entry = { uid: o.agencyUid, offersCount: 0, cities: [], sampleOffer: o.title || '' }
-        agencyMap.set(o.agencyUid, entry)
-      }
-      entry.offersCount += 1
+      const entry = ensureEntry(o.agencyUid)
+      entry.derivedCount += 1
+      if (!entry.sampleOffer && o.title) entry.sampleOffer = o.title
       const city = String(o.city || o.location || '').trim()
       if (city && !entry.cities.includes(city) && entry.cities.length < 3) {
         entry.cities.push(city)
       }
     }
-    const agencies = [...agencyMap.values()].sort((a, b) => b.offersCount - a.offersCount)
+
+    const agencies = [...agencyMap.values()]
+      .map((a) => ({
+        uid: a.uid,
+        name: a.name,
+        offersCount: a.offersCount || a.derivedCount,
+        cities: a.cities,
+        sampleOffer: a.sampleOffer,
+      }))
+      .sort((a, b) => b.offersCount - a.offersCount || (a.name || a.uid).localeCompare(b.name || b.uid, 'fr'))
 
     return Response.json(
       {

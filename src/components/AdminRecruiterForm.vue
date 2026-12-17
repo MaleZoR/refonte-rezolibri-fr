@@ -13,7 +13,7 @@ onMounted(async () => {
   try {
     const [taxRes, jobsRes] = await Promise.all([
       fetch('/api/taxonomies'),
-      fetch('/api/jobs?perPage=100'),
+      fetch('/api/jobs?perPage=100&_v=2'),
     ])
     const data = await taxRes.json()
     if (taxRes.ok && data.ok) {
@@ -98,17 +98,20 @@ const agencyOptions = computed(() => {
     const owner = ownerByUid.get(a.uid)
     const isCurrent = Boolean(form.clicnworkAgencyUid && a.uid === form.clicnworkAgencyUid)
     let priority = 1
-    let prefix = '🟢 Non attribuée'
+    let statusTag = 'Non attribuée'
+    let icon = '🟢'
     if (isCurrent) {
       priority = 0
-      prefix = '✅ Actuel'
+      statusTag = 'Actuel'
+      icon = '✅'
     } else if (owner && owner.id !== form.id) {
       priority = 2
-      prefix = `🔒 Liée à ${owner.name}`
+      statusTag = `Liée à ${owner.name}`
+      icon = '🔒'
     }
+    const agencyName = a.name || `Agence ${a.uid.slice(-6)}`
     const citiesStr = (a.cities || []).join(', ')
-    const sample = a.sampleOffer ? ` (${a.sampleOffer.slice(0, 32)})` : ''
-    const label = `${prefix} — ${a.offersCount} offre(s)${citiesStr ? ` · ${citiesStr}` : ''}${sample} [${a.uid.slice(-6)}]`
+    const label = `${icon} ${agencyName} · ${a.offersCount} offre(s) — ${statusTag}${citiesStr ? ` (${citiesStr})` : ''}`
     return { priority, label, value: a.uid }
   })
 
@@ -266,7 +269,7 @@ async function saveRecruiter() {
           <div>
             <label class="block text-xs font-bold uppercase text-brand-navy">Agence Clicnwork reliée</label>
             <p class="text-[11px] text-slate-500 mt-0.5">
-              Les nouvelles agences non attribuées apparaissent en premier. Filtrable par ville, métier, nom ou UID.
+              Sélectionnez l'agence Clicnwork par son nom (ex : JMOULLE, MDIMEO). Les agences non attribuées apparaissent en premier.
             </p>
           </div>
           <RzSelect
