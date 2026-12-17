@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { MapPin, Briefcase, Banknote, Calendar, CheckCircle2, Phone, ArrowLeft, ArrowRight, ShieldCheck, Car, Award } from 'lucide-vue-next'
+import { MapPin, Briefcase, Banknote, Calendar, CheckCircle2, Phone, ArrowLeft, ArrowRight, ShieldCheck, Car, Award, UploadCloud } from 'lucide-vue-next'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
 
 const route = useRoute()
@@ -12,13 +12,17 @@ const loading = ref(true)
 const error = ref('')
 
 const form = ref({
-  nom: '',
+  first_name: '',
+  last_name: '',
   email: '',
-  telephone: '',
-  message: '',
+  phone: '',
   rgpd: false,
   website: '',
 })
+const cvFile = ref(null)
+const cvName = ref('')
+const parsingCv = ref(false)
+const cvPrefilled = ref(false)
 const sending = ref(false)
 const submitSuccess = ref('')
 const submitError = ref('')
@@ -82,7 +86,6 @@ async function fetchOffer(slug) {
     if (!res.ok || !data.ok) throw new Error(data.error || 'Offre introuvable.')
     offer.value = data.offer
     recruiter.value = data.recruiter || null
-    form.value.message = `Bonjour, je souhaite postuler à l'offre "${data.offer.title}" (${data.offer.city || data.offer.location}).`
     updateSeo(data.offer)
   } catch (e) {
     error.value = e.message || 'Erreur lors du chargement de l’offre.'
@@ -97,6 +100,52 @@ const formattedDate = computed(() => {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
 })
 
+async function handleCvSelect(e) {
+  const file = e.target.files?.[0]
+  if (!file) return
+  submitError.value = ''
+  cvPrefilled.value = false
+  if (file.size > 8 * 1024 * 1024) {
+    submitError.value = 'Le fichier dépasse la limite de 8 Mo.'
+    cvFile.value = null
+    cvName.value = ''
+    return
+  }
+  cvFile.value = file
+  cvName.value = file.name
+  parsingCv.value = true
+  try {
+    const fd = new FormData()
+    fd.append('cv', file)
+    const res = await fetch('/api/cv-parse', { method: 'POST', body: fd })
+    const json = await res.json()
+    const parsed = json?.data?.data || json?.data || null
+    if (json.ok && parsed && typeof parsed === 'object') {
+      let filled = false
+      if (!form.value.first_name && (parsed.first_name || parsed.firstName)) {
+        form.value.first_name = String(parsed.first_name || parsed.firstName)
+        filled = true
+      }
+      if (!form.value.last_name && (parsed.last_name || parsed.lastName)) {
+        form.value.last_name = String(parsed.last_name || parsed.lastName)
+        filled = true
+      }
+      if (!form.value.email && parsed.email) {
+        form.value.email = String(parsed.email)
+        filled = true
+      }
+      if (!form.value.phone && (parsed.phone || parsed.telephone)) {
+        form.value.phone = String(parsed.phone || parsed.telephone)
+        filled = true
+      }
+      cvPrefilled.value = filled
+    }
+  } catch {
+  } finally {
+    parsingCv.value = false
+  }
+}
+
 async function submitApplication() {
   submitError.value = ''
   submitSuccess.value = ''
@@ -106,27 +155,26 @@ async function submitApplication() {
   }
   sending.value = true
   try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type: 'candidature-offre',
-        offerSlug: offer.value?.slug,
-        offerTitle: offer.value?.title,
-        recruiterId: recruiter.value?.id || '',
-        nom: form.value.nom,
-        email: form.value.email,
-        telephone: form.value.telephone,
-        message: form.value.message,
-        website: form.value.website,
-      }),
-    })
+    const fd = new FormData()
+    fd.append('offer_id', offer.value?.id || '')
+    fd.append('first_name', form.value.first_name.trim())
+    fd.append('last_name', form.value.last_name.trim())
+    fd.append('email', form.value.email.trim())
+    fd.append('phone', form.value.phone.trim())
+    fd.append('website', form.value.website)
+    if (cvFile.value) fd.append('cv', cvFile.value, cvFile.value.name)
+
+    const res = await fetch('/api/applications', { method: 'POST', body: fd })
     const data = await res.json()
     if (!res.ok || !data.ok) throw new Error(data.error || 'Envoi impossible.')
     submitSuccess.value = data.message || 'Votre candidature a bien été transmise au Manager de carrières en charge du poste.'
-    form.value.nom = ''
+    form.value.first_name = ''
+    form.value.last_name = ''
     form.value.email = ''
-    form.value.telephone = ''
+    form.value.phone = ''
+    cvFile.value = null
+    cvName.value = ''
+    cvPrefilled.value = false
   } catch (e) {
     submitError.value = e.message || 'Erreur lors de l’envoi.'
   } finally {
@@ -278,21 +326,36 @@ onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
 
             <form v-else class="space-y-4" @submit.prevent="submitApplication">
               <input v-model="form.website" type="text" class="hidden" tabindex="-1" autocomplete="off" />
+
               <div>
-                <label class="block text-xs font-bold text-brand-navy mb-1.5">Nom complet *</label>
-                <input v-model="form.nom" type="text" required placeholder="Votre nom et prénom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                <label class="block text-xs font-bold text-brand-navy mb-1.5">Votre CV (PDF, Word, image — max 8 Mo)</label>
+                <label class="flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
+                  <UploadCloud class="w-5 h-5 text-brand-navy shrink-0" />
+                  <span class="text-xs sm:text-sm font-bold text-brand-navy truncate">{{ cvName || 'Glisser ou sélectionner votre CV' }}</span>
+                  <input type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" @change="handleCvSelect" />
+                </label>
+                <p v-if="parsingCv" class="text-[11px] font-semibold text-brand-royal mt-1">Analyse du CV en cours...</p>
+                <p v-else-if="cvPrefilled" class="text-[11px] font-semibold text-emerald-700 mt-1">Informations pré-remplies depuis votre CV.</p>
               </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-brand-navy mb-1.5">Prénom *</label>
+                  <input v-model="form.first_name" type="text" required placeholder="Votre prénom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-brand-navy mb-1.5">Nom *</label>
+                  <input v-model="form.last_name" type="text" required placeholder="Votre nom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                </div>
+              </div>
+
               <div>
                 <label class="block text-xs font-bold text-brand-navy mb-1.5">E-mail *</label>
                 <input v-model="form.email" type="email" required placeholder="vous@exemple.fr" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-brand-navy mb-1.5">Téléphone *</label>
-                <input v-model="form.telephone" type="tel" required placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-brand-navy mb-1.5">Message / disponibilités *</label>
-                <textarea v-model="form.message" rows="3" required class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                <input v-model="form.phone" type="tel" required placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
               </div>
 
               <RzCheckbox
@@ -302,7 +365,7 @@ onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
 
               <p v-if="submitError" class="text-xs font-bold text-brand-pink">{{ submitError }}</p>
 
-              <button type="submit" :disabled="sending" class="w-full btn-primary justify-center cursor-pointer disabled:opacity-60">
+              <button type="submit" :disabled="sending || !form.rgpd" class="w-full btn-primary justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                 {{ sending ? 'Envoi en cours...' : 'Envoyer ma candidature' }}
               </button>
             </form>

@@ -1,19 +1,26 @@
 <script setup>
-import { reactive, ref, onMounted } from 'vue'
+import { reactive, ref, computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { UploadCloud, CheckCircle2, UserCheck } from 'lucide-vue-next'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
+import RzSelect from '../components/ui/RzSelect.vue'
+
+const DEFAULT_AGENCY = '1749133145266x811487441563156500'
 
 const route = useRoute()
+const recruiters = ref([])
 const targetManager = ref('')
+const cvFile = ref(null)
+const parsingCv = ref(false)
+const cvPrefilled = ref(false)
 
 const form = reactive({
   prenom: '',
   nom: '',
   telephone: '',
   email: '',
-  poste: '',
   localisation: '',
+  agency: DEFAULT_AGENCY,
   cvName: '',
   rgpd: false,
   website: '',
@@ -23,25 +30,90 @@ const loading = ref(false)
 const error = ref('')
 const success = ref('')
 
-onMounted(() => {
-  if (typeof route.query.poste === 'string' && route.query.poste.trim()) {
-    form.poste = route.query.poste.trim()
-  }
+const agencyOptions = computed(() => {
+  const mapped = recruiters.value
+    .filter((r) => r.clicnworkAgencyUid)
+    .map((r) => ({ label: `${r.name} — ${r.zone}`, value: r.clicnworkAgencyUid }))
+  return [
+    { label: 'Rézolibri — Réseau national (orientation automatique)', value: DEFAULT_AGENCY },
+    ...mapped,
+  ]
+})
+
+onMounted(async () => {
+  try {
+    const res = await fetch('/api/recruiters')
+    const data = await res.json()
+    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+  } catch {}
+
   if (typeof route.query.manager === 'string' && route.query.manager.trim()) {
-    targetManager.value = route.query.manager.trim()
+    const q = route.query.manager.trim()
+    targetManager.value = q
+    const found = recruiters.value.find(
+      (r) => r.id === q || r.name.toLowerCase() === q.toLowerCase()
+    )
+    if (found?.clicnworkAgencyUid) form.agency = found.clicnworkAgencyUid
   }
 })
 
-function handleFile(e) {
+watch(
+  () => form.localisation,
+  (val) => {
+    const match = String(val || '').match(/\b(\d{2}|2A|2B)\b/i)
+    if (!match) return
+    const dept = match[1].toUpperCase()
+    const found = recruiters.value.find(
+      (r) => r.clicnworkAgencyUid && (r.departments || []).includes(dept)
+    )
+    if (found) form.agency = found.clicnworkAgencyUid
+  }
+)
+
+async function handleFile(e) {
   const file = e.target.files?.[0]
   if (!file) return
+  cvPrefilled.value = false
   if (file.size > 8 * 1024 * 1024) {
     error.value = 'Le fichier dépasse la limite de 8 Mo.'
     form.cvName = ''
+    cvFile.value = null
     return
   }
   error.value = ''
+  cvFile.value = file
   form.cvName = file.name
+  parsingCv.value = true
+  try {
+    const fd = new FormData()
+    fd.append('cv', file)
+    const res = await fetch('/api/cv-parse', { method: 'POST', body: fd })
+    const json = await res.json()
+    const parsed = json?.data?.data || json?.data || null
+    if (json.ok && parsed && typeof parsed === 'object') {
+      let filled = false
+      if (!form.prenom && (parsed.first_name || parsed.firstName)) {
+        form.prenom = String(parsed.first_name || parsed.firstName)
+        filled = true
+      }
+      if (!form.nom && (parsed.last_name || parsed.lastName)) {
+        form.nom = String(parsed.last_name || parsed.lastName)
+        filled = true
+      }
+      if (!form.email && parsed.email) {
+        form.email = String(parsed.email)
+        filled = true
+      }
+      if (!form.telephone && (parsed.phone || parsed.telephone)) {
+        form.telephone = String(parsed.phone || parsed.telephone)
+        filled = true
+      }
+      cvPrefilled.value = filled
+    }
+  } catch {
+  } finally {
+    parsingCv.value = false
+  }
 }
 
 async function handleSubmit() {
@@ -52,21 +124,18 @@ async function handleSubmit() {
   }
   loading.value = true
   try {
-    const managerNote = targetManager.value ? ` | Manager ciblé : ${targetManager.value}` : ''
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type: 'cv',
-        nom: `${form.prenom} ${form.nom}`.trim(),
-        email: form.email,
-        telephone: form.telephone,
-        message: `Dépôt CV — Poste : ${form.poste || 'Non précisé'} | Zone : ${form.localisation || 'Non précisée'}${managerNote} | Fichier : ${form.cvName || 'Non joint'}`,
-        website: form.website,
-      }),
-    })
+    const fd = new FormData()
+    fd.append('agency', form.agency || DEFAULT_AGENCY)
+    fd.append('first_name', form.prenom.trim())
+    fd.append('last_name', form.nom.trim())
+    fd.append('email', form.email.trim())
+    fd.append('phone', form.telephone.trim())
+    fd.append('website', form.website)
+    if (cvFile.value) fd.append('cv', cvFile.value, cvFile.value.name)
+
+    const res = await fetch('/api/applications', { method: 'POST', body: fd })
     const data = await res.json()
-    if (!res.ok) throw new Error(data.error || 'Erreur lors de l\'envoi.')
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Erreur lors de l\'envoi.')
     success.value = data.message
   } catch (e) {
     error.value = e.message
@@ -102,10 +171,22 @@ async function handleSubmit() {
 
           <form v-else class="space-y-4" @submit.prevent="handleSubmit">
             <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre CV (pdf, jpg, png, doc, docx, odt — max 8 Mo)</label>
+              <label class="flex items-center justify-center gap-3 p-5 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
+                <UploadCloud class="w-6 h-6 text-brand-navy" />
+                <span class="text-sm font-bold text-brand-navy">{{ form.cvName || 'Sélectionner votre CV' }}</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx,.odt" class="hidden" @change="handleFile" />
+              </label>
+              <p v-if="parsingCv" class="text-xs font-semibold text-brand-royal mt-1">Analyse du CV en cours...</p>
+              <p v-else-if="cvPrefilled" class="text-xs font-semibold text-emerald-700 mt-1">Informations pré-remplies depuis votre CV.</p>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="cv-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom</label>
-                <input id="cv-prenom" v-model="form.prenom" type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
+                <input id="cv-prenom" v-model="form.prenom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
                 <label for="cv-nom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
@@ -126,22 +207,18 @@ async function handleSubmit() {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="cv-poste" class="block text-xs font-bold uppercase text-slate-600 mb-1">Poste recherché</label>
-                <input id="cv-poste" v-model="form.poste" type="text" placeholder="Ex : Boucher, Électricien..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département</label>
+                <input id="cv-loc" v-model="form.localisation" type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
-                <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département *</label>
-                <input id="cv-loc" v-model="form.localisation" required type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Manager de carrières destinataire</label>
+                <RzSelect
+                  v-model="form.agency"
+                  :options="agencyOptions"
+                  placeholder="Orientation automatique"
+                  aria-label="Choisir un manager de carrières"
+                />
               </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre CV (pdf, jpg, png, doc, docx, odt — max 8 Mo)</label>
-              <label class="flex items-center justify-center gap-3 p-5 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
-                <UploadCloud class="w-6 h-6 text-brand-navy" />
-                <span class="text-sm font-bold text-brand-navy">{{ form.cvName || 'Sélectionner votre CV' }}</span>
-                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx,.odt" class="hidden" @change="handleFile" />
-              </label>
             </div>
 
             <div class="pt-2">
@@ -151,7 +228,7 @@ async function handleSubmit() {
             </div>
 
             <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
-            <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">
+            <button type="submit" :disabled="loading || !form.rgpd" class="btn-primary w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed">
               {{ loading ? 'Envoi...' : 'Envoyer' }}
             </button>
           </form>

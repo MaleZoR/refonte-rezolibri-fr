@@ -1,29 +1,38 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Search, MapPin, Briefcase, Banknote, Calendar, ArrowRight, RotateCcw } from 'lucide-vue-next'
+import { Search, MapPin, Briefcase, Banknote, Calendar, ArrowRight, RotateCcw, UserCheck } from 'lucide-vue-next'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
+import RzCheckbox from '../components/ui/RzCheckbox.vue'
 
 const route = useRoute()
 const router = useRouter()
 
 const jobs = ref([])
+const recruiters = ref([])
 const loading = ref(true)
 const error = ref('')
 
 const searchQuery = ref(String(route.query.q || ''))
 const locationQuery = ref(String(route.query.where || ''))
 const contractFilter = ref(String(route.query.contract || ''))
+const agencyFilter = ref(String(route.query.agency || ''))
+const experienceFilter = ref(String(route.query.exp || ''))
+const drivingOnly = ref(false)
+const vehicleOnly = ref(false)
 
 async function fetchJobs() {
   loading.value = true
   error.value = ''
   try {
-    const res = await fetch('/api/jobs')
-    const data = await res.json()
-    if (!res.ok || !data.ok) throw new Error(data.error || 'Impossible de charger les offres.')
+    const [jobsRes, recRes] = await Promise.all([fetch('/api/jobs'), fetch('/api/recruiters')])
+    const data = await jobsRes.json()
+    if (!jobsRes.ok || !data.ok) throw new Error(data.error || 'Impossible de charger les offres.')
     jobs.value = data.offers || []
+
+    const recData = await recRes.json()
+    if (recRes.ok && recData.ok) recruiters.value = recData.recruiters || []
   } catch (e) {
     error.value = e.message || 'Erreur réseau.'
   } finally {
@@ -31,18 +40,46 @@ async function fetchJobs() {
   }
 }
 
+const recruiterByAgency = computed(() => {
+  const map = {}
+  for (const r of recruiters.value) {
+    if (r.clicnworkAgencyUid) map[r.clicnworkAgencyUid] = r
+  }
+  return map
+})
+
+const agencyOptions = computed(() => {
+  const items = recruiters.value
+    .filter((r) => r.clicnworkAgencyUid)
+    .map((r) => ({ label: r.name, value: r.clicnworkAgencyUid }))
+  return [{ label: 'Tous les managers', value: '' }, ...items]
+})
+
 const contractOptions = computed(() => {
   const types = [...new Set(jobs.value.map((j) => j.contract).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'))
   return [{ label: 'Tous les contrats', value: '' }, ...types.map((t) => ({ label: t, value: t }))]
 })
 
+const experienceOptions = [
+  { label: 'Toutes expériences', value: '' },
+  { label: '1 an et +', value: '1' },
+  { label: '2 ans et +', value: '2' },
+  { label: '3 ans et +', value: '3' },
+]
+
 const filteredJobs = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
   const w = locationQuery.value.trim().toLowerCase()
   const c = contractFilter.value.trim().toLowerCase()
+  const ag = agencyFilter.value.trim()
+  const minExp = experienceFilter.value ? Number(experienceFilter.value) : 0
 
   return jobs.value.filter((j) => {
     if (c && (j.contract || '').toLowerCase() !== c) return false
+    if (ag && j.agencyUid !== ag) return false
+    if (minExp && (!j.experience || Number(j.experience) < minExp)) return false
+    if (drivingOnly.value && !j.isDrivingLicence) return false
+    if (vehicleOnly.value && !j.isPersonalVehicle) return false
     if (w) {
       const locHay = `${j.location} ${j.city} ${j.zipCode}`.toLowerCase()
       if (!locHay.includes(w)) return false
@@ -55,20 +92,30 @@ const filteredJobs = computed(() => {
   })
 })
 
+const hasActiveFilter = computed(() =>
+  Boolean(searchQuery.value || locationQuery.value || contractFilter.value || agencyFilter.value || experienceFilter.value || drivingOnly.value || vehicleOnly.value)
+)
+
 function syncUrl() {
   const query = {}
   if (searchQuery.value.trim()) query.q = searchQuery.value.trim()
   if (locationQuery.value.trim()) query.where = locationQuery.value.trim()
   if (contractFilter.value.trim()) query.contract = contractFilter.value.trim()
+  if (agencyFilter.value.trim()) query.agency = agencyFilter.value.trim()
+  if (experienceFilter.value.trim()) query.exp = experienceFilter.value.trim()
   router.replace({ path: '/offres', query })
 }
 
-watch([searchQuery, locationQuery, contractFilter], syncUrl)
+watch([searchQuery, locationQuery, contractFilter, agencyFilter, experienceFilter], syncUrl)
 
 function resetFilters() {
   searchQuery.value = ''
   locationQuery.value = ''
   contractFilter.value = ''
+  agencyFilter.value = ''
+  experienceFilter.value = ''
+  drivingOnly.value = false
+  vehicleOnly.value = false
 }
 
 function formatDate(iso) {
@@ -95,32 +142,57 @@ onMounted(fetchJobs)
           CDI, CDD et missions d'intérim suivis par un Manager de carrières local Rézolibri, partout en France.
         </p>
 
-        <div class="mt-8 bg-white rounded-2xl p-4 shadow-xl text-slate-900 grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-5 relative">
-            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              v-model="searchQuery"
-              type="text"
-              placeholder="Métier, mot-clé (ex: Boucher, Soudeur...)"
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
-            />
+        <div class="mt-8 bg-white rounded-2xl p-4 shadow-xl text-slate-900 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative">
+              <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                v-model="searchQuery"
+                type="text"
+                placeholder="Métier, mot-clé (ex: Boucher, Soudeur...)"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
+              />
+            </div>
+            <div class="md:col-span-4 relative">
+              <MapPin class="w-4 h-4 text-brand-pink absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                v-model="locationQuery"
+                type="text"
+                placeholder="Ville ou code postal (ex: Nantes, 44...)"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
+              />
+            </div>
+            <div class="md:col-span-3">
+              <RzSelect
+                v-model="contractFilter"
+                :options="contractOptions"
+                placeholder="Type de contrat"
+                aria-label="Filtrer par type de contrat"
+              />
+            </div>
           </div>
-          <div class="md:col-span-4 relative">
-            <MapPin class="w-4 h-4 text-brand-pink absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              v-model="locationQuery"
-              type="text"
-              placeholder="Ville ou code postal (ex: Nantes, 44...)"
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
-            />
-          </div>
-          <div class="md:col-span-3">
-            <RzSelect
-              v-model="contractFilter"
-              :options="contractOptions"
-              placeholder="Type de contrat"
-              aria-label="Filtrer par type de contrat"
-            />
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-100 items-center">
+            <div class="md:col-span-4">
+              <RzSelect
+                v-model="agencyFilter"
+                :options="agencyOptions"
+                placeholder="Tous les managers"
+                aria-label="Filtrer par manager"
+              />
+            </div>
+            <div class="md:col-span-3">
+              <RzSelect
+                v-model="experienceFilter"
+                :options="experienceOptions"
+                placeholder="Toutes expériences"
+                aria-label="Filtrer par expérience"
+              />
+            </div>
+            <div class="md:col-span-5 flex flex-wrap items-center gap-5 px-1">
+              <RzCheckbox v-model="drivingOnly" label="Permis B requis" />
+              <RzCheckbox v-model="vehicleOnly" label="Véhicule personnel" />
+            </div>
           </div>
         </div>
       </div>
@@ -135,7 +207,7 @@ onMounted(fetchJobs)
           </p>
           <div class="flex items-center gap-3">
             <button
-              v-if="searchQuery || locationQuery || contractFilter"
+              v-if="hasActiveFilter"
               type="button"
               class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white border border-brand-lavender/50 text-brand-navy hover:border-brand-pink cursor-pointer"
               @click="resetFilters"
@@ -193,7 +265,7 @@ onMounted(fetchJobs)
                 {{ job.title }}
               </h2>
 
-              <div class="flex flex-wrap gap-2 text-xs font-semibold mb-4">
+              <div class="flex flex-wrap gap-2 text-xs font-semibold mb-3">
                 <span v-if="job.location" class="inline-flex items-center gap-1 text-slate-600">
                   <MapPin class="w-3.5 h-3.5 text-brand-pink" /> {{ job.location }}
                 </span>
@@ -201,6 +273,10 @@ onMounted(fetchJobs)
                   <Banknote class="w-3.5 h-3.5" /> {{ job.salaryLabel }}
                 </span>
               </div>
+
+              <p v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-royal mb-3">
+                <UserCheck class="w-3.5 h-3.5 text-brand-pink" /> {{ recruiterByAgency[job.agencyUid].name }}
+              </p>
 
               <p v-if="job.excerpt" class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
                 {{ job.excerpt }}...
