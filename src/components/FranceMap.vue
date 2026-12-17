@@ -58,8 +58,8 @@ function deptFill(dep) {
       </button>
     </div>
 
-    <div class="min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-cream border border-brand-lavender/40 text-xs font-semibold text-brand-navy flex items-center">
-      <span v-if="hovered">
+    <div class="h-[60px] px-4 overflow-hidden rounded-xl bg-brand-cream border border-brand-lavender/40 text-xs font-semibold text-brand-navy flex items-center">
+      <span v-if="hovered" class="line-clamp-2 leading-snug">
         {{ hovered.code }} – {{ hovered.name }} —
         <template v-if="hovered.count > 0">
           <strong class="text-brand-pink">{{ hovered.count }}</strong> manager(s)
@@ -68,10 +68,10 @@ function deptFill(dep) {
           <strong class="text-brand-violet">Territoire disponible !</strong> Devenez le 1er Colibri
         </template>
       </span>
-      <span v-else-if="selectedItem">
+      <span v-else-if="selectedItem" class="line-clamp-2 leading-snug">
         Département sélectionné : <strong class="text-brand-royal">{{ selectedItem.code }} – {{ selectedItem.name }}</strong>
       </span>
-      <span v-else class="text-slate-600">
+      <span v-else class="text-slate-600 line-clamp-2 leading-snug">
         Survolez ou cliquez sur un département pour filtrer ou revendiquer une zone.
       </span>
     </div>
