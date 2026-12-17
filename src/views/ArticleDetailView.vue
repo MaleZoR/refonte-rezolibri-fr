@@ -162,7 +162,7 @@ onUnmounted(() => {
 <template>
   <div class="bg-brand-cream min-h-screen">
     <section class="bg-brand-navy text-white pt-32 pb-14 lg:pt-36 lg:pb-20 relative overflow-hidden">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-brand-lavender mb-6">
           <RouterLink to="/" class="hover:text-brand-lime transition-colors">Accueil</RouterLink>
           <ChevronRight class="w-4 h-4 opacity-70" />
@@ -189,7 +189,7 @@ onUnmounted(() => {
             </span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white max-w-4xl">
             {{ article.title }}
           </h1>
 
@@ -214,7 +214,7 @@ onUnmounted(() => {
     </section>
 
     <section class="py-12 lg:py-16">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div v-if="loading" class="slash-card p-8 sm:p-12 space-y-6 animate-pulse">
           <div class="h-72 w-full bg-brand-soft rounded-2xl" />
           <div class="space-y-3">
@@ -232,51 +232,63 @@ onUnmounted(() => {
           </RouterLink>
         </div>
 
-        <article v-else class="space-y-10">
-          <div v-if="article.coverUrl || article.image" class="rounded-3xl overflow-hidden shadow-card border-2 border-brand-soft bg-white">
-            <img
-              :src="article.coverUrl || article.image"
-              :alt="article.title"
-              class="w-full max-h-[460px] object-cover"
-            />
-          </div>
+        <article v-else class="space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-8">
+              <div v-if="article.coverUrl || article.image" class="rounded-3xl overflow-hidden shadow-card border-2 border-brand-soft bg-white">
+                <img
+                  :src="article.coverUrl || article.image"
+                  :alt="article.title"
+                  class="w-full max-h-[460px] object-cover"
+                />
+              </div>
 
-          <div class="slash-card p-6 sm:p-10 lg:p-12 space-y-6 bg-white">
-            <p v-if="article.excerpt" class="text-lg sm:text-xl font-bold text-brand-navy leading-relaxed border-l-4 border-brand-pink pl-4">
-              {{ article.excerpt }}
-            </p>
+              <div class="slash-card p-6 sm:p-10 lg:p-12 space-y-6 bg-white">
+                <p v-if="article.excerpt" class="text-lg sm:text-xl font-bold text-brand-navy leading-relaxed border-l-4 border-brand-pink pl-4">
+                  {{ article.excerpt }}
+                </p>
 
-            <div class="space-y-5 text-brand-ink text-base sm:text-lg leading-relaxed">
-              <p v-for="(para, idx) in paragraphs" :key="idx">
-                {{ para }}
-              </p>
+                <div class="space-y-5 text-brand-ink text-base sm:text-lg leading-relaxed">
+                  <p v-for="(para, idx) in paragraphs" :key="idx">
+                    {{ para }}
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div class="rounded-3xl bg-brand-navy text-white p-8 sm:p-10 shadow-card relative overflow-hidden">
-            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div class="max-w-xl">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider mb-3">
+            <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+              <div class="rounded-3xl bg-brand-navy text-white p-7 sm:p-8 shadow-card relative overflow-hidden space-y-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider">
                   <Sparkles class="w-3.5 h-3.5" />
                   Accompagnement humain
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                <h2 class="text-2xl font-extrabold leading-tight">
                   Échanger avec un <HighlightWord tone="pink">manager de carrières</HighlightWord>
                 </h2>
-                <p class="mt-2.5 text-sm sm:text-base text-brand-soft/90">
+                <p class="text-sm text-brand-soft/90 leading-relaxed">
                   Besoin d'un conseil personnalisé sur votre recherche d'emploi ou vos recrutements locaux ? Nos managers de carrières vous répondent en direct.
                 </p>
+                <div class="flex flex-col gap-3 pt-1">
+                  <RouterLink to="/contact" class="btn-primary w-full justify-center">
+                    <MessageSquare class="w-4 h-4" />
+                    Nous contacter
+                  </RouterLink>
+                  <RouterLink to="/recruteurs" class="btn-lime w-full justify-center">
+                    Trouver mon manager
+                  </RouterLink>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-3 shrink-0">
-                <RouterLink to="/contact" class="btn-primary">
-                  <MessageSquare class="w-4 h-4" />
-                  Nous contacter
-                </RouterLink>
-                <RouterLink to="/recruteurs" class="btn-lime">
-                  Trouver mon manager
+
+              <div class="slash-card p-5 bg-white">
+                <RouterLink
+                  to="/espace-candidat-guide-emploi"
+                  class="inline-flex items-center gap-2 text-sm font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                >
+                  <ArrowLeft class="w-4 h-4" />
+                  Retour à tous les guides
                 </RouterLink>
               </div>
-            </div>
+            </aside>
           </div>
 
           <div v-if="relatedArticles.length" class="pt-4">

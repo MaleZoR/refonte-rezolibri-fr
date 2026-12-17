@@ -62,14 +62,14 @@ async function handleSubmit() {
 <template>
   <div>
     <section class="bg-brand-navy text-white pt-32 pb-14">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="text-3xl sm:text-5xl font-extrabold">Nous contacter</h1>
         <p class="mt-3 text-slate-100/90">« * » indique les champs nécessaires.</p>
       </div>
     </section>
 
     <section class="py-14 bg-brand-cream">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-4 space-y-4">
           <div class="slash-card p-6 space-y-4">
             <h2 class="text-xl font-extrabold text-brand-navy">Coordonnées directes</h2>
