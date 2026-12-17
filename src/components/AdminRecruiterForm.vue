@@ -155,7 +155,7 @@ async function saveRecruiter() {
           <div class="flex-1 space-y-2 w-full">
             <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-navy text-white text-xs font-bold cursor-pointer hover:bg-brand-violet">
               <UploadCloud class="w-4 h-4" />
-              <span>{{ uploading ? 'Upload vers R2...' : 'Importer une photo portrait' }}</span>
+              <span>{{ uploading ? 'Envoi en cours...' : 'Importer une photo portrait' }}</span>
               <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="handleUpload" />
             </label>
             <input
@@ -220,7 +220,7 @@ async function saveRecruiter() {
         </div>
 
         <div class="p-4 rounded-2xl bg-brand-cream border border-brand-lavender/40 space-y-2.5">
-          <label class="block text-xs font-bold uppercase text-brand-navy">ID Agence Clicnwork (uidChildAgency)</label>
+          <label class="block text-xs font-bold uppercase text-brand-navy">Identifiant agence offres</label>
           <input
             v-model="form.clicnworkAgencyUid"
             type="text"
@@ -228,7 +228,7 @@ async function saveRecruiter() {
             class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-mono slash-input"
           />
           <div v-if="detectedAgencyUids.length" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-slate-500">Détectés sur offres.rezolibri.fr :</span>
+            <span class="text-[11px] font-bold text-slate-500">Identifiants détectés :</span>
             <button
               v-for="uid in detectedAgencyUids"
               :key="uid"

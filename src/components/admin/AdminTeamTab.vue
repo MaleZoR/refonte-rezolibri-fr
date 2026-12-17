@@ -259,7 +259,7 @@ async function confirmDelete() {
             <div class="flex-1 space-y-2 w-full">
               <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-navy text-white text-xs font-bold cursor-pointer hover:bg-brand-violet transition-colors">
                 <UploadCloud class="w-4 h-4" />
-                <span>{{ uploading ? 'Upload vers R2...' : 'Importer une photo' }}</span>
+                <span>{{ uploading ? 'Envoi en cours...' : 'Importer une photo' }}</span>
                 <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="handleUpload" />
               </label>
               <input

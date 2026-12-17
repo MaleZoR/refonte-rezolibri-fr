@@ -87,7 +87,7 @@ onMounted(fetchJobs)
       <div class="container-rezolibri relative z-10">
         <div class="max-w-3xl">
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-lime text-xs font-bold uppercase tracking-wider mb-5">
-            <Sparkles class="w-3.5 h-3.5" /> Offres en temps réel • Clicnwork
+            <Sparkles class="w-3.5 h-3.5" /> Opportunités en cours
           </span>
           <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-4">
             Toutes nos <span class="text-brand-pink italic font-normal">opportunités</span> d'emploi

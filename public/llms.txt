@@ -3,7 +3,7 @@
 > Rézolibri met en relation candidats, entreprises et managers de carrières indépendants partout en France. Siège social : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou (RCS Angers 940 118 904). Contact : 02 85 35 63 47 / contact@rezolibri.fr.
 
 ## Candidats
-- Offres d'emploi en temps réel (intérim, CDD, CDI, saisonnier) synchronisées avec Clicnwork : https://offres.rezolibri.fr/
+- Offres d'emploi en direct (intérim, CDD, CDI, saisonnier) : https://www.rezolibri.fr/offres
 - Dépôt de CV et suivi personnalisé : /envoyer-mon-cv
 - Annuaire des managers de carrières locaux par département et secteur : /recruteurs
 - Guides pratiques recherche d'emploi : /espace-candidat-guide-emploi

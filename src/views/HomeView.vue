@@ -106,7 +106,7 @@ function lineGradient(index) {
 
 const manifestoCards = [
   { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: '0 commission sur vos filleuls, outils & liberté totale.', to: '/espace-recruteurs', badgeClass: 'bg-brand-lime text-brand-ink' },
-  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres Clicnwork en direct & suivi local humain.', to: '/envoyer-mon-cv', badgeClass: 'bg-brand-pink text-white' },
+  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres en direct & suivi local humain.', to: '/offres', badgeClass: 'bg-brand-pink text-white' },
   { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Géosourcing, CVthèque partagée & Off-Site.', to: '/espace-entreprises', badgeClass: 'bg-brand-navy text-white' },
 ]
 
@@ -445,7 +445,7 @@ function slideTeam(dir) {
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
               +<span>{{ jobsTotal || 50 }}</span>
             </p>
-            <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi synchronisées en temps réel avec Clicnwork</p>
+            <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi actualisées en direct partout en France</p>
           </div>
           <div class="slash-reveal" data-delay="240">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">

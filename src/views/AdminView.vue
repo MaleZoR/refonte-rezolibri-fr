@@ -156,7 +156,7 @@ async function confirmDeleteRecruiter() {
       <div v-else class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="section-tag mb-2">Back-office D1 + R2</span>
+            <span class="section-tag mb-2">Espace d'administration</span>
             <h1 class="text-3xl font-extrabold text-brand-navy">Back-Office Marketing — Pilotage Rézolibri</h1>
           </div>
           <button type="button" class="btn-secondary self-start" @click="logout">
@@ -193,7 +193,7 @@ async function confirmDeleteRecruiter() {
             </button>
           </div>
 
-          <div v-if="loading" class="text-center py-12 text-slate-500">Chargement depuis Cloudflare D1...</div>
+          <div v-if="loading" class="text-center py-12 text-slate-500">Chargement des données...</div>
 
           <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <article

@@ -414,7 +414,7 @@ onUnmounted(() => {
             <div>
               <span class="section-tag mb-2">
                 <Briefcase class="w-4 h-4" />
-                Temps réel Clicnwork
+                Offres en cours
               </span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
                 Les offres en cours de <HighlightWord variant="wing" tone="pink">{{ firstName }}</HighlightWord> ({{ recruiterJobs.length }})
