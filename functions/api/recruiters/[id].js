@@ -21,7 +21,6 @@ function parseRecruiter(row) {
     motto: row.motto,
     bio: row.bio || '',
     photo: row.photo,
-    email: row.email,
     phone: row.phone,
     linkedin: row.linkedin,
     clicnworkAgencyUid: row.clicnwork_agency_uid || '',

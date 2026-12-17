@@ -39,7 +39,6 @@ const subjectOptions = [
 const firstName = computed(() => (recruiter.value?.name || '').split(' ')[0] || 'ce manager')
 const contactPhone = computed(() => recruiter.value?.phone || siteConfig.phoneDisplay)
 const contactPhoneHref = computed(() => `tel:${contactPhone.value.replace(/\s+/g, '')}`)
-const contactEmail = computed(() => recruiter.value?.email || siteConfig.email)
 
 const localSummary = computed(() => {
   const r = recruiter.value
@@ -63,7 +62,7 @@ const localFaqs = computed(() => {
     },
     {
       q: `Comment contacter ${r.name} pour un recrutement ou une candidature ?`,
-      a: `Vous pouvez appeler directement le ${contactPhone.value}, écrire à ${contactEmail.value} ou utiliser le formulaire de contact direct sur cette page.`,
+      a: `Vous pouvez appeler directement le ${contactPhone.value} ou utiliser le formulaire de contact direct sur cette page.`,
     },
   ]
 })
@@ -96,7 +95,6 @@ function updateSeoAndJsonLd(r) {
         description: localSummary.value,
         image: r.photo ? `${window.location.origin}${r.photo}` : undefined,
         telephone: contactPhone.value,
-        email: contactEmail.value,
         sameAs: r.linkedin ? [r.linkedin] : undefined,
         areaServed: r.zone,
         knowsAbout: r.expertises,
@@ -178,6 +176,8 @@ async function submitContact() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         type: 'recruiter-direct',
+        recruiterId: recruiter.value?.id || '',
+        sujet: form.sujet,
         nom: form.nom,
         email: form.email,
         telephone: form.telephone,
@@ -273,14 +273,14 @@ onUnmounted(() => {
                   <p class="font-bold text-sm mt-1 truncate">{{ contactPhone }}</p>
                 </a>
                 <a
-                  :href="`mailto:${contactEmail}`"
+                  href="#formulaire-contact"
                   class="slash-glass p-4 hover:bg-white/20 transition-colors"
-                  @click="trackEvent('click_email', `/recruteurs/${recruiter.id}`, recruiter.name)"
+                  @click="trackEvent('click_contact_form', `/recruteurs/${recruiter.id}`, recruiter.name)"
                 >
                   <p class="text-xs uppercase font-extrabold text-brand-pinkSoft flex items-center gap-1.5">
-                    <Mail class="w-3.5 h-3.5" /> E-mail
+                    <Mail class="w-3.5 h-3.5" /> Message direct
                   </p>
-                  <p class="font-bold text-sm mt-1 truncate">{{ contactEmail }}</p>
+                  <p class="font-bold text-sm mt-1 truncate">Envoyer un message →</p>
                 </a>
                 <a
                   v-if="recruiter.linkedin"
@@ -360,7 +360,7 @@ onUnmounted(() => {
           </div>
 
           <!-- FORMULAIRE DIRECT -->
-          <div class="lg:col-span-6 slash-card p-6 sm:p-8">
+          <div id="formulaire-contact" class="lg:col-span-6 slash-card p-6 sm:p-8 scroll-mt-28">
             <h2 class="text-2xl font-extrabold text-brand-navy mb-2">Contacter {{ firstName }}</h2>
             <p class="text-sm text-slate-600 mb-6">
               Entreprise avec un besoin de recrutement ou candidat à la recherche d'une mission : envoyez votre demande en direct.
