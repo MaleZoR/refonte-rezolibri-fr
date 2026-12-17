@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause } from 'lucide-vue-next'
+import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause, CheckCircle2 } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
@@ -199,8 +199,29 @@ function slideTeam(dir) {
 
 <template>
   <div ref="pageRef">
-    <!-- HERO FAÇON SLASH (SPLIT-LINE + DOUBLE RECHERCHE SWITCHER + VIDÉO PARALLAX) -->
+    <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN EN BACKGROUND + PARALLAX + DOUBLE RECHERCHE) -->
     <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24">
+      <video
+        v-if="canLoadVideo"
+        ref="heroVideoRef"
+        src="/videos/hero-rezolibri.mp4"
+        poster="/images/rezolibri-hero01.webp"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        @play="videoPlaying = true"
+        @pause="videoPlaying = false"
+      />
+      <img
+        v-else
+        src="/images/rezolibri-hero01.webp"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/90 via-brand-navy/75 to-brand-royal/65 pointer-events-none" />
       <div
         class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[36px] border-brand-pink/30 pointer-events-none will-change-transform"
         :style="orbPinkStyle"
@@ -209,7 +230,17 @@ function slideTeam(dir) {
         class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full border-[28px] border-brand-lime/20 pointer-events-none will-change-transform"
         :style="orbLimeStyle"
       />
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <button
+        v-if="canLoadVideo"
+        type="button"
+        aria-label="Lire ou mettre en pause la vidéo"
+        class="absolute bottom-5 right-5 z-20 w-10 h-10 rounded-full bg-brand-navy/80 hover:bg-brand-pink text-white border border-white/25 backdrop-blur flex items-center justify-center transition-colors shadow-lg cursor-pointer"
+        @click="toggleHeroVideo"
+      >
+        <Pause v-if="videoPlaying" class="w-4 h-4" />
+        <Play v-else class="w-4 h-4 ml-0.5" />
+      </button>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
             <span class="hero-line-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
@@ -280,47 +311,27 @@ function slideTeam(dir) {
 
           <div class="lg:col-span-5 space-y-5 hero-line-enter hero-delay-2">
             <div
-              class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brand-ink/40 will-change-transform"
+              class="rounded-3xl bg-brand-navy/55 backdrop-blur-md border border-white/20 p-6 space-y-4 shadow-2xl will-change-transform"
               :style="mediaFloatStyle"
             >
-              <video
-                v-if="canLoadVideo"
-                ref="heroVideoRef"
-                src="/videos/hero-rezolibri.mp4"
-                poster="/images/rezolibri-hero01.webp"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="none"
-                class="w-full h-72 sm:h-80 object-cover"
-                @play="videoPlaying = true"
-                @pause="videoPlaying = false"
-              />
-              <img
-                v-else
-                src="/images/rezolibri-hero01.webp"
-                alt="Rézolibri accompagnement carrière et recrutement"
-                class="w-full h-72 sm:h-80 object-cover"
-              />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/75 via-brand-navy/10 to-transparent" />
-              <div
-                class="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy/80 backdrop-blur border border-white/20 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-lg will-change-transform"
-                :style="badgeFloatStyle"
-              >
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-extrabold uppercase tracking-wider text-brand-lime">
                 <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse" />
-                Réseau humain &amp; local
+                Le modèle Rézolibri
               </div>
-              <button
-                v-if="canLoadVideo"
-                type="button"
-                aria-label="Lire ou mettre en pause la vidéo"
-                class="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-full bg-brand-navy/80 hover:bg-brand-pink text-white border border-white/25 backdrop-blur flex items-center justify-center transition-colors shadow-lg cursor-pointer"
-                @click="toggleHeroVideo"
-              >
-                <Pause v-if="videoPlaying" class="w-4 h-4" />
-                <Play v-else class="w-4 h-4 ml-0.5" />
-              </button>
+              <ul class="space-y-3 text-sm font-semibold text-white/95">
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" />
+                  <span>0 € de droit d'entrée &amp; 0 % prélevé sur vos filleuls</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
+                  <span>Offres CDI, CDD &amp; Intérim synchronisées en temps réel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="w-4 h-4 text-brand-lime shrink-0 mt-0.5" />
+                  <span>Des managers de carrières locaux partout en France</span>
+                </li>
+              </ul>
             </div>
 
             <!-- CARTE CTA SECONDAIRE INVERSIBLE FAÇON SLASH -->
