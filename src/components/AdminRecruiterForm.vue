@@ -148,9 +148,9 @@ async function saveRecruiter() {
             v-if="form.photo"
             :src="form.photo"
             alt="Aperçu portrait"
-            class="w-20 h-20 rounded-2xl object-cover bg-white border border-brand-lavender shrink-0"
+            class="w-20 h-20 rounded-full object-cover object-top shrink-0"
           />
-          <div v-else class="w-20 h-20 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+          <div v-else class="w-20 h-20 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
             Photo
           </div>
           <div class="flex-1 space-y-2 w-full">

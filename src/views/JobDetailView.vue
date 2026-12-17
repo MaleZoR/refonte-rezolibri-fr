@@ -429,10 +429,10 @@ onBeforeUnmount(clearSeoInjections)
             <p class="text-xs font-extrabold uppercase tracking-wider text-brand-royal mb-4">Votre Manager de carrières dédié</p>
             <div class="flex items-center gap-4 mb-4">
               <img
-                v-if="recruiter.photoUrl"
-                :src="recruiter.photoUrl"
+                v-if="recruiter.photo || recruiter.photoUrl"
+                :src="recruiter.photo || recruiter.photoUrl"
                 :alt="recruiter.name"
-                class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-lavender"
+                class="w-16 h-16 rounded-full object-cover object-top shrink-0"
               />
               <div>
                 <h3 class="text-lg font-extrabold text-brand-navy">{{ recruiter.name }}</h3>

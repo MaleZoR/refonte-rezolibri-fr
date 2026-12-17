@@ -212,9 +212,9 @@ async function confirmDeleteRecruiter() {
                   v-if="rec.photo"
                   :src="rec.photo"
                   :alt="rec.name"
-                  class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border border-brand-lavender shrink-0"
+                  class="w-16 h-16 rounded-full object-cover object-top shrink-0"
                 />
-                <div v-else class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+                <div v-else class="w-16 h-16 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
                   {{ rec.name.slice(0, 2).toUpperCase() }}
                 </div>
                 <div class="min-w-0">

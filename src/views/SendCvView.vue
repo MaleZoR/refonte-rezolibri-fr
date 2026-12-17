@@ -367,7 +367,7 @@ const steps = [
                       v-if="selectedRecruiter.photo"
                       :src="selectedRecruiter.photo"
                       :alt="selectedRecruiter.name"
-                      class="w-11 h-11 rounded-xl object-cover border border-brand-lavender shrink-0"
+                      class="w-11 h-11 rounded-full object-cover object-top shrink-0"
                     />
                     <div class="min-w-0">
                       <p class="text-sm font-extrabold text-brand-navy truncate">{{ selectedRecruiter.name }}</p>

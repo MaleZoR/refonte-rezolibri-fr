@@ -235,12 +235,12 @@ const filteredRecruiters = computed(() => {
                     v-if="rec.photo"
                     :src="rec.photo"
                     :alt="rec.name"
-                    class="w-16 h-16 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/60 shrink-0"
+                    class="w-16 h-16 rounded-full object-cover object-top shrink-0"
                     loading="lazy"
                   />
                   <div
                     v-else
-                    class="w-16 h-16 rounded-2xl bg-brand-navy text-white font-extrabold text-lg flex items-center justify-center shrink-0"
+                    class="w-16 h-16 rounded-full bg-brand-navy text-white font-extrabold text-lg flex items-center justify-center shrink-0"
                   >
                     {{ rec.initials }}
                   </div>

@@ -498,9 +498,9 @@ onUnmounted(() => {
                 v-if="o.photo"
                 :src="o.photo"
                 :alt="o.name"
-                class="w-12 h-12 rounded-xl object-cover bg-brand-soft shrink-0"
+                class="w-12 h-12 rounded-full object-cover object-top shrink-0"
               />
-              <div v-else class="w-12 h-12 rounded-xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
+              <div v-else class="w-12 h-12 rounded-full bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0">
                 {{ o.initials }}
               </div>
               <div class="min-w-0 flex-1">
