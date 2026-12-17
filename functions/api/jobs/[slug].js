@@ -29,7 +29,7 @@ export async function onRequestGet({ params, env }) {
 
     if (env.DB && offer.agencyUid) {
       const row = await env.DB.prepare(
-        'SELECT id, name, role, city, department, photo_url, phone, email, bio FROM recruiters WHERE clicnwork_agency_uid = ? LIMIT 1'
+        'SELECT id, name, zone, predilection, photo, phone, email, bio FROM recruiters WHERE clicnwork_agency_uid = ? LIMIT 1'
       )
         .bind(offer.agencyUid)
         .first()
@@ -37,10 +37,10 @@ export async function onRequestGet({ params, env }) {
         recruiter = {
           id: row.id,
           name: row.name,
-          role: row.role,
-          city: row.city,
-          department: row.department,
-          photoUrl: row.photo_url,
+          zone: row.zone,
+          city: row.zone,
+          department: row.predilection || '',
+          photoUrl: row.photo,
           phone: row.phone,
           email: row.email,
           bio: row.bio,
