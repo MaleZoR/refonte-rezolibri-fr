@@ -36,7 +36,7 @@ const subjectOptions = [
   'Rejoindre son équipe (Devenir manager)',
 ]
 
-const firstName = computed(() => (recruiter.value?.name || '').split(' ')[0] || 'ce manager')
+const firstName = computed(() => recruiter.value?.name || 'ce manager')
 const contactPhone = computed(() => recruiter.value?.phone || siteConfig.phoneDisplay)
 const contactPhoneHref = computed(() => `tel:${contactPhone.value.replace(/\s+/g, '')}`)
 
