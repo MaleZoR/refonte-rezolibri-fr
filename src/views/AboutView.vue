@@ -7,6 +7,27 @@ import HighlightWord from '../components/HighlightWord.vue'
 const team = ref([])
 const loading = ref(true)
 
+const cardThemes = [
+  {
+    banner: 'from-brand-navy via-brand-royal to-brand-medium',
+    badge: 'bg-brand-soft text-brand-royal',
+    accentBar: 'from-brand-royal via-brand-violet to-brand-medium',
+    glow: 'bg-brand-lavender/30',
+  },
+  {
+    banner: 'from-brand-navy via-brand-ink to-brand-lime',
+    badge: 'bg-brand-limeSoft text-brand-navy border border-brand-lime/50',
+    accentBar: 'from-brand-navy via-brand-lime to-brand-royal',
+    glow: 'bg-brand-lime/35',
+  },
+  {
+    banner: 'from-brand-navy via-brand-pink to-brand-pinkLight',
+    badge: 'bg-brand-pinkSoft text-brand-pink',
+    accentBar: 'from-brand-pink via-brand-pinkLight to-brand-royal',
+    glow: 'bg-brand-pinkLight/35',
+  },
+]
+
 const values = [
   {
     title: 'Proximité',
@@ -160,50 +181,91 @@ onMounted(async () => {
           </div>
         </div>
 
-        <div v-else-if="team.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-else-if="team.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           <article
-            v-for="member in team"
+            v-for="(member, idx) in team"
             :key="member.id || member.name"
-            class="slash-card p-6 bg-white border-2 border-brand-soft flex flex-col justify-between gap-4"
+            class="group relative rounded-3xl bg-white border border-brand-soft/90 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
           >
-            <div class="space-y-4">
-              <div class="flex items-center gap-4">
-                <img
-                  v-if="member.photoUrl || member.photo || member.avatar"
-                  :src="member.photoUrl || member.photo || member.avatar"
-                  :alt="member.name"
-                  class="w-20 h-20 rounded-full object-cover object-top shrink-0 drop-shadow-md"
-                  loading="lazy"
-                />
+            <div>
+              <div
+                class="relative h-28 bg-gradient-to-br overflow-hidden"
+                :class="cardThemes[idx % cardThemes.length].banner"
+              >
                 <div
-                  v-else
-                  class="w-20 h-20 rounded-full bg-brand-navy text-brand-lime font-extrabold text-xl flex items-center justify-center shrink-0"
+                  class="absolute -right-6 -top-8 w-28 h-28 rounded-full blur-xl opacity-70 pointer-events-none"
+                  :class="cardThemes[idx % cardThemes.length].glow"
+                ></div>
+                <div
+                  class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-white/10 pointer-events-none"
+                ></div>
+                <span
+                  class="absolute top-3.5 right-4 text-2xl font-black tracking-tighter text-white/25 select-none"
                 >
-                  {{ getInitials(member.name) }}
-                </div>
-                <div>
-                  <h3 class="text-lg font-extrabold text-brand-navy leading-snug">{{ member.name }}</h3>
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-brand-pink mt-0.5">
-                    {{ member.role }}
-                  </p>
-                </div>
+                  {{ String(idx + 1).padStart(2, '0') }}
+                </span>
               </div>
 
-              <p v-if="member.bio" class="text-sm text-slate-600 leading-relaxed">
-                {{ member.bio }}
-              </p>
+              <div class="px-6 pb-6 text-center">
+                <div class="-mt-16 mb-4 flex justify-center">
+                  <div
+                    class="relative w-32 h-32 rounded-full ring-4 ring-white shadow-xl bg-white overflow-hidden transition-transform duration-300 group-hover:scale-105"
+                  >
+                    <img
+                      v-if="member.photoUrl || member.photo || member.avatar"
+                      :src="member.photoUrl || member.photo || member.avatar"
+                      :alt="member.name"
+                      class="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <div
+                      v-else
+                      class="w-full h-full bg-brand-navy text-brand-lime font-extrabold text-3xl flex items-center justify-center"
+                    >
+                      {{ getInitials(member.name) }}
+                    </div>
+                  </div>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-brand-navy leading-snug">
+                  {{ member.name }}
+                </h3>
+
+                <div class="mt-2 flex justify-center">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
+                    :class="cardThemes[idx % cardThemes.length].badge"
+                  >
+                    {{ member.role }}
+                  </span>
+                </div>
+
+                <p v-if="member.bio" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                  {{ member.bio }}
+                </p>
+              </div>
             </div>
 
-            <a
-              v-if="member.linkedinUrl || member.linkedin"
-              :href="member.linkedinUrl || member.linkedin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
-            >
-              <Linkedin class="w-4 h-4" />
-              Profil LinkedIn
-            </a>
+            <div>
+              <div
+                v-if="member.linkedinUrl || member.linkedin"
+                class="px-6 pb-5 flex justify-center"
+              >
+                <a
+                  :href="member.linkedinUrl || member.linkedin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                >
+                  <Linkedin class="w-3.5 h-3.5" />
+                  Profil LinkedIn
+                </a>
+              </div>
+              <div
+                class="h-1.5 w-full bg-gradient-to-r origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                :class="cardThemes[idx % cardThemes.length].accentBar"
+              ></div>
+            </div>
           </article>
         </div>
 
