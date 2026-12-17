@@ -86,17 +86,17 @@ onMounted(async () => {
         </h2>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button
           v-for="s in stepsMeta"
           :key="s.num"
           type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
+          class="inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
           :class="step === s.num ? 'bg-brand-navy text-white shadow' : step > s.num ? 'bg-brand-limeSoft text-brand-navy' : 'bg-brand-soft/60 text-slate-500'"
           @click="goToStep(s.num)"
         >
           <span
-            class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black"
+            class="w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[11px] font-black"
             :class="step === s.num ? 'bg-brand-pink text-white' : 'bg-white text-brand-navy'"
           >
             {{ s.num }}
