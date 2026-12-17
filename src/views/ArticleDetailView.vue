@@ -11,12 +11,40 @@ const relatedArticles = ref([])
 const loading = ref(true)
 const error = ref('')
 
-const paragraphs = computed(() => {
+const contentBlocks = computed(() => {
   const raw = article.value?.content || ''
-  return raw
-    .split('\n\n')
-    .map((p) => p.trim())
-    .filter(Boolean)
+  const lines = raw.split(/\r?\n/)
+  const blocks = []
+  let listItems = []
+
+  const flushList = () => {
+    if (listItems.length) {
+      blocks.push({ type: 'list', items: [...listItems] })
+      listItems = []
+    }
+  }
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim()
+    if (!line) continue
+
+    if (/^[-•✔]\s+/.test(line)) {
+      listItems.push(line.replace(/^[-•✔]\s+/, ''))
+      continue
+    }
+
+    flushList()
+
+    if (/^###+\s+/.test(line)) {
+      blocks.push({ type: 'h3', text: line.replace(/^###+\s+/, '') })
+    } else if (/^##\s+/.test(line)) {
+      blocks.push({ type: 'h2', text: line.replace(/^##\s+/, '') })
+    } else {
+      blocks.push({ type: 'p', text: line })
+    }
+  }
+  flushList()
+  return blocks
 })
 
 const categories = computed(() => {
@@ -248,10 +276,34 @@ onUnmounted(() => {
                   {{ article.excerpt }}
                 </p>
 
-                <div class="space-y-5 text-brand-ink text-base sm:text-lg leading-relaxed">
-                  <p v-for="(para, idx) in paragraphs" :key="idx">
-                    {{ para }}
-                  </p>
+                <div class="space-y-4">
+                  <template v-for="(block, idx) in contentBlocks" :key="idx">
+                    <h2
+                      v-if="block.type === 'h2'"
+                      class="text-2xl sm:text-3xl font-extrabold text-brand-navy pt-5 leading-snug"
+                    >
+                      {{ block.text }}
+                    </h2>
+                    <h3
+                      v-else-if="block.type === 'h3'"
+                      class="text-lg sm:text-xl font-extrabold text-brand-royal pt-3 leading-snug"
+                    >
+                      {{ block.text }}
+                    </h3>
+                    <ul v-else-if="block.type === 'list'" class="space-y-2.5 pl-1 py-1">
+                      <li
+                        v-for="(item, liIdx) in block.items"
+                        :key="liIdx"
+                        class="flex items-start gap-3 text-brand-ink text-base sm:text-lg leading-relaxed"
+                      >
+                        <span class="w-2 h-2 rounded-full bg-brand-pink mt-2.5 shrink-0" />
+                        <span>{{ item }}</span>
+                      </li>
+                    </ul>
+                    <p v-else class="text-brand-ink text-base sm:text-lg leading-relaxed">
+                      {{ block.text }}
+                    </p>
+                  </template>
                 </div>
               </div>
             </div>
