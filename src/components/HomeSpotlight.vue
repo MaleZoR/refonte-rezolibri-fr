@@ -117,12 +117,6 @@ onBeforeUnmount(() => {
   <section
     ref="sectionRef"
     class="py-16 lg:py-24 bg-brand-navy text-white relative overflow-hidden"
-    @mouseenter="paused = true"
-    @mousemove="paused = true"
-    @mouseleave="paused = false"
-    @touchstart.passive="paused = true"
-    @focusin="paused = true"
-    @focusout="paused = false"
   >
     <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-pink/20 blur-3xl pointer-events-none" />
     <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-lime/10 blur-3xl pointer-events-none" />
@@ -162,6 +156,8 @@ onBeforeUnmount(() => {
                   <RouterLink
                     to="/espace-recruteurs"
                     class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
+                    @mouseenter="paused = true"
+                    @mouseleave="paused = false"
                   >
                     <Sparkles class="w-3.5 h-3.5" />
                     <span>0 € droit d'entrée</span>
@@ -194,7 +190,13 @@ onBeforeUnmount(() => {
                   Lancez votre activité de recrutement indépendant et intérim avec Rézolibri. Zéro droit d'entrée, 100 % de vos commissions conservées, outils Clicnwork et gestion administrative pris en charge par le siège.
                 </p>
 
-                <div class="flex flex-wrap gap-3 pt-2">
+                <div
+                  class="flex flex-wrap gap-3 pt-2"
+                  @mouseenter="paused = true"
+                  @mouseleave="paused = false"
+                  @focusin="paused = true"
+                  @focusout="paused = false"
+                >
                   <RouterLink to="/espace-recruteurs" class="btn-lime">
                     <span>Prendre ma place</span>
                     <ArrowRight class="w-4 h-4" />
@@ -234,6 +236,8 @@ onBeforeUnmount(() => {
                     :to="{ path: '/offres', query: { agency: active.clicnworkAgencyUid } }"
                     :title="`Voir les offres de ${active.name}`"
                     class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
+                    @mouseenter="paused = true"
+                    @mouseleave="paused = false"
                   >
                     <Briefcase class="w-3.5 h-3.5" />
                     <span>{{ jobsCountByAgency[active.clicnworkAgencyUid] }} offre(s) en cours</span>
@@ -266,7 +270,13 @@ onBeforeUnmount(() => {
                   {{ active.bio }}
                 </p>
 
-                <div class="flex flex-wrap gap-3 pt-2">
+                <div
+                  class="flex flex-wrap gap-3 pt-2"
+                  @mouseenter="paused = true"
+                  @mouseleave="paused = false"
+                  @focusin="paused = true"
+                  @focusout="paused = false"
+                >
                   <RouterLink :to="`/recruteurs/${active.id}`" class="btn-lime">
                     <span>Découvrir sa fiche</span>
                     <ArrowRight class="w-4 h-4" />
@@ -281,7 +291,13 @@ onBeforeUnmount(() => {
         </Transition>
         </div>
 
-        <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div
+          class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4"
+          @mouseenter="paused = true"
+          @mouseleave="paused = false"
+          @focusin="paused = true"
+          @focusout="paused = false"
+        >
           <div class="flex flex-wrap items-center gap-2.5">
             <button
               v-for="(slide, idx) in slides"
