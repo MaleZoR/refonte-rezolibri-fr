@@ -105,7 +105,7 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <ul class="max-h-64 overflow-y-auto p-1.5 space-y-1">
+        <ul class="max-h-72 overflow-y-auto p-2 space-y-1">
           <li v-if="props.placeholder && !hasEmptyOption">
             <button
               type="button"
@@ -124,7 +124,7 @@ onUnmounted(() => {
               :class="props.modelValue === opt.value ? 'bg-brand-navy text-white' : 'text-brand-ink hover:bg-brand-soft hover:text-brand-navy'"
               @click="selectOption(opt.value)"
             >
-              <span class="truncate">{{ opt.label }}</span>
+              <span class="leading-snug">{{ opt.label }}</span>
               <Check v-if="props.modelValue === opt.value" class="w-4 h-4 text-brand-lime shrink-0" />
             </button>
           </li>

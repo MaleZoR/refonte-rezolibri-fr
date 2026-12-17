@@ -37,7 +37,7 @@ const agencyOptions = computed(() => {
     .filter((r) => r.clicnworkAgencyUid)
     .map((r) => ({ label: `${r.name} — ${r.zone}`, value: r.clicnworkAgencyUid }))
   return [
-    { label: 'Rézolibri — Réseau national (orientation automatique)', value: DEFAULT_AGENCY },
+    { label: 'Rézolibri — Orientation automatique (toute la France)', value: DEFAULT_AGENCY },
     ...mapped,
   ]
 })
@@ -293,20 +293,19 @@ const steps = [
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département</label>
-                    <input id="cv-loc" v-model="form.localisation" type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Manager destinataire</label>
-                    <RzSelect
-                      v-model="form.agency"
-                      :options="agencyOptions"
-                      placeholder="Orientation automatique"
-                      aria-label="Choisir un manager de carrières"
-                    />
-                  </div>
+                <div>
+                  <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département</label>
+                  <input id="cv-loc" v-model="form.localisation" type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Manager destinataire</label>
+                  <RzSelect
+                    v-model="form.agency"
+                    :options="agencyOptions"
+                    placeholder="Orientation automatique"
+                    aria-label="Choisir un manager de carrières"
+                  />
                 </div>
 
                 <div v-if="selectedRecruiter" class="p-3.5 rounded-2xl bg-brand-soft/60 border border-brand-lavender/50 flex items-center justify-between gap-3">
