@@ -8,6 +8,7 @@ import RzSelect from '../components/ui/RzSelect.vue'
 import ReviewsSection from '../components/ReviewsSection.vue'
 import HomeSpotlight from '../components/HomeSpotlight.vue'
 import HomeTeamSupport from '../components/HomeTeamSupport.vue'
+import HomeJobsMarquee from '../components/HomeJobsMarquee.vue'
 import { trackEvent } from '../utils/tracker'
 import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { siteConfig } from '../data/siteConfig'
@@ -162,10 +163,10 @@ const offersRoute = computed(() => {
 
 function handleHeroSearch() {
   if (searchTab.value === 'job') {
-    const q = [heroQuery.value, heroLocation.value].filter(Boolean).join(' ').trim()
-    jobFilterText.value = q
-    loadJobs(q, jobFilterContract.value)
-    document.getElementById('offres-emploi')?.scrollIntoView({ behavior: 'smooth' })
+    const query = {}
+    if (heroQuery.value.trim()) query.q = heroQuery.value.trim()
+    if (heroLocation.value.trim()) query.where = heroLocation.value.trim()
+    router.push({ path: '/offres', query })
   } else {
     router.push({ path: '/recruteurs', query: { q: heroLocation.value || heroQuery.value } })
   }
@@ -476,102 +477,12 @@ function slideTeam(dir) {
       </div>
     </section>
 
-    <!-- JOBBOARD LIVE -->
-    <section id="offres-emploi" class="py-16 lg:py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 slash-reveal">
-          <div>
-            <span class="section-tag mb-3">
-              <Briefcase class="w-4 h-4" />
-              Opportunités en cours
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">Trouver votre job</h2>
-          </div>
-          <div class="flex flex-wrap gap-2.5 items-center">
-            <input
-              v-model="jobFilterText"
-              type="text"
-              placeholder="Filtrer par poste ou ville..."
-              class="min-h-[48px] px-4 rounded-xl border-2 border-brand-lavender/50 text-sm slash-input"
-            />
-            <div class="w-48">
-              <RzSelect
-                v-model="jobFilterContract"
-                :options="contractOptions"
-                placeholder="Tous contrats"
-                aria-label="Filtrer par contrat"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div v-if="loadingJobs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div v-for="n in 6" :key="n" class="h-28 rounded-3xl bg-slate-100 animate-pulse" />
-        </div>
-
-        <div v-else-if="filteredJobs.length === 0" class="slash-card p-8 sm:p-10 text-center space-y-5 bg-brand-cream">
-          <p class="text-xl font-extrabold text-brand-navy">
-            Aucune offre en cours ne correspond à "{{ jobFilterText || jobFilterContract }}"
-          </p>
-          <p class="text-sm text-slate-600 max-w-xl mx-auto">
-            Nos managers de carrières ont aussi des postes confidentiels non publiés. Déposez votre CV ou élargissez votre recherche sur le portail complet.
-          </p>
-          <div class="flex flex-wrap justify-center gap-3">
-            <RouterLink
-              :to="`/envoyer-mon-cv${jobFilterText ? `?poste=${encodeURIComponent(jobFilterText)}` : ''}`"
-              class="btn-primary"
-            >
-              Déposer mon CV
-            </RouterLink>
-            <RouterLink :to="offersRoute" class="btn-secondary">
-              Voir toutes nos offres
-            </RouterLink>
-            <button type="button" class="text-sm font-bold text-brand-navy underline px-3" @click="jobFilterText = ''; jobFilterContract = ''">
-              Réinitialiser
-            </button>
-          </div>
-        </div>
-
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <RouterLink
-            v-for="job in filteredJobs"
-            :key="job.id"
-            :to="`/offres/${job.slug}`"
-            class="slash-card p-5 flex items-center justify-between gap-4 group"
-            @click="trackEvent('click_offer', '/', job.title)"
-          >
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase bg-brand-soft text-brand-navy mb-2">
-                {{ job.contract }}
-              </span>
-              <h3 class="font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors">{{ job.title }}</h3>
-              <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                <MapPin class="w-3.5 h-3.5 text-brand-pink" />
-                {{ job.location }}
-              </p>
-              <p v-if="job.salaryLabel" class="text-[11px] font-bold text-brand-royal mt-1">
-                {{ job.salaryLabel }}
-              </p>
-              <p v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="text-[11px] font-bold text-brand-royal mt-1">
-                Publiée par {{ recruiterByAgency[job.agencyUid].name }}
-              </p>
-            </div>
-            <ArrowRight class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
-          </RouterLink>
-        </div>
-
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <RouterLink :to="offersRoute" class="btn-primary">
-            <span>Voir toutes les offres</span>
-            <ArrowRight class="w-4 h-4" />
-          </RouterLink>
-          <RouterLink to="/envoyer-mon-cv" class="btn-secondary">
-            <span>Déposer mon CV</span>
-            <ArrowRight class="w-4 h-4" />
-          </RouterLink>
-        </div>
-      </div>
-    </section>
+    <HomeJobsMarquee
+      :jobs="jobs"
+      :jobs-total="jobsTotal"
+      :loading="loadingJobs"
+      :recruiter-by-agency="recruiterByAgency"
+    />
 
     <!-- ACTUALITÉS & CONSEILS -->
     <section class="py-16 lg:py-20 bg-brand-soft">
