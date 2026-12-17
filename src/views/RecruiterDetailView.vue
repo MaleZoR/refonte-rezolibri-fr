@@ -234,11 +234,11 @@ onUnmounted(() => {
                 v-if="recruiter.photo"
                 :src="recruiter.photo"
                 :alt="recruiter.name"
-                class="w-64 h-64 sm:w-72 sm:h-72 rounded-3xl object-cover bg-brand-soft border-4 border-white/25 shadow-2xl"
+                class="w-64 h-64 sm:w-72 sm:h-72 rounded-full object-cover drop-shadow-2xl"
               />
               <div
                 v-else
-                class="w-64 h-64 rounded-3xl bg-brand-royal text-white text-5xl font-extrabold flex items-center justify-center border-4 border-white/25"
+                class="w-64 h-64 rounded-full bg-brand-royal text-white text-5xl font-extrabold flex items-center justify-center drop-shadow-2xl"
               >
                 {{ recruiter.initials }}
               </div>
