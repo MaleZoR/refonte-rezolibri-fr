@@ -23,7 +23,6 @@ export default {
           limeSoft: '#F7FFE6',
           cream: '#FCFAF7',
           ink: '#232034',
-          dark: '#16072B',
           // Aliases pour compatibilité classes existantes
           electric: '#7607ED',
           blue: '#5C06B9',

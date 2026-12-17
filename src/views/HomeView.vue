@@ -80,9 +80,9 @@ onMounted(() => {
 })
 
 const karaokeLines = [
-  'Parce que chaque parcours est unique,',
-  'nous réinventons la rencontre entre talents,',
-  'entreprises et managers de carrières locaux.',
+  'Chaque parcours est unique.',
+  'Nous réinventons la rencontre entre talents,',
+  'entreprises et managers locaux.',
 ]
 
 function lineGradient(index) {
@@ -253,7 +253,7 @@ function slideTeam(dir) {
     <section
       id="manifeste-karaoke"
       ref="karaokeRef"
-      class="relative overflow-hidden bg-brand-dark py-20 lg:py-28 text-white"
+      class="relative overflow-hidden bg-brand-ink py-20 lg:py-28 text-white"
     >
       <!-- Trame points & halos lumineux -->
       <div
