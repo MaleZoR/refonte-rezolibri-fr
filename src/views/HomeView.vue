@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause } from 'lucide-vue-next'
+import { Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause, MapPin, Layers } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
@@ -41,6 +41,40 @@ const jobsTotal = ref(0)
 const loadingJobs = ref(true)
 const homeArticles = ref([])
 const domainsCount = ref(0)
+const statsRef = ref(null)
+const statsVisible = ref(false)
+const displayDepts = ref(0)
+const displayJobs = ref(0)
+const displayDomains = ref(0)
+const animFrames = new Map()
+const lastTargets = new Map()
+let statsObserver = null
+
+function animateValue(key, targetRef, to, duration = 1200) {
+  const next = Math.max(0, Math.round(Number(to) || 0))
+  if (next === 0 || lastTargets.get(key) === next) return
+  lastTargets.set(key, next)
+  if (animFrames.has(key)) cancelAnimationFrame(animFrames.get(key))
+
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targetRef.value = next
+    return
+  }
+
+  const from = targetRef.value
+  const start = performance.now()
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1)
+    const eased = 1 - Math.pow(1 - t, 3)
+    targetRef.value = Math.round(from + (next - from) * eased)
+    if (t < 1) {
+      animFrames.set(key, requestAnimationFrame(tick))
+    } else {
+      animFrames.delete(key)
+    }
+  }
+  animFrames.set(key, requestAnimationFrame(tick))
+}
 
 const coveredDepartmentsCount = computed(() => {
   const set = new Set()
@@ -128,6 +162,17 @@ async function loadTaxonomies() {
   }
 }
 
+watch(
+  [statsVisible, coveredDepartmentsCount, jobsTotal, () => jobs.value.length, domainsCount],
+  ([visible, depts, jTotal, jLen, domains]) => {
+    if (!visible) return
+    animateValue('depts', displayDepts, depts)
+    animateValue('jobs', displayJobs, jTotal || jLen)
+    animateValue('domains', displayDomains, domains)
+  },
+  { immediate: true }
+)
+
 onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
@@ -136,6 +181,28 @@ onMounted(() => {
   loadJobs()
   loadArticles()
   loadTaxonomies()
+
+  if (statsRef.value && typeof IntersectionObserver !== 'undefined') {
+    statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          statsVisible.value = true
+          statsObserver?.disconnect()
+          statsObserver = null
+        }
+      },
+      { threshold: 0.45, rootMargin: '0px 0px -12% 0px' }
+    )
+    statsObserver.observe(statsRef.value)
+  } else {
+    statsVisible.value = true
+  }
+})
+
+onUnmounted(() => {
+  statsObserver?.disconnect()
+  animFrames.forEach((id) => cancelAnimationFrame(id))
+  animFrames.clear()
 })
 
 function toggleHeroVideo() {
@@ -355,7 +422,7 @@ function slideTeam(dir) {
     </div>
 
     <!-- BANDEAU COMPTEURS ANIMÉS XXL + STICKER ROTATIF AU SCROLL FAÇON SLASH -->
-    <section class="relative overflow-hidden py-16 lg:py-24 bg-brand-ink text-white">
+    <section ref="statsRef" class="relative overflow-hidden py-16 lg:py-24 bg-brand-ink text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
           <div class="slash-reveal">
@@ -372,22 +439,48 @@ function slideTeam(dir) {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="slash-reveal" data-delay="0">
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lime leading-none">
-              <span>{{ loadingRecruiters && !coveredDepartmentsCount ? '…' : coveredDepartmentsCount }}</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            data-tilt
+            data-delay="0"
+            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-lime/40 transition-all duration-300"
+          >
+            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-lime/15 blur-2xl pointer-events-none" />
+            <div class="w-12 h-12 rounded-2xl bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center mb-5">
+              <MapPin class="w-6 h-6 text-brand-lime" />
+            </div>
+            <p class="text-5xl sm:text-6xl font-extrabold text-brand-lime leading-none">
+              +<span class="tabular-nums">{{ displayDepts }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Départements couverts par nos managers de carrières</p>
           </div>
-          <div class="slash-reveal" data-delay="120">
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
-              <span>{{ loadingJobs && !jobsTotal ? '…' : (jobsTotal || jobs.length) }}</span>
+
+          <div
+            data-tilt
+            data-delay="120"
+            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-pink/40 transition-all duration-300"
+          >
+            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-pink/15 blur-2xl pointer-events-none" />
+            <div class="w-12 h-12 rounded-2xl bg-brand-pink/15 border border-brand-pink/30 flex items-center justify-center mb-5">
+              <Briefcase class="w-6 h-6 text-brand-pink" />
+            </div>
+            <p class="text-5xl sm:text-6xl font-extrabold text-brand-pink leading-none">
+              +<span class="tabular-nums">{{ displayJobs }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi actualisées en direct partout en France</p>
           </div>
-          <div class="slash-reveal" data-delay="240">
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
-              <span>{{ domainsCount || '…' }}</span>
+
+          <div
+            data-tilt
+            data-delay="240"
+            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-lavender/40 transition-all duration-300"
+          >
+            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-lavender/15 blur-2xl pointer-events-none" />
+            <div class="w-12 h-12 rounded-2xl bg-brand-lavender/15 border border-brand-lavender/30 flex items-center justify-center mb-5">
+              <Layers class="w-6 h-6 text-brand-lavender" />
+            </div>
+            <p class="text-5xl sm:text-6xl font-extrabold text-brand-lavender leading-none">
+              +<span class="tabular-nums">{{ displayDomains }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Grands secteurs d'expertise du BTP au Tertiaire</p>
           </div>
