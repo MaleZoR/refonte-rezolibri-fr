@@ -9,10 +9,12 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
 })
 
+const DURATION = 5500
 const activeIdx = ref(0)
 const paused = ref(false)
-const progressKey = ref(0)
-let timer = null
+const progressPct = ref(0)
+let rafId = 0
+let lastTs = 0
 
 const slides = computed(() => {
   if (!props.recruiters.length) return []
@@ -27,46 +29,54 @@ const active = computed(() => slides.value[activeIdx.value] || null)
 function goTo(idx) {
   if (!slides.value.length) return
   activeIdx.value = (idx + slides.value.length) % slides.value.length
-  progressKey.value += 1
+  progressPct.value = 0
 }
 
 function step(delta) {
   goTo(activeIdx.value + delta)
 }
 
-function startTimer() {
-  stopTimer()
-  timer = setInterval(() => {
-    if (!paused.value && slides.value.length > 1) {
-      step(1)
-    }
-  }, 5500)
-}
+function loop(ts) {
+  if (!lastTs) lastTs = ts
+  const dt = Math.min(ts - lastTs, 100)
+  lastTs = ts
 
-function stopTimer() {
-  if (timer) {
-    clearInterval(timer)
-    timer = null
+  if (!paused.value && slides.value.length > 1) {
+    progressPct.value += (dt / DURATION) * 100
+    if (progressPct.value >= 100) {
+      progressPct.value = 0
+      activeIdx.value = (activeIdx.value + 1) % slides.value.length
+    }
   }
+  rafId = requestAnimationFrame(loop)
 }
 
 watch(
   () => slides.value.length,
   () => {
     activeIdx.value = 0
-    progressKey.value += 1
+    progressPct.value = 0
   }
 )
 
-onMounted(startTimer)
-onBeforeUnmount(stopTimer)
+onMounted(() => {
+  lastTs = 0
+  rafId = requestAnimationFrame(loop)
+})
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(rafId)
+})
 </script>
 
 <template>
   <section
     class="py-16 lg:py-24 bg-brand-navy text-white relative overflow-hidden"
     @mouseenter="paused = true"
+    @mousemove="paused = true"
     @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
   >
     <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-pink/20 blur-3xl pointer-events-none" />
     <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-lime/10 blur-3xl pointer-events-none" />
@@ -269,9 +279,8 @@ onBeforeUnmount(stopTimer)
 
         <div class="mt-4 h-1 w-full rounded-full bg-white/10 overflow-hidden">
           <div
-            :key="progressKey"
-            class="h-full bg-gradient-to-r from-brand-pink to-brand-lime rz-progress"
-            :class="{ 'rz-paused': paused }"
+            class="h-full bg-gradient-to-r from-brand-pink to-brand-lime"
+            :style="{ width: `${progressPct}%` }"
           />
         </div>
       </div>
@@ -291,16 +300,5 @@ onBeforeUnmount(stopTimer)
 .rz-spot-leave-to {
   opacity: 0;
   transform: translateY(-10px);
-}
-
-@keyframes rzProgress {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-.rz-progress {
-  animation: rzProgress 5.5s linear forwards;
-}
-.rz-paused {
-  animation-play-state: paused;
 }
 </style>
