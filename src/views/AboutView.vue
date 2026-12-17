@@ -3,9 +3,12 @@ import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Building2, HeartHandshake, MapPin, ShieldCheck, Users, Linkedin, Sparkles } from 'lucide-vue-next'
 import HighlightWord from '../components/HighlightWord.vue'
+import { useTilt3D } from '../composables/useParallaxMotion'
 
+const pageRef = ref(null)
 const team = ref([])
 const loading = ref(true)
+useTilt3D(pageRef)
 
 const cardThemes = [
   {
@@ -91,7 +94,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="bg-brand-cream">
+  <div ref="pageRef" class="bg-brand-cream">
     <section class="bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-24 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-brand-lime text-xs font-extrabold uppercase tracking-wider mb-5">
@@ -204,7 +207,8 @@ onMounted(async () => {
           <!-- Fondateur seul en vedette sur sa ligne -->
           <article
             v-if="founderMember"
-            class="group relative max-w-4xl mx-auto rounded-3xl bg-white border border-brand-soft/90 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+            data-tilt
+            class="rz-tilt-card group relative max-w-4xl mx-auto rounded-3xl bg-white border border-brand-soft/90 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
             <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] items-stretch">
               <div
@@ -283,7 +287,8 @@ onMounted(async () => {
             <article
               v-for="member in otherMembers"
               :key="member.id || member.name"
-              class="w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)] group relative rounded-3xl bg-white border border-brand-soft/90 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+              data-tilt
+              class="rz-tilt-card w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)] group relative rounded-3xl bg-white border border-brand-soft/90 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
             >
               <div>
                 <div

@@ -208,4 +208,41 @@
   .btn-close-modal {
     @apply w-10 h-10 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors duration-200;
   }
+
+  .rz-tilt-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 180ms ease-out, box-shadow 250ms ease, border-color 250ms ease;
+    will-change: transform;
+  }
+
+  .rz-tilt-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(
+      320px circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+      rgba(255, 77, 191, 0.14),
+      rgba(169, 254, 0, 0.08) 45%,
+      transparent 75%
+    );
+  }
+
+  .rz-tilt-card:hover::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rz-tilt-card {
+      transition: none;
+      transform: none !important;
+    }
+    .rz-tilt-card::after {
+      display: none;
+    }
+  }
 }
