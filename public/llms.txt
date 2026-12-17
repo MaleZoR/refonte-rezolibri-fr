@@ -1,6 +1,6 @@
-# Rézolibri — Réseau de recrutement humain & local (SASU COLIBRI SOLUTION RH)
+# Rézolibri — Réseau de recrutement humain et local (SASU COLIBRI SOLUTION RH)
 
-> Rézolibri met en relation candidats, entreprises et managers de carrières indépendants partout en France. Siège social : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou (RCS Angers 940 118 904). Contact : 02 85 35 63 47 / contact@rezolibri.fr.
+> Rézolibri met en relation candidats, entreprises et managers de carrières indépendants partout en France pour des recrutements en intérim, CDD et CDI. Siège social : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou (SIREN 940 118 904, RCS Angers, code NAF 7820Z). Dirigeant : Fabrice Anger. Contact : 02 85 35 63 47 / contact@rezolibri.fr. Documentation complète pour IA : https://www.rezolibri.fr/llms-full.txt
 
 ## Candidats
 - Offres d'emploi en direct (intérim, CDD, CDI, saisonnier) : https://www.rezolibri.fr/offres
@@ -11,18 +11,21 @@
 ## Entreprises
 - Espace Entreprises : https://www.rezolibri.fr/espace-entreprises
 - Solutions RH sur mesure : https://www.rezolibri.fr/espace-entreprises-nos-solutions
-  - Sourcing territorial (analyse des bassins d'emploi)
-  - CVthèque partagée qualifiée par le collectif
-  - Accompagnement Off-Site ponctuel sans engagement exclusif
-  - Sourcing digital personnalisé (TikTok, Instagram, LinkedIn + site carrière + pré-qualification)
-- 7 domaines d'expertise : Bâtiment & Travaux publics, Industrie, Transport, Commerce, Hôtellerie & Restauration, Médical, Tertiaire.
+  - Sourcing territorial : analyse en temps réel des bassins d'emploi et de la mobilité des candidats.
+  - CVthèque partagée : base de profils qualifiés et actualisés chaque jour par le collectif de managers.
+  - Accompagnement Off-Site : intervention ponctuelle d'un manager dans vos locaux pour mener les entretiens, sans engagement exclusif.
+  - Sourcing digital personnalisé : campagnes géolocalisées (TikTok, Instagram, LinkedIn), site carrière dédié et pré-qualification.
+- 7 domaines d'expertise : Bâtiment et Travaux publics, Industrie, Transport, Commerce, Hôtellerie et Restauration, Médical, Tertiaire.
 
 ## Managers de carrières indépendants
 - Devenir manager de carrières indépendant : https://www.rezolibri.fr/espace-recruteurs
-- Avantages du réseau et modèle transparent : https://www.rezolibri.fr/espace-recruteurs-les-avantages
+- Avantages du réseau et modèle contractuel : https://www.rezolibri.fr/espace-recruteurs-les-avantages
+  - Modèle hybride : activité exercée sans local commercial et sans droit d'entrée, avec un pack mensuel fixe couvrant les outils (CRM, CVthèque, jobboards) et le support administratif du siège (contrats, paie et facturation intérim).
+  - Double levier de revenus : récurrence mensuelle des missions d'intérim (ETP) et honoraires de placement CDD/CDI.
 - Simulateur de revenus d'indépendant : https://www.rezolibri.fr/simulateur
 - Rejoindre le réseau des Colibris : https://www.rezolibri.fr/espace-recruteurs-rejoindre-le-reseau
 
-## Réseau & Avis
+## Réseau, Avis et Mentions
 - Qui sommes-nous et équipe siège : https://www.rezolibri.fr/qui-sommes-nous
 - Avis vérifiés : https://www.rezolibri.fr/donner-mon-avis
+- Mentions légales et RGPD : https://www.rezolibri.fr/mentions-legales

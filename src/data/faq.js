@@ -49,7 +49,15 @@ export const faqTabs = [
       },
       {
         q: 'Comment fonctionne la rémunération chez Rézolibri ?',
-        a: 'Chaque manager de carrières développe son activité en toute indépendance selon une grille contractuelle transparente, sans droit d\'entrée, avec un abonnement mensuel fixe aux outils et au support administratif du siège.',
+        a: 'Chaque manager de carrières démarre avec 0 € de droit d\'entrée et un pack mensuel fixe donnant accès aux outils (CRM, CVthèque, jobboards) et au support administratif du siège. Vous pouvez estimer votre revenu net en ligne sur le simulateur (/simulateur).',
+      },
+      {
+        q: 'Quel statut juridique faut-il pour devenir manager de carrières ?',
+        a: 'Vous exercez en tant qu\'entrepreneur indépendant (micro-entreprise, entreprise individuelle ou société) tout en vous appuyant sur la structure juridique Rézolibri pour l\'édition des contrats et la paie des intérimaires.',
+      },
+      {
+        q: 'Quelle différence entre Rézolibri et une agence d\'intérim classique ?',
+        a: 'Contrairement à une agence traditionnelle, vous travaillez sans local commercial ni droit d\'entrée, tout en cumulant la récurrence des missions d\'intérim et les placements en CDD ou CDI.',
       },
       {
         q: 'Comment rejoindre le réseau des Colibris ?',

@@ -37,6 +37,7 @@ import HighlightWord from '../components/HighlightWord.vue'
 
     <section class="py-12 lg:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="sr-only">Calculez votre chiffre d'affaires et votre revenu net en 3 étapes</h2>
         <SimulatorFlow />
       </div>
     </section>

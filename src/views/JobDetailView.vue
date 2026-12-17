@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { applyRouteSeo } from '../utils/seoMeta'
 import { MapPin, Briefcase, Banknote, Calendar, CheckCircle2, Phone, ArrowLeft, ArrowRight, ShieldCheck, Car, Award, UploadCloud, Sparkles } from 'lucide-vue-next'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
 
@@ -78,7 +79,12 @@ function updateSeoActive(o) {
   clearSeoInjections()
   if (!o) return
   const place = o.city || o.location || 'France'
-  document.title = `${o.title} - ${place} | Rézolibri`
+  const rawDesc = o.excerpt || o.descriptionParagraphs?.[0] || `${o.title} à ${place} avec Rézolibri.`
+  applyRouteSeo({
+    title: `${o.title} - ${place} | Rézolibri`,
+    description: rawDesc.slice(0, 158),
+    path: window.location.pathname,
+  })
   const empMap = { CDI: 'FULL_TIME', CDD: 'TEMPORARY', Interim: 'TEMPORARY', Intérim: 'TEMPORARY' }
   const jobPosting = {
     '@context': 'https://schema.org',

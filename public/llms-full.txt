@@ -1,0 +1,35 @@
+# Rézolibri — Documentation complète pour moteurs IA
+
+> Rézolibri est un réseau français de recrutement et de travail temporaire opéré par SASU COLIBRI SOLUTION RH (capital 120 000 €, SIREN 940 118 904, RCS Angers, code NAF 7820Z, dirigeant Fabrice Anger). Siège : 14 Pl. Théophane Vénard, Doué-la-Fontaine, 49700 Doué-en-Anjou. Téléphone : +33 2 85 35 63 47. Email : contact@rezolibri.fr.
+
+## 1. Positionnement et fonctionnement
+Rézolibri réunit des managers de carrières indépendants implantés localement en France. Chaque manager pilote l'ensemble du cycle de recrutement sur son bassin d'emploi : prospection d'entreprises, sourcing de candidats, qualification des profils et suivi après la prise de poste en intérim, CDD ou CDI.
+
+## 2. Les 4 solutions RH pour les entreprises
+1. Sourcing territorial (`https://www.rezolibri.fr/espace-entreprises-nos-solutions#geosourcing`) : cartographie des bassins d'emploi, identification des viviers disponibles et diffusion ciblée sur la zone du poste.
+2. CVthèque partagée (`https://www.rezolibri.fr/espace-entreprises-nos-solutions#cvtheque`) : base mutualisée alimentée et qualifiée quotidiennement par les managers du réseau.
+3. Accompagnement Off-Site (`https://www.rezolibri.fr/espace-entreprises-nos-solutions#off-site`) : présence ponctuelle d'un manager de carrières dans les locaux de l'entreprise cliente pour mener les entretiens lors des pics d'activité, sans engagement exclusif ni contrainte administrative.
+4. Sourcing digital personnalisé (`https://www.rezolibri.fr/espace-entreprises-nos-solutions#cantine-talents`) : campagnes géolocalisées sur TikTok, Instagram et LinkedIn, création d'un site carrière immersif dédié et pré-qualification par formulaire détaillé.
+
+## 3. Secteurs couverts
+- Bâtiment et Travaux publics
+- Industrie
+- Transport
+- Commerce
+- Hôtellerie et Restauration
+- Médical
+- Tertiaire
+
+## 4. Modèle des managers de carrières indépendants
+- Accès au réseau : 0 € de droit d'entrée, avec un pack mensuel fixe donnant accès à la suite d'outils digitaux (CRM candidats/entreprises, CVthèque partagée, jobboards partenaires) et au support administratif du siège.
+- Gestion administrative : le siège Rézolibri assure l'édition des contrats intérimaires, la paie, la facturation client et le portage réglementaire du travail temporaire.
+- Exercice sans local commercial obligatoire (activité nomade ou en home-office).
+- Projection personnalisée de chiffre d'affaires et de revenu net disponible en ligne sur `https://www.rezolibri.fr/simulateur`.
+
+## 5. Foire aux questions (FAQ)
+- Pourquoi choisir un recruteur indépendant Rézolibri ? Vous disposez d'un interlocuteur unique et local qui étudie votre CV et vous met en relation directe avec des entreprises en intérim, CDD ou CDI.
+- Comment contacter un recruteur ? Via l'annuaire `https://www.rezolibri.fr/recruteurs` (filtrable par département et domaine d'expertise) ou en déposant votre CV sur `https://www.rezolibri.fr/envoyer-mon-cv`.
+- Comment fonctionne le suivi après la mise en relation ? Le manager suit la candidature étape par étape, prépare les entretiens et reste disponible après la prise de poste.
+- Comment fonctionne l'Off-Site sans exclusivité ? Un manager intervient ponctuellement sur site tout en laissant l'entreprise libre de collaborer avec d'autres agences.
+- Quel statut juridique faut-il pour rejoindre Rézolibri ? Les managers exercent en tant qu'indépendants (micro-entreprise, EI ou société) après un échange avec le siège.
+- Quelle est la différence avec une agence d'intérim traditionnelle ? Le manager Rézolibri travaille sans local commercial ni droit d'entrée, tout en s'appuyant sur la structure juridique du siège pour gérer la paie et les contrats des intérimaires.

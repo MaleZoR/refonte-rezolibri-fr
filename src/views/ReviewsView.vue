@@ -88,6 +88,7 @@ async function handleSubmit() {
     <section class="py-12 lg:py-16">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="slash-card p-6 sm:p-10 bg-white border-2 border-brand-soft">
+          <h2 class="text-xl font-extrabold text-brand-navy mb-5">Partagez votre retour d'expérience</h2>
           <div v-if="success" class="space-y-6 text-center py-4">
             <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 class="w-8 h-8" />

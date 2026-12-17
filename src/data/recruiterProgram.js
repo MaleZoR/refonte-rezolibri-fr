@@ -1,7 +1,7 @@
 export const recruiterCorePillars = [
   {
-    title: 'Rémunération à la hauteur',
-    description: 'Une rémunération directe et motivante, fidèle à votre investissement sur le terrain.',
+    title: 'Rémunération transparente et récurrente',
+    description: 'Vous cumulez la récurrence mensuelle des missions d\'intérim (ETP) et les honoraires de placement CDD/CDI.',
   },
   {
     title: 'Accompagnement sur mesure',
@@ -19,7 +19,7 @@ export const recruiterCorePillars = [
 
 export const recruiterAdvantageCards = [
   {
-    title: 'Le recrutement : un métier passionnant, au service de l\'humain',
+    title: 'Un métier de terrain à fort impact humain',
     description:
       'Vous pilotez le sourcing, la prospection client, l\'accompagnement des candidats et la mise en relation en intérim, CDD ou CDI.',
   },
@@ -40,7 +40,7 @@ export const jobFacets = [
   'Prospection et développement d\'une relation client durable',
   'Accompagnement humain des candidats tout au long de leur parcours',
   'Mise en relation sur des missions d\'intérim, CDD et CDI',
-  'Plaisir d\'exercer un métier de terrain à fort impact humain',
+  'Suivi terrain complet des recrutements en intérim, CDD et CDI',
 ]
 
 export const independenceAssets = [
@@ -59,7 +59,7 @@ export const ecosystemTools = [
 ]
 
 export const sponsorshipModel = {
-  rule: 'Chaque manager perçoit sa rémunération en toute indépendance selon la grille contractuelle du réseau, avec un accès transparent aux outils et au support siège.',
+  rule: 'Chaque manager perçoit sa rémunération en toute indépendance selon la grille contractuelle du réseau, sans droit d\'entrée, avec un pack mensuel fixe pour les outils et le support siège.',
   benefits: [
     'Grille contractuelle lisible dès le démarrage',
     'Réseau dynamique, bienveillant et solidaire',

@@ -41,17 +41,17 @@ export const enterpriseSolutions = [
     ],
     benefitsTitle: 'Pourquoi choisir le sourcing territorial ?',
     benefits: [
-      'Une approche innovante du recrutement',
-      'Des profils ciblés et qualifiés',
-      'Un service réactif et sur-mesure',
-      'Un gain de temps et d’efficacité',
+      'Ciblage précis par bassin d\'emploi et mobilité réelle',
+      'Profils qualifiés avant présentation en entretien',
+      'Intervention locale réactive sans lourdeur administrative',
+      'Délais de mise en relation réduits sur les métiers en tension',
     ],
   },
   {
     id: 'cvtheque',
     number: '02',
     title: 'CVthèque',
-    ctaLabel: 'Nos processus',
+    ctaLabel: 'Découvrir la CVthèque partagée',
     image: '/images/cvtheque-illustration.png',
     subtitle:
       'CVthèque partagée : la force du collectif au service de votre recrutement – une base de talents constamment enrichie pour des recrutements plus rapides et plus précis.',
@@ -129,14 +129,14 @@ export const enterpriseSolutions = [
     id: 'cantine-talents',
     number: '04',
     title: 'Sourcing personnalisé',
-    ctaLabel: 'Booster le recrutement',
+    ctaLabel: 'Découvrir le sourcing social',
     image: '/images/cantine-illustration.png',
     subtitle:
       'Optimisez votre recrutement avec notre service de sourcing digital personnalisé – une solution innovante grâce à un partenariat stratégique',
     summary:
       'Dans le cadre d’un partenariat, nous mettons en place une solution de sourcing digital pour vous aider à attirer les meilleurs talents.',
     intro:
-      'Dans le cadre d’un partenariat, nous mettons en place une solution de sourcing digital pour vous aider à attirer les meilleurs talents. Cette approche combine des techniques de recrutement modernes et ciblées pour répondre efficacement à vos besoins en recrutement.',
+      'Dans le cadre d’un partenariat, nous déployons un dispositif de sourcing digital sur les réseaux sociaux et via un site carrière dédié pour toucher les candidats actifs et passifs sur votre zone d’emploi.',
     changeTitle: 'Qu’est-ce que cela change pour vous ?',
     sections: [
       {

@@ -23,7 +23,7 @@
 
 | Acteur | Droit d'entrée / Apport | Redevance / Abonnement | Modèle de Rémunération | Limites / Pièges |
 | :--- | :--- | :--- | :--- | :--- |
-| **Rézolibri** | 0 € | Abonnement fixe plateforme (~284 € HT/mois dans le simulateur / ~200 € HT selon sources presse) | Marge directe sur placement et ETP intérim (ex. 350 €/ETP en base simulateur) | Grille exacte de rétrocession peu détaillée publiquement avant contact |
+| **Rézolibri** | 0 € | Pack mensuel fixe (accès outils + support siège ; détail sur `/simulateur`) | Marge directe sur placement et ETP intérim | Grille exacte de rétrocession présentée lors de l'échange siège |
 | **Le Mercato de l'Emploi** | ~2 500 € HT (ou variable selon programmes) | Pas de redevance fixe mensuelle sur certains modèles | 70 % à 90 % du CA de placement + jusqu'à 5 % sur équipe | Aucune récurrence intérim (100 % one-shot au succès CDI/CDD) |
 | **Aquila RH** | Apport ~25 000 € | Redevances de franchise + redevance pub | Marge d'agence d'emploi B2B (BTP, Industrie, Transport, Tertiaire) | Investissement initial lourd et gestion d'une structure locale |
 | **Temporis** | Apport ~60 000 € | Redevances de franchise sur CA | Marge d'agence physique pignon sur rue | Coût immobilier + masse salariale + ticket d'entrée élevé |
@@ -41,8 +41,7 @@
 
 ## 4. Recommandations Stratégiques de Positionnement
 
-1. **Marteler l'angle mort unique de Rézolibri** — Se positionner explicitement comme **le seul réseau hybride en France combinant zéro droit d'entrée, zéro local obligatoire, la récurrence de l'intérim (paie/contrats gérés par le siège) et le placement CDI/CDD**.
-2. **Assumer une transparence chiffrée totale** — Afficher clairement sur `/espace-recruteurs-les-avantages` et dans la FAQ le coût de l'abonnement mensuel, la logique de rémunération par ETP/placement et les critères d'accès, comme levier de confiance face aux franchises opaques.
-3. **Créer deux pages comparatives dédiées (SEO + GEO)** — Publier `/comparatif-franchise-interim` ("Devenir manager Rézolibri vs ouvrir une franchise intérim") et `/comparatif-reseau-recruteurs` ("Rézolibri vs réseau de mandataires CDI") avec des tableaux chiffrés pour capter les requêtes comparatives sur Google, ChatGPT et Perplexity.
-4. **Propulser le simulateur `/simulateur` comme aimant à leads principal** — En faire le point d'entrée numéro 1 des campagnes d'acquisition managers (aucun des grands concurrents analysés ne propose de simulateur interactif public avec export PDF).
-5. **Différencier l'offre B2B par la preuve locale** — Mettre en avant le trio **Géosourcing + Off-Site sans exclusivité + Cantine des Talents (TikTok/Instagram/LinkedIn)** avec des cas clients chiffrés (délai de recrutement réduit, taux de rétention).
+1. **Marteler l'angle mort unique de Rézolibri** — Se positionner explicitement comme **le seul réseau hybride en France combinant 0 € de droit d'entrée, pack mensuel fixe, zéro local obligatoire, la récurrence de l'intérim (paie/contrats gérés par le siège) et le placement CDI/CDD**.
+2. **Valoriser le modèle sans l'exposer hors simulateur** — Mettre en avant le principe clair `0 € de droit d'entrée + pack mensuel fixe` dans les pages éditoriales et renvoyer vers `/simulateur` pour la projection chiffrée complète.
+3. **Propulser le simulateur `/simulateur` comme aimant à leads principal** — En faire le point d'entrée numéro 1 des campagnes d'acquisition managers (aucun des grands concurrents analysés ne propose de simulateur interactif public avec export PDF).
+4. **Différencier l'offre B2B par la preuve locale** — Mettre en avant le trio **Géosourcing + Off-Site sans exclusivité + Cantine des Talents (TikTok/Instagram/LinkedIn)** avec des cas clients chiffrés (délai de recrutement réduit, taux de rétention).
