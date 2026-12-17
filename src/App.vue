@@ -1,7 +1,42 @@
 <script setup>
+import { watch, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import MobileQuickBar from './components/MobileQuickBar.vue'
+
+const route = useRoute()
+let lastCrispState = null
+
+function syncCrispVisibility() {
+  if (typeof window === 'undefined') return
+  let shouldShow = true
+  if (route.path.startsWith('/admin')) {
+    shouldShow = false
+  } else if (route.path === '/') {
+    shouldShow = (window.scrollY || 0) >= Math.max(320, window.innerHeight * 0.65)
+  }
+
+  if (shouldShow !== lastCrispState) {
+    lastCrispState = shouldShow
+    if (window.$crisp && typeof window.$crisp.push === 'function') {
+      window.$crisp.push(['do', shouldShow ? 'chat:show' : 'chat:hide'])
+    }
+  }
+}
+
+watch(() => route.path, syncCrispVisibility)
+
+onMounted(() => {
+  syncCrispVisibility()
+  window.addEventListener('scroll', syncCrispVisibility, { passive: true })
+  window.addEventListener('resize', syncCrispVisibility, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', syncCrispVisibility)
+  window.removeEventListener('resize', syncCrispVisibility)
+})
 </script>
 
 <template>
