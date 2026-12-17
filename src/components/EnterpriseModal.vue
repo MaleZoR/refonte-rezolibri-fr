@@ -66,8 +66,13 @@ async function submitForm() {
         <X class="w-5 h-5" />
       </button>
 
-      <h3 class="text-2xl font-extrabold text-brand-navy mb-2">Contact entreprises</h3>
-      <p class="text-sm text-slate-600 mb-6">Prenez contact avec votre manager de carrière Rézolibri.</p>
+      <h3 class="text-2xl font-extrabold text-brand-navy mb-1">
+        Comptez sur Rézolibri pour optimiser vos recrutements
+      </h3>
+      <p class="text-sm font-semibold text-brand-royal mb-2">
+        Libérez-vous des contraintes du recrutement avec Rézolibri.
+      </p>
+      <p class="text-xs text-slate-500 mb-5">Tous les champs marqués * sont obligatoires.</p>
 
       <div v-if="success" class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
         <CheckCircle2 class="w-6 h-6 text-emerald-600 shrink-0" />
@@ -78,20 +83,20 @@ async function submitForm() {
         <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Société *</label>
-          <input v-model="form.societe" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          <input v-model="form.societe" required type="text" placeholder="Nom de mon entreprise" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom / Prénom *</label>
-          <input v-model="form.nom" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          <input v-model="form.nom" required type="text" placeholder="Dupont" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email *</label>
-            <input v-model="form.email" required type="email" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.email" required type="email" placeholder="dupont@monadressemail.com" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-            <input v-model="form.telephone" required type="tel" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.telephone" required type="tel" placeholder="06 06 06 06 06" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
           </div>
         </div>
         <div>
@@ -99,8 +104,17 @@ async function submitForm() {
           <textarea v-model="form.message" required rows="3" class="w-full p-3.5 rounded-xl border border-slate-300 slash-input" />
         </div>
         <RzCheckbox v-model="form.rgpd">
-          J'accepte que mes données soient traitées par COLIBRI SOLUTION RH dans le cadre de ma demande (RGPD). *
+          En envoyant ce formulaire, j'accepte que mes données personnelles soient utilisées pour mener à bien ma demande.
+          <RouterLink to="/mentions-legales" class="underline font-bold text-brand-royal hover:text-brand-pink" @click="emit('close')">
+            En savoir plus
+          </RouterLink> *
         </RzCheckbox>
+        <div class="p-3.5 rounded-xl bg-brand-soft/50 border border-brand-lavender/40 space-y-2">
+          <p class="text-xs font-extrabold text-brand-navy">Ne manquez aucune actualité !</p>
+          <RzCheckbox v-model="form.newsletter">
+            J’accepte de recevoir les newsletters et communications commerciales de Rézolibri
+          </RzCheckbox>
+        </div>
         <p v-if="error" class="text-sm font-semibold text-red-600">{{ error }}</p>
         <button type="submit" :disabled="loading" class="btn-primary w-full justify-center">
           {{ loading ? 'Envoi en cours...' : 'Envoyer ma demande' }}
