@@ -59,6 +59,9 @@ function handleSelectDepartment(dep) {
   }
   selectedMapDept.value = { code: dep.code, name: dep.name }
   selectedDept.value = ''
+  if (dep.count === 0) {
+    trackEvent('territory_demand', '/recruteurs', `${dep.code} – ${dep.name}`)
+  }
 }
 
 function resetFilters() {
