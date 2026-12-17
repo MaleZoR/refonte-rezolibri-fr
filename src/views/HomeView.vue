@@ -81,24 +81,24 @@ onMounted(() => {
 
 const karaokeLines = [
   'Chaque parcours est unique.',
-  'Nous réinventons la rencontre entre talents,',
-  'entreprises et managers locaux.',
+  'Nous réinventons la rencontre',
+  'entre talents, entreprises et Colibris.',
 ]
 
 function lineGradient(index) {
   const start = index * 28
   const local = Math.max(0, Math.min(100, ((karaokeProgress.value - start) / 38) * 100))
-  const activeColors = ['#FFFFFF', '#FF7AD9', '#A9FE00']
-  const c = activeColors[index] || '#FFFFFF'
+  const activeColors = ['#410483', '#FF4DBF', '#410483']
+  const c = activeColors[index] || '#410483'
   return {
-    backgroundImage: `linear-gradient(to right, ${c} ${local}%, rgba(255,255,255,0.22) ${local}%)`,
+    backgroundImage: `linear-gradient(to right, ${c} ${local}%, rgba(65,4,131,0.18) ${local}%)`,
   }
 }
 
 const manifestoCards = [
-  { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: '0 commission sur vos filleuls, outils & liberté totale.', to: '/espace-recruteurs', tone: 'text-brand-lime border-brand-lime/40 bg-brand-lime/10' },
-  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres Clicnwork en direct & suivi local humain.', to: '/envoyer-mon-cv', tone: 'text-brand-pinkSoft border-brand-pink/40 bg-brand-pink/15' },
-  { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Géosourcing, CVthèque partagée & Off-Site.', to: '/espace-entreprises', tone: 'text-brand-lavender border-brand-lavender/40 bg-brand-lavender/15' },
+  { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: '0 commission sur vos filleuls, outils & liberté totale.', to: '/espace-recruteurs', badgeClass: 'bg-brand-lime text-brand-ink' },
+  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres Clicnwork en direct & suivi local humain.', to: '/envoyer-mon-cv', badgeClass: 'bg-brand-pink text-white' },
+  { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Géosourcing, CVthèque partagée & Off-Site.', to: '/espace-entreprises', badgeClass: 'bg-brand-navy text-white' },
 ]
 
 const stickerStyle = computed(() => {
@@ -249,87 +249,72 @@ function slideTeam(dir) {
       </div>
     </section>
 
-    <!-- BLOC MANIFESTE KARAOKÉ SIGNATURE RÉZOLIBRI -->
+    <!-- BLOC MANIFESTE BENTO LUMINEUX RÉZOLIBRI -->
     <section
       id="manifeste-karaoke"
       ref="karaokeRef"
-      class="relative overflow-hidden bg-brand-ink py-20 lg:py-28 text-white"
+      class="bg-brand-soft py-16 lg:py-24 border-y border-brand-lavender/40"
     >
-      <!-- Trame points & halos lumineux -->
-      <div
-        aria-hidden="true"
-        class="manifesto-dots absolute inset-0 opacity-35 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-pink/25 blur-[110px] pointer-events-none"
-        :style="{ transform: `translate3d(0, ${(scrollOffset * 0.04).toFixed(1)}px, 0)` }"
-      />
-      <div
-        aria-hidden="true"
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[32rem] h-[32rem] rounded-full bg-brand-violet/35 blur-[120px] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brand-lime/20 blur-[110px] pointer-events-none"
-        :style="{ transform: `translate3d(0, ${(-scrollOffset * 0.03).toFixed(1)}px, 0)` }"
-      />
-      <div aria-hidden="true" class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-pink/60 to-transparent" />
-      <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-lime/60 to-transparent" />
-
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <!-- Jauge lumineuse 3 jalons synchronisée au scroll -->
-        <div class="max-w-md w-full mx-auto space-y-2.5">
-          <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-widest">
-            <span class="transition-colors duration-300" :class="karaokeProgress >= 10 ? 'text-white' : 'text-white/35'">
-              Humain
-            </span>
-            <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-brand-pinkLight' : 'text-white/35'">
-              Local
-            </span>
-            <span class="transition-colors duration-300" :class="karaokeProgress >= 80 ? 'text-brand-lime' : 'text-white/35'">
-              Collectif
-            </span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Colonne Gauche : Jauge + Karaoké -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="max-w-sm space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-widest">
+              <span class="transition-colors duration-300" :class="karaokeProgress >= 10 ? 'text-brand-navy' : 'text-brand-navy/35'">
+                Humain
+              </span>
+              <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-brand-pink' : 'text-brand-navy/35'">
+                Local
+              </span>
+              <span class="transition-colors duration-300" :class="karaokeProgress >= 80 ? 'text-brand-royal' : 'text-brand-navy/35'">
+                Collectif
+              </span>
+            </div>
+            <div class="relative h-2.5 rounded-full bg-white border border-brand-lavender/60 shadow-inner">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-brand-navy via-brand-pink to-brand-lime transition-all duration-150"
+                :style="{ width: `${Math.max(6, karaokeProgress)}%` }"
+              />
+              <span
+                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-lime border-2 border-brand-navy shadow-md transition-all duration-150"
+                :style="{ left: `${Math.max(6, karaokeProgress)}%` }"
+              />
+            </div>
           </div>
-          <div class="relative h-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10">
-            <div
-              class="h-full rounded-full bg-gradient-to-r from-white via-brand-pink to-brand-lime transition-all duration-150"
-              :style="{ width: `${Math.max(6, karaokeProgress)}%` }"
-            />
-            <span
-              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-brand-lime shadow-[0_0_12px_#A9FE00] border-2 border-white transition-all duration-150"
-              :style="{ left: `${Math.max(6, karaokeProgress)}%` }"
-            />
+
+          <div class="space-y-1.5">
+            <p
+              v-for="(line, idx) in karaokeLines"
+              :key="line"
+              class="karaoke-line text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.14] tracking-tight"
+              :style="lineGradient(idx)"
+            >
+              {{ line }}
+            </p>
           </div>
         </div>
 
-        <div class="space-y-2 text-center max-w-5xl mx-auto">
-          <p
-            v-for="(line, idx) in karaokeLines"
-            :key="line"
-            class="karaoke-line text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.12] tracking-tight"
-            :style="lineGradient(idx)"
-          >
-            {{ line }}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <!-- Colonne Droite : 3 Cartes Bento blanches -->
+        <div class="lg:col-span-5 space-y-3.5">
           <RouterLink
             v-for="card in manifestoCards"
             :key="card.num"
             :to="card.to"
-            class="group rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 p-5 hover:bg-white/[0.12] hover:border-white/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-3"
+            class="group block rounded-2xl bg-white p-5 border-2 border-brand-lavender/40 shadow-card hover:border-brand-pink hover:translate-x-1.5 transition-all duration-300"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border" :class="card.tone">
-                {{ card.num }} • {{ card.tag }}
+            <div class="flex items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider" :class="card.badgeClass">
+                  {{ card.num }} • {{ card.tag }}
+                </span>
+                <h3 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors">
+                  {{ card.title }}
+                </h3>
+                <p class="text-xs text-slate-600 leading-relaxed">{{ card.desc }}</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-brand-soft text-brand-navy group-hover:bg-brand-pink group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <ArrowRight class="w-4 h-4" />
               </span>
-              <ArrowRight class="w-4 h-4 text-white/60 group-hover:text-brand-lime group-hover:translate-x-1 transition-all" />
-            </div>
-            <div>
-              <h3 class="text-lg font-extrabold text-white">{{ card.title }}</h3>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ card.desc }}</p>
             </div>
           </RouterLink>
         </div>
