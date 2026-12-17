@@ -10,7 +10,7 @@ import HomeSpotlight from '../components/HomeSpotlight.vue'
 import HomeTeamSupport from '../components/HomeTeamSupport.vue'
 import HomeJobsMarquee from '../components/HomeJobsMarquee.vue'
 import { trackEvent } from '../utils/tracker'
-import { useRevealOnScroll, useCountUp, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
+import { useRevealOnScroll, useKaraokeScroll, useScrollSticker } from '../composables/useScrollEffects'
 import { useHeroParallax, useTilt3D } from '../composables/useParallaxMotion'
 import { siteConfig } from '../data/siteConfig'
 import { candidatePillars, reassuranceVisuals } from '../data/jobs'
@@ -25,7 +25,6 @@ const canLoadVideo = ref(false)
 const videoPlaying = ref(false)
 
 useRevealOnScroll(pageRef)
-useCountUp(pageRef)
 const karaokeProgress = useKaraokeScroll(karaokeRef)
 const scrollOffset = useScrollSticker()
 const { orbPinkStyle, orbLimeStyle, mediaFloatStyle, badgeFloatStyle } = useHeroParallax(heroRef)
@@ -41,6 +40,24 @@ const jobs = ref([])
 const jobsTotal = ref(0)
 const loadingJobs = ref(true)
 const homeArticles = ref([])
+const domainsCount = ref(0)
+
+const coveredDepartmentsCount = computed(() => {
+  const set = new Set()
+  for (const rec of recruiters.value) {
+    for (const raw of rec.departments || []) {
+      const code = String(raw || '').trim()
+      if (!code) continue
+      if (code === '20') {
+        set.add('2A')
+        set.add('2B')
+      } else {
+        set.add(code)
+      }
+    }
+  }
+  return set.size
+})
 
 function shuffleList(list) {
   const arr = [...list]
@@ -101,6 +118,16 @@ async function loadArticles() {
   }
 }
 
+async function loadTaxonomies() {
+  try {
+    const res = await fetch('/api/taxonomies')
+    const data = await res.json()
+    if (res.ok && data.ok) domainsCount.value = (data.domains || []).length
+  } catch {
+    domainsCount.value = 0
+  }
+}
+
 onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
@@ -108,6 +135,7 @@ onMounted(() => {
   loadRecruiters()
   loadJobs()
   loadArticles()
+  loadTaxonomies()
 })
 
 function toggleHeroVideo() {
@@ -347,19 +375,19 @@ function slideTeam(dir) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="slash-reveal" data-delay="0">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-lime leading-none">
-              +<span class="slash-counter" data-target="25">0</span>
+              <span>{{ loadingRecruiters && !coveredDepartmentsCount ? '…' : coveredDepartmentsCount }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Départements couverts par nos managers de carrières</p>
           </div>
           <div class="slash-reveal" data-delay="120">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
-              +<span>{{ jobsTotal || 50 }}</span>
+              <span>{{ loadingJobs && !jobsTotal ? '…' : (jobsTotal || jobs.length) }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi actualisées en direct partout en France</p>
           </div>
           <div class="slash-reveal" data-delay="240">
             <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
-              +<span class="slash-counter" data-target="7">0</span>
+              <span>{{ domainsCount || '…' }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Grands secteurs d'expertise du BTP au Tertiaire</p>
           </div>
