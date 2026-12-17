@@ -3,6 +3,7 @@ import { ref, computed, watch, onUnmounted } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { ArrowLeft, Calendar, ChevronRight, MessageSquare, Sparkles, Tag } from 'lucide-vue-next'
 import HighlightWord from '../components/HighlightWord.vue'
+import { parseArticleBlocks, renderInlineMarkdown } from '../utils/markdown'
 
 const route = useRoute()
 
@@ -11,41 +12,7 @@ const relatedArticles = ref([])
 const loading = ref(true)
 const error = ref('')
 
-const contentBlocks = computed(() => {
-  const raw = article.value?.content || ''
-  const lines = raw.split(/\r?\n/)
-  const blocks = []
-  let listItems = []
-
-  const flushList = () => {
-    if (listItems.length) {
-      blocks.push({ type: 'list', items: [...listItems] })
-      listItems = []
-    }
-  }
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim()
-    if (!line) continue
-
-    if (/^[-•✔]\s+/.test(line)) {
-      listItems.push(line.replace(/^[-•✔]\s+/, ''))
-      continue
-    }
-
-    flushList()
-
-    if (/^###+\s+/.test(line)) {
-      blocks.push({ type: 'h3', text: line.replace(/^###+\s+/, '') })
-    } else if (/^##\s+/.test(line)) {
-      blocks.push({ type: 'h2', text: line.replace(/^##\s+/, '') })
-    } else {
-      blocks.push({ type: 'p', text: line })
-    }
-  }
-  flushList()
-  return blocks
-})
+const contentBlocks = computed(() => parseArticleBlocks(article.value?.content))
 
 const categories = computed(() => {
   const cats = article.value?.categories
@@ -281,15 +248,18 @@ onUnmounted(() => {
                     <h2
                       v-if="block.type === 'h2'"
                       class="text-2xl sm:text-3xl font-extrabold text-brand-navy pt-5 leading-snug"
-                    >
-                      {{ block.text }}
-                    </h2>
+                      v-html="renderInlineMarkdown(block.text)"
+                    />
                     <h3
                       v-else-if="block.type === 'h3'"
                       class="text-lg sm:text-xl font-extrabold text-brand-royal pt-3 leading-snug"
-                    >
-                      {{ block.text }}
-                    </h3>
+                      v-html="renderInlineMarkdown(block.text)"
+                    />
+                    <blockquote
+                      v-else-if="block.type === 'quote'"
+                      class="border-l-4 border-brand-pink pl-4 sm:pl-5 py-2 my-3 italic text-slate-700 bg-brand-cream/70 rounded-r-2xl text-base sm:text-lg leading-relaxed"
+                      v-html="renderInlineMarkdown(block.text)"
+                    />
                     <ul v-else-if="block.type === 'list'" class="space-y-2.5 pl-1 py-1">
                       <li
                         v-for="(item, liIdx) in block.items"
@@ -297,12 +267,14 @@ onUnmounted(() => {
                         class="flex items-start gap-3 text-brand-ink text-base sm:text-lg leading-relaxed"
                       >
                         <span class="w-2 h-2 rounded-full bg-brand-pink mt-2.5 shrink-0" />
-                        <span>{{ item }}</span>
+                        <span v-html="renderInlineMarkdown(item)" />
                       </li>
                     </ul>
-                    <p v-else class="text-brand-ink text-base sm:text-lg leading-relaxed">
-                      {{ block.text }}
-                    </p>
+                    <p
+                      v-else
+                      class="text-brand-ink text-base sm:text-lg leading-relaxed"
+                      v-html="renderInlineMarkdown(block.text)"
+                    />
                   </template>
                 </div>
               </div>

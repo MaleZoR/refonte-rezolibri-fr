@@ -4,6 +4,7 @@ import { Plus, Pencil, Trash2, UploadCloud, X, FileText, Calendar } from 'lucide
 import RzSelect from '../ui/RzSelect.vue'
 import RzCheckbox from '../ui/RzCheckbox.vue'
 import RzConfirmModal from '../ui/RzConfirmModal.vue'
+import MarkdownEditor from './MarkdownEditor.vue'
 
 const articles = ref([])
 const loading = ref(false)
@@ -382,12 +383,7 @@ async function confirmDelete() {
 
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Contenu</label>
-            <textarea
-              v-model="form.content"
-              rows="7"
-              placeholder="Contenu complet de l'article (HTML ou Markdown)..."
-              class="w-full min-h-[48px] p-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
-            />
+            <MarkdownEditor v-model="form.content" />
           </div>
 
           <div class="pt-1">
