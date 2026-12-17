@@ -259,32 +259,8 @@ function slideTeam(dir) {
       class="bg-brand-soft py-16 lg:py-24 border-b border-brand-lavender/40"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Colonne Gauche : Jauge + Karaoké -->
-        <div class="lg:col-span-7 space-y-8">
-          <div class="max-w-sm space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-widest">
-              <span class="transition-colors duration-300" :class="karaokeProgress >= 10 ? 'text-brand-navy' : 'text-brand-navy/35'">
-                Humain
-              </span>
-              <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-brand-pink' : 'text-brand-navy/35'">
-                Local
-              </span>
-              <span class="transition-colors duration-300" :class="karaokeProgress >= 80 ? 'text-brand-royal' : 'text-brand-navy/35'">
-                Collectif
-              </span>
-            </div>
-            <div class="relative h-2.5 rounded-full bg-white border border-brand-lavender/60 shadow-inner">
-              <div
-                class="h-full rounded-full bg-gradient-to-r from-brand-navy via-brand-pink to-brand-lime transition-all duration-150"
-                :style="{ width: `${Math.max(6, karaokeProgress)}%` }"
-              />
-              <span
-                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-lime border-2 border-brand-navy shadow-md transition-all duration-150"
-                :style="{ left: `${Math.max(6, karaokeProgress)}%` }"
-              />
-            </div>
-          </div>
-
+        <!-- Colonne Gauche : Karaoké -->
+        <div class="lg:col-span-7">
           <div class="space-y-1.5">
             <p
               v-for="(line, idx) in karaokeLines"
