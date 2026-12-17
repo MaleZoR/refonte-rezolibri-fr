@@ -608,7 +608,7 @@ function slideTeam(dir) {
                 <MapPin class="w-3.5 h-3.5 text-brand-pink" />
                 {{ job.location }}
               </p>
-              <p v-if="job.salaryLabel" class="text-[11px] font-bold text-brand-purple mt-1">
+              <p v-if="job.salaryLabel" class="text-[11px] font-bold text-brand-royal mt-1">
                 {{ job.salaryLabel }}
               </p>
               <p v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="text-[11px] font-bold text-brand-royal mt-1">

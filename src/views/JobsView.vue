@@ -1,7 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Search, MapPin, Briefcase, Banknote, Calendar, ArrowRight, RotateCcw, Sparkles } from 'lucide-vue-next'
+import { Search, MapPin, Briefcase, Banknote, Calendar, ArrowRight, RotateCcw } from 'lucide-vue-next'
+import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
 
 const route = useRoute()
@@ -81,39 +82,36 @@ onMounted(fetchJobs)
 </script>
 
 <template>
-  <div class="bg-brand-cream min-h-screen pb-24">
-    <section class="relative bg-brand-deep text-white pt-32 pb-20 overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,77,191,0.22),transparent_55%)] pointer-events-none" />
-      <div class="container-rezolibri relative z-10">
-        <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-lime text-xs font-bold uppercase tracking-wider mb-5">
-            <Sparkles class="w-3.5 h-3.5" /> Opportunités en cours
-          </span>
-          <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-4">
-            Toutes nos <span class="text-brand-pink italic font-normal">opportunités</span> d'emploi
-          </h1>
-          <p class="text-white/80 text-lg leading-relaxed">
-            CDI, CDD et missions d'intérim suivis par un Manager de carrières local Rézolibri, partout en France.
-          </p>
-        </div>
+  <div>
+    <section class="bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime mb-4">
+          Opportunités en cours
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold max-w-3xl leading-tight">
+          Toutes nos <HighlightWord variant="stabilo" tone="pink">opportunités</HighlightWord> d'emploi
+        </h1>
+        <p class="mt-4 text-slate-100/90 max-w-2xl text-base sm:text-lg">
+          CDI, CDD et missions d'intérim suivis par un Manager de carrières local Rézolibri, partout en France.
+        </p>
 
-        <div class="mt-10 bg-white rounded-card p-3 md:p-4 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-3 text-brand-ink">
-          <div class="md:col-span-5 relative flex items-center">
-            <Search class="w-4 h-4 text-brand-purple absolute left-4 pointer-events-none" />
+        <div class="mt-8 bg-white rounded-2xl p-4 shadow-xl text-slate-900 grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Métier, mot-clé (ex: Boucher, Soudeur...)"
-              class="w-full pl-11 pr-4 py-3 rounded-xl bg-brand-cream/70 border border-brand-lavender/40 text-sm font-medium focus:outline-none focus:border-brand-pink"
+              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
             />
           </div>
-          <div class="md:col-span-4 relative flex items-center">
-            <MapPin class="w-4 h-4 text-brand-pink absolute left-4 pointer-events-none" />
+          <div class="md:col-span-4 relative">
+            <MapPin class="w-4 h-4 text-brand-pink absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               v-model="locationQuery"
               type="text"
               placeholder="Ville ou code postal (ex: Nantes, 44...)"
-              class="w-full pl-11 pr-4 py-3 rounded-xl bg-brand-cream/70 border border-brand-lavender/40 text-sm font-medium focus:outline-none focus:border-brand-pink"
+              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
             />
           </div>
           <div class="md:col-span-3">
@@ -128,91 +126,93 @@ onMounted(fetchJobs)
       </div>
     </section>
 
-    <section class="container-rezolibri mt-12">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <p class="text-sm font-semibold text-brand-deep">
-          <span v-if="!loading">{{ filteredJobs.length }} offre(s) disponible(s)</span>
-          <span v-else>Chargement des offres en cours...</span>
-        </p>
-        <div class="flex items-center gap-3">
-          <button
-            v-if="searchQuery || locationQuery || contractFilter"
-            type="button"
-            class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white border border-brand-lavender/50 text-brand-deep hover:border-brand-pink cursor-pointer"
-            @click="resetFilters"
-          >
-            <RotateCcw class="w-3.5 h-3.5" /> Réinitialiser
-          </button>
+    <section class="py-12 lg:py-16 bg-brand-cream min-h-[50vh]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <p class="text-sm font-extrabold text-brand-royal">
+            <span v-if="!loading">{{ filteredJobs.length }} offre(s) disponible(s)</span>
+            <span v-else>Chargement des offres en cours...</span>
+          </p>
+          <div class="flex items-center gap-3">
+            <button
+              v-if="searchQuery || locationQuery || contractFilter"
+              type="button"
+              class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white border border-brand-lavender/50 text-brand-navy hover:border-brand-pink cursor-pointer"
+              @click="resetFilters"
+            >
+              <RotateCcw class="w-3.5 h-3.5" /> Réinitialiser
+            </button>
+            <RouterLink
+              to="/envoyer-mon-cv"
+              class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-pink hover:text-white transition-colors"
+            >
+              Candidature spontanée <ArrowRight class="w-3.5 h-3.5" />
+            </RouterLink>
+          </div>
+        </div>
+
+        <div v-if="loading" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div v-for="n in 6" :key="n" class="slash-card p-6 animate-pulse h-64 bg-white" />
+        </div>
+
+        <div v-else-if="error" class="slash-card p-10 text-center bg-white">
+          <p class="text-brand-navy font-extrabold text-lg mb-2">Connexion aux offres momentanément perturbée</p>
+          <p class="text-slate-600 text-sm mb-6">{{ error }}</p>
+          <button type="button" class="btn-primary cursor-pointer" @click="fetchJobs">Réessayer</button>
+        </div>
+
+        <div v-else-if="filteredJobs.length === 0" class="slash-card p-10 sm:p-12 text-center bg-white">
+          <p class="text-2xl font-extrabold text-brand-navy mb-3">Aucune offre ne correspond à ces critères</p>
+          <p class="text-slate-600 max-w-lg mx-auto mb-6 text-sm sm:text-base">
+            Élargissez votre recherche ou déposez votre CV directement pour qu'un Manager de carrières local vous contacte dès qu'un poste s'ouvre.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" class="btn-secondary cursor-pointer" @click="resetFilters">Voir toutes les offres</button>
+            <RouterLink to="/envoyer-mon-cv" class="btn-primary">Déposer mon CV</RouterLink>
+          </div>
+        </div>
+
+        <div v-else class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <RouterLink
-            to="/envoyer-mon-cv"
-            class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-brand-lavender/35 text-brand-deep hover:bg-brand-pink hover:text-white transition-colors"
+            v-for="job in filteredJobs"
+            :key="job.id"
+            :to="`/offres/${job.slug}`"
+            class="slash-card p-6 flex flex-col justify-between group bg-white"
           >
-            Candidature spontanée <ArrowRight class="w-3.5 h-3.5" />
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand-navy text-xs font-extrabold">
+                  <Briefcase class="w-3.5 h-3.5 text-brand-royal" /> {{ job.contract }}
+                </span>
+                <span v-if="job.publishedAt" class="inline-flex items-center gap-1 text-xs text-slate-500">
+                  <Calendar class="w-3.5 h-3.5" /> {{ formatDate(job.publishedAt) }}
+                </span>
+              </div>
+
+              <h2 class="text-xl font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors mb-2">
+                {{ job.title }}
+              </h2>
+
+              <div class="flex flex-wrap gap-2 text-xs font-semibold mb-4">
+                <span v-if="job.location" class="inline-flex items-center gap-1 text-slate-600">
+                  <MapPin class="w-3.5 h-3.5 text-brand-pink" /> {{ job.location }}
+                </span>
+                <span v-if="job.salaryLabel" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-limeSoft border border-brand-lime/60 text-brand-ink font-bold">
+                  <Banknote class="w-3.5 h-3.5" /> {{ job.salaryLabel }}
+                </span>
+              </div>
+
+              <p v-if="job.excerpt" class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                {{ job.excerpt }}...
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-brand-soft flex items-center justify-between text-sm font-extrabold text-brand-royal group-hover:text-brand-pink">
+              <span>Consulter l'offre</span>
+              <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            </div>
           </RouterLink>
         </div>
-      </div>
-
-      <div v-if="loading" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div v-for="n in 6" :key="n" class="bg-white rounded-card p-6 border border-brand-lavender/30 animate-pulse h-64" />
-      </div>
-
-      <div v-else-if="error" class="bg-white rounded-card p-10 text-center border border-brand-pink/30">
-        <p class="text-brand-deep font-bold text-lg mb-2">Connexion aux offres momentanément perturbée</p>
-        <p class="text-brand-muted text-sm mb-6">{{ error }}</p>
-        <button type="button" class="btn-primary cursor-pointer" @click="fetchJobs">Réessayer</button>
-      </div>
-
-      <div v-else-if="filteredJobs.length === 0" class="bg-white rounded-card p-12 text-center border border-brand-lavender/40">
-        <p class="font-display text-2xl font-bold text-brand-deep mb-3">Aucune offre ne correspond à ces critères</p>
-        <p class="text-brand-muted max-w-lg mx-auto mb-6">
-          Élargissez votre recherche ou déposez votre CV directement pour qu'un Manager de carrières local vous contacte dès qu'un poste s'ouvre.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <button type="button" class="btn-secondary cursor-pointer" @click="resetFilters">Voir toutes les offres</button>
-          <RouterLink to="/envoyer-mon-cv" class="btn-primary">Déposer mon CV</RouterLink>
-        </div>
-      </div>
-
-      <div v-else class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <RouterLink
-          v-for="job in filteredJobs"
-          :key="job.id"
-          :to="`/offres/${job.slug}`"
-          class="group bg-white rounded-card p-6 border border-brand-lavender/40 hover:border-brand-pink hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lavender/40 text-brand-deep text-xs font-bold">
-                <Briefcase class="w-3.5 h-3.5 text-brand-purple" /> {{ job.contract }}
-              </span>
-              <span v-if="job.publishedAt" class="inline-flex items-center gap-1 text-xs text-brand-muted">
-                <Calendar class="w-3.5 h-3.5" /> {{ formatDate(job.publishedAt) }}
-              </span>
-            </div>
-
-            <h2 class="font-display text-xl font-bold text-brand-deep group-hover:text-brand-pink transition-colors mb-2">
-              {{ job.title }}
-            </h2>
-
-            <div class="flex flex-wrap gap-2 text-xs font-semibold mb-4">
-              <span v-if="job.location" class="inline-flex items-center gap-1 text-brand-muted">
-                <MapPin class="w-3.5 h-3.5 text-brand-pink" /> {{ job.location }}
-              </span>
-              <span v-if="job.salaryLabel" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-lime/40 text-brand-deep font-bold">
-                <Banknote class="w-3.5 h-3.5" /> {{ job.salaryLabel }}
-              </span>
-            </div>
-
-            <p v-if="job.excerpt" class="text-sm text-brand-muted line-clamp-3 leading-relaxed">
-              {{ job.excerpt }}...
-            </p>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-brand-lavender/30 flex items-center justify-between text-sm font-bold text-brand-purple group-hover:text-brand-pink">
-            <span>Consulter l'offre</span>
-            <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-          </div>
-        </RouterLink>
       </div>
     </section>
   </div>
