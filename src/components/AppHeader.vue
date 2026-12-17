@@ -207,8 +207,8 @@ const burgerStyle = computed(() => {
             v-for="item in siteConfig.navigation"
             :key="item.to"
             :to="item.to"
-            class="relative z-10 whitespace-nowrap px-3.5 py-2 rounded-full text-xs xl:text-sm font-bold uppercase tracking-wide opacity-90 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-200"
-            active-class="!opacity-100 text-brand-pink after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:-bottom-0.5 after:h-[2.5px] after:rounded-full after:bg-brand-pink"
+            class="relative z-10 inline-flex items-center justify-center leading-none whitespace-nowrap px-3.5 py-2.5 rounded-full text-xs xl:text-sm font-bold uppercase tracking-wide opacity-90 hover:opacity-100 transition-opacity duration-200"
+            active-class="!opacity-100 text-brand-pink after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:bottom-0.5 after:h-[2.5px] after:rounded-full after:bg-brand-pink"
             @mouseenter="onItemEnter"
           >
             {{ item.label }}
