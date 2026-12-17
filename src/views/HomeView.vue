@@ -28,20 +28,43 @@ const jobFilterText = ref('')
 const jobFilterContract = ref('')
 
 const recruiters = ref([])
+const homeRecruiters = ref([])
 const loadingRecruiters = ref(true)
 const jobs = ref([])
 const jobsTotal = ref(0)
 const loadingJobs = ref(true)
 const homeArticles = ref([])
 
+function shuffleList(list) {
+  const arr = [...list]
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
 async function loadRecruiters() {
   loadingRecruiters.value = true
   try {
-    const res = await fetch('/api/recruiters')
-    const data = await res.json()
-    if (res.ok && data.ok) recruiters.value = data.recruiters || []
+    const [recRes, geoRes] = await Promise.all([
+      fetch('/api/recruiters'),
+      fetch('/api/geo').catch(() => null),
+    ])
+    const data = await recRes.json()
+    if (recRes.ok && data.ok) recruiters.value = data.recruiters || []
+
+    let dept = ''
+    if (geoRes && geoRes.ok) {
+      const geo = await geoRes.json()
+      if (geo.ok && geo.department) dept = geo.department
+    }
+    const locals = dept ? recruiters.value.filter((r) => (r.departments || []).includes(dept)) : []
+    const rest = dept ? recruiters.value.filter((r) => !(r.departments || []).includes(dept)) : recruiters.value
+    homeRecruiters.value = [...shuffleList(locals), ...shuffleList(rest)].slice(0, 8)
   } catch {
     recruiters.value = []
+    homeRecruiters.value = []
   } finally {
     loadingRecruiters.value = false
   }
@@ -122,6 +145,14 @@ const recruiterByAgency = computed(() => {
     if (r.clicnworkAgencyUid) map[r.clicnworkAgencyUid] = r
   }
   return map
+})
+
+const jobsCountByAgency = computed(() => {
+  const counts = {}
+  for (const j of jobs.value) {
+    if (j.agencyUid) counts[j.agencyUid] = (counts[j.agencyUid] || 0) + 1
+  }
+  return counts
 })
 
 const contractOptions = [
@@ -358,60 +389,92 @@ function slideTeam(dir) {
               <ChevronRight class="w-5 h-5" />
             </button>
             <RouterLink to="/recruteurs" class="btn-secondary ml-2">
-              Tous les recruteurs
+              Carte &amp; tous les managers
             </RouterLink>
           </div>
         </div>
 
         <div
           v-if="loadingRecruiters"
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"
+          class="flex gap-5 overflow-hidden"
         >
-          <div v-for="n in 5" :key="n" class="h-56 rounded-3xl bg-slate-100 animate-pulse" />
+          <div v-for="n in 5" :key="n" class="shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl bg-slate-100 animate-pulse" />
         </div>
 
         <div
           v-else
           ref="teamTrackRef"
-          class="flex lg:grid lg:grid-cols-5 gap-5 overflow-x-auto lg:overflow-visible pb-4 snap-x snap-mandatory scroll-smooth"
+          class="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
         >
-          <article
-            v-for="(rec, idx) in recruiters"
+          <RouterLink
+            v-for="rec in homeRecruiters"
             :key="rec.id"
-            class="min-w-[260px] lg:min-w-0 snap-start slash-card p-5 flex flex-col justify-between lg:odd:mt-0 lg:even:mt-10"
+            :to="`/recruteurs/${rec.id}`"
+            class="group relative shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl overflow-hidden snap-start shadow-card hover:shadow-2xl transition-all duration-300 bg-brand-navy block"
           >
-            <div>
-              <div class="flex items-center gap-3 mb-4">
-                <img
-                  v-if="rec.photo"
-                  :src="rec.photo"
-                  :alt="rec.name"
-                  class="w-14 h-14 rounded-2xl object-cover bg-brand-soft border-2 border-brand-lavender/50 shrink-0"
-                  loading="lazy"
-                />
-                <div
-                  v-else
-                  class="w-14 h-14 rounded-2xl bg-brand-navy text-white font-extrabold flex items-center justify-center shrink-0"
-                >
-                  {{ rec.initials }}
-                </div>
-                <div>
-                  <h3 class="font-extrabold text-brand-navy leading-snug">{{ rec.name }}</h3>
-                  <p class="text-xs font-semibold text-brand-pink">{{ rec.zone }}</p>
-                </div>
-              </div>
-              <p class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Prédilection</p>
-              <p class="text-sm font-semibold text-slate-800 mb-3">{{ rec.predilection }}</p>
-              <p class="text-xs italic text-slate-600 leading-relaxed">"{{ rec.motto }}"</p>
-            </div>
-            <RouterLink
-              :to="`/recruteurs/${rec.id}`"
-              class="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-royal hover:text-brand-pink"
+            <img
+              v-if="rec.photo"
+              :src="rec.photo"
+              :alt="rec.name"
+              class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div
+              v-else
+              class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-royal to-brand-pink text-white text-5xl font-extrabold"
             >
-              <span>Consulter sa fiche</span>
-              <ArrowRight class="w-3.5 h-3.5" />
-            </RouterLink>
-          </article>
+              {{ rec.initials }}
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/45 to-brand-navy/10" />
+
+            <div class="absolute top-4 left-4 right-4 flex items-start justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-navy/65 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold truncate max-w-[175px]">
+                {{ rec.zone }}
+              </span>
+              <span
+                v-if="rec.clicnworkAgencyUid && jobsCountByAgency[rec.clicnworkAgencyUid]"
+                class="px-2.5 py-1 rounded-full bg-brand-lime text-brand-ink text-[11px] font-extrabold shrink-0"
+              >
+                {{ jobsCountByAgency[rec.clicnworkAgencyUid] }} offre(s)
+              </span>
+            </div>
+
+            <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-lime mb-1 truncate">
+                {{ rec.predilection }}
+              </p>
+              <h3 class="text-2xl font-extrabold leading-tight mb-1.5">{{ rec.name }}</h3>
+              <p class="text-xs italic text-slate-200/90 line-clamp-2 mb-4">"{{ rec.motto }}"</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white group-hover:text-brand-lime transition-colors">
+                <span>Découvrir sa fiche</span>
+                <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </RouterLink>
+
+          <RouterLink
+            to="/espace-recruteurs"
+            class="group relative shrink-0 w-[270px] sm:w-[290px] h-[390px] rounded-3xl overflow-hidden snap-start shadow-card hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-brand-navy via-brand-royal to-brand-pink p-6 flex flex-col justify-between text-white"
+          >
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-[11px] font-extrabold uppercase tracking-wider">
+                Territoires ouverts
+              </span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-extrabold leading-tight mb-3">
+                Et si c'était vous sur votre département ?
+              </h3>
+              <p class="text-sm text-white/85 leading-relaxed">
+                Rejoignez le réseau Rézolibri en tant que Manager de carrières indépendant, avec 0 commission prélevée sur vos filleuls.
+              </p>
+            </div>
+            <span class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-brand-lime text-brand-ink font-extrabold text-sm group-hover:bg-brand-limeHover transition-colors">
+              <span>Devenir Manager</span>
+              <ArrowRight class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            </span>
+          </RouterLink>
         </div>
       </div>
     </section>
