@@ -1,5 +1,14 @@
 import { json, requireAdmin } from '../_lib/auth'
 
+function slugifyCode(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
 function parseTaxonomy(row) {
   return {
     id: row.id,
@@ -27,13 +36,17 @@ export async function onRequestPost(context) {
 
   const body = await context.request.json().catch(() => null)
   const type = String(body?.type || '').trim()
-  const code = String(body?.code || '').trim()
   const label = String(body?.label || '').trim()
-  if (!type || !code || !label) {
+  let code = String(body?.code || '').trim()
+  if (type === 'domain' && !code) {
+    code = slugifyCode(label)
+  }
+  if (!type || !label || !code) {
     return json({ ok: false, error: 'Type, code et label sont obligatoires.' }, 400)
   }
 
-  const id = String(body.id || crypto.randomUUID())
+  const defaultId = type === 'domain' ? `dom-${code || crypto.randomUUID().slice(0, 8)}` : `dept-${code}`
+  const id = String(body.id || defaultId)
   await context.env.DB.prepare(
     `INSERT INTO taxonomies (id, type, code, label, sort_order, active)
      VALUES (?, ?, ?, ?, ?, ?)`
@@ -57,8 +70,11 @@ export async function onRequestPut(context) {
 
   const body = await context.request.json().catch(() => null)
   const type = String(body?.type || '').trim()
-  const code = String(body?.code || '').trim()
   const label = String(body?.label || '').trim()
+  let code = String(body?.code || '').trim()
+  if (type === 'domain' && !code) {
+    code = slugifyCode(label)
+  }
   if (!body?.id || !type || !code || !label) {
     return json({ ok: false, error: 'ID, type, code et label sont obligatoires.' }, 400)
   }
