@@ -1,13 +1,17 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { MapPin, Briefcase, Banknote, Calendar, CheckCircle2, Phone, ArrowLeft, ArrowRight, ShieldCheck, Car, Award, UploadCloud } from 'lucide-vue-next'
+import { useRoute, useRouter } from 'vue-router'
+import { MapPin, Briefcase, Banknote, Calendar, CheckCircle2, Phone, ArrowLeft, ArrowRight, ShieldCheck, Car, Award, UploadCloud, Sparkles } from 'lucide-vue-next'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
 
 const route = useRoute()
+const router = useRouter()
 
 const offer = ref(null)
 const recruiter = ref(null)
+const expired = ref(false)
+const expiredLabel = ref('')
+const similarOffers = ref([])
 const loading = ref(true)
 const error = ref('')
 
@@ -28,51 +32,101 @@ const submitSuccess = ref('')
 const submitError = ref('')
 
 let jsonLdEl = null
+let robotsMetaEl = null
 
-function updateSeo(o) {
+function clearSeoInjections() {
+  if (jsonLdEl) {
+    jsonLdEl.remove()
+    jsonLdEl = null
+  }
+  if (robotsMetaEl) {
+    robotsMetaEl.remove()
+    robotsMetaEl = null
+  }
+}
+
+function buildBaseSalary(o) {
+  const rate = o.contractRate || (o.monthlyRateMin ? 'MONTH' : o.yearlyRateMin ? 'YEAR' : 'HOUR')
+  const map = {
+    HOUR: [o.hourlyRateMin, o.hourlyRateMax, 'HOUR'],
+    MONTH: [o.monthlyRateMin, o.monthlyRateMax, 'MONTH'],
+    YEAR: [o.yearlyRateMin, o.yearlyRateMax, 'YEAR'],
+  }
+  const [minC, maxC, unitText] = map[rate] || map.HOUR
+  const minVal = minC ? Number(minC) / 100 : null
+  const maxVal = maxC ? Number(maxC) / 100 : null
+  if (!minVal && !maxVal) return undefined
+  const value = { '@type': 'QuantitativeValue', unitText }
+  if (minVal && maxVal && minVal !== maxVal) {
+    value.minValue = minVal
+    value.maxValue = maxVal
+  } else {
+    value.value = minVal || maxVal
+  }
+  return { '@type': 'MonetaryAmount', currency: 'EUR', value }
+}
+
+function computeValidThrough(o) {
+  if (o.endDate) return String(o.endDate).slice(0, 10)
+  const base = o.publishedAt ? new Date(o.publishedAt) : new Date()
+  if (Number.isNaN(base.getTime())) return undefined
+  base.setDate(base.getDate() + 60)
+  return base.toISOString().slice(0, 10)
+}
+
+function updateSeoActive(o) {
+  clearSeoInjections()
   if (!o) return
   const place = o.city || o.location || 'France'
   document.title = `${o.title} - ${place} | Rézolibri`
   const empMap = { CDI: 'FULL_TIME', CDD: 'TEMPORARY', Interim: 'TEMPORARY', Intérim: 'TEMPORARY' }
-  const payload = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'JobPosting',
-      title: o.title,
-      description: o.descriptionParagraphs?.join('\n') || o.excerpt || o.title,
-      datePosted: o.publishedAt ? o.publishedAt.slice(0, 10) : undefined,
-      employmentType: empMap[o.contract] || 'OTHER',
-      hiringOrganization: {
-        '@type': 'Organization',
-        name: 'Rézolibri',
-        sameAs: 'https://www.rezolibri.fr',
-      },
-      jobLocation: {
-        '@type': 'Place',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: o.city || undefined,
-          postalCode: o.zipCode || undefined,
-          addressCountry: 'FR',
-        },
+  const jobPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: o.title,
+    identifier: { '@type': 'PropertyValue', name: 'Rézolibri', value: o.id },
+    description: o.descriptionParagraphs?.join('\n') || o.excerpt || o.title,
+    datePosted: o.publishedAt ? o.publishedAt.slice(0, 10) : undefined,
+    validThrough: computeValidThrough(o),
+    employmentType: empMap[o.contract] || 'OTHER',
+    baseSalary: buildBaseSalary(o),
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: 'Rézolibri',
+      sameAs: 'https://www.rezolibri.fr',
+    },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: o.city || undefined,
+        postalCode: o.zipCode || undefined,
+        addressCountry: 'FR',
       },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${window.location.origin}/` },
-        { '@type': 'ListItem', position: 2, name: "Offres d'emploi", item: `${window.location.origin}/offres` },
-        { '@type': 'ListItem', position: 3, name: o.title, item: window.location.href },
-      ],
-    },
-  ]
-
-  if (jsonLdEl) jsonLdEl.remove()
+  }
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${window.location.origin}/` },
+      { '@type': 'ListItem', position: 2, name: "Offres d'emploi", item: `${window.location.origin}/offres` },
+      { '@type': 'ListItem', position: 3, name: o.title, item: window.location.href },
+    ],
+  }
   jsonLdEl = document.createElement('script')
   jsonLdEl.type = 'application/ld+json'
-  jsonLdEl.textContent = JSON.stringify(payload)
+  jsonLdEl.textContent = JSON.stringify([jobPosting, breadcrumb])
   document.head.appendChild(jsonLdEl)
+}
+
+function updateSeoExpired() {
+  clearSeoInjections()
+  document.title = 'Offre pourvue - Offres similaires | Rézolibri'
+  robotsMetaEl = document.createElement('meta')
+  robotsMetaEl.name = 'robots'
+  robotsMetaEl.content = 'noindex, follow'
+  document.head.appendChild(robotsMetaEl)
 }
 
 async function fetchOffer(slug) {
@@ -80,13 +134,26 @@ async function fetchOffer(slug) {
   error.value = ''
   offer.value = null
   recruiter.value = null
+  expired.value = false
+  expiredLabel.value = ''
+  similarOffers.value = []
   try {
     const res = await fetch(`/api/jobs/${encodeURIComponent(slug)}`)
     const data = await res.json()
+    if (data.expired) {
+      expired.value = true
+      expiredLabel.value = data.expiredLabel || ''
+      similarOffers.value = data.similarOffers || []
+      updateSeoExpired()
+      return
+    }
     if (!res.ok || !data.ok) throw new Error(data.error || 'Offre introuvable.')
     offer.value = data.offer
     recruiter.value = data.recruiter || null
-    updateSeo(data.offer)
+    if (data.offer?.slug && route.params.slug !== data.offer.slug) {
+      router.replace(`/offres/${data.offer.slug}`)
+    }
+    updateSeoActive(data.offer)
   } catch (e) {
     error.value = e.message || 'Erreur lors du chargement de l’offre.'
   } finally {
@@ -184,7 +251,7 @@ async function submitApplication() {
 
 onMounted(() => fetchOffer(route.params.slug))
 watch(() => route.params.slug, (s) => { if (s) fetchOffer(s) })
-onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
+onBeforeUnmount(clearSeoInjections)
 </script>
 
 <template>
@@ -196,6 +263,18 @@ onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
         </RouterLink>
 
         <div v-if="loading" class="h-28 animate-pulse bg-white/10 rounded-2xl" />
+
+        <div v-else-if="expired">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider mb-4">
+            <Sparkles class="w-3.5 h-3.5" /> Offre pourvue
+          </span>
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">
+            Bonne nouvelle, ce poste <span v-if="expiredLabel">({{ expiredLabel }})</span> vient d'être pourvu !
+          </h1>
+          <p class="mt-3 text-slate-200 max-w-2xl text-base sm:text-lg">
+            Pas d'inquiétude, nos Managers de carrières recrutent en continu sur des postes proches. Découvrez les opportunités disponibles ou déposez votre CV.
+          </p>
+        </div>
 
         <div v-else-if="offer">
           <div class="flex flex-wrap items-center gap-3 mb-4">
@@ -218,7 +297,55 @@ onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
     </section>
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-      <div v-if="error" class="slash-card p-10 text-center bg-white">
+      <div v-if="expired" class="space-y-10">
+        <div v-if="similarOffers.length">
+          <h2 class="text-2xl font-extrabold text-brand-navy mb-6">Offres similaires actuellement ouvertes</h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <RouterLink
+              v-for="item in similarOffers"
+              :key="item.id"
+              :to="`/offres/${item.slug}`"
+              class="slash-card p-6 flex flex-col justify-between group bg-white"
+            >
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand-navy text-xs font-extrabold mb-3">
+                  <Briefcase class="w-3.5 h-3.5 text-brand-royal" /> {{ item.contract }}
+                </span>
+                <h3 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors mb-2">{{ item.title }}</h3>
+                <p v-if="item.location" class="text-xs text-slate-600 flex items-center gap-1 mb-2">
+                  <MapPin class="w-3.5 h-3.5 text-brand-pink" /> {{ item.location }}
+                </p>
+                <span v-if="item.salaryLabel" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-limeSoft border border-brand-lime/60 text-brand-ink text-xs font-bold">
+                  <Banknote class="w-3.5 h-3.5" /> {{ item.salaryLabel }}
+                </span>
+              </div>
+              <div class="mt-5 pt-3 border-t border-brand-soft flex items-center justify-between text-xs font-extrabold text-brand-royal group-hover:text-brand-pink">
+                <span>Consulter l'offre</span>
+                <ArrowRight class="w-4 h-4" />
+              </div>
+            </RouterLink>
+          </div>
+        </div>
+
+        <div class="slash-card p-8 md:p-10 bg-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-brand-navy mb-2">Ne passez pas à côté du prochain poste</h2>
+            <p class="text-slate-600 max-w-xl text-sm sm:text-base">
+              Déposez votre CV en 30 secondes pour être contacté en priorité par le Manager de carrières de votre secteur.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <RouterLink :to="expiredLabel ? `/envoyer-mon-cv?poste=${encodeURIComponent(expiredLabel)}` : '/envoyer-mon-cv'" class="btn-primary">
+              Déposer ma candidature spontanée
+            </RouterLink>
+            <RouterLink to="/offres" class="btn-secondary">
+              Voir toutes nos offres
+            </RouterLink>
+          </div>
+        </div>
+      </div>
+
+      <div v-else-if="error" class="slash-card p-10 text-center bg-white">
         <p class="text-2xl font-extrabold text-brand-navy mb-3">Offre indisponible</p>
         <p class="text-slate-600 mb-6">{{ error }}</p>
         <RouterLink to="/offres" class="btn-primary">Voir toutes les offres</RouterLink>
@@ -277,6 +404,22 @@ onBeforeUnmount(() => { if (jsonLdEl) jsonLdEl.remove() })
             <div v-if="offer.additionalParagraphs?.length">
               <h2 class="text-xl font-extrabold text-brand-navy mb-3">Informations complémentaires</h2>
               <p v-for="(p, i) in offer.additionalParagraphs" :key="'a'+i" class="text-slate-700 leading-relaxed mb-2">{{ p }}</p>
+            </div>
+          </div>
+
+          <div class="slash-card p-6 bg-white">
+            <h2 class="text-lg font-extrabold text-brand-navy mb-2">
+              Recrutement {{ offer.title }} à {{ offer.city || offer.location || 'votre secteur' }} avec Rézolibri
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Ce poste en {{ offer.contract }} basé à {{ offer.city || offer.location || 'proximité' }} est suivi directement par
+              <span v-if="recruiter" class="font-bold text-brand-navy">{{ recruiter.name }}</span>
+              <span v-else>un Manager de carrières local Rézolibri</span>.
+              Chaque candidature est étudiée humainement pour vous garantir un accompagnement réactif de la prise de contact jusqu'à votre intégration.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-4 text-xs font-bold text-brand-royal">
+              <RouterLink to="/offres" class="hover:text-brand-pink">Toutes nos offres d'emploi →</RouterLink>
+              <RouterLink to="/recruteurs" class="hover:text-brand-pink">Localiser un Manager de carrières →</RouterLink>
             </div>
           </div>
         </div>

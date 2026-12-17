@@ -1,3 +1,5 @@
+import { buildSeoSlug } from './seoSlug.js'
+
 const ENTITIES = {
   '&nbsp;': ' ',
   '&amp;': '&',
@@ -86,8 +88,9 @@ export function mapOfferSummary(o = {}) {
     isDrivingLicence: Boolean(o.isDrivingLicence),
     isPersonalVehicle: Boolean(o.isPersonalVehicle),
     isMobilityPrime: Boolean(o.isMobilityPrime),
-    slug: o.slug,
-    url: `/offres/${o.slug}`,
+    slug: buildSeoSlug(o),
+    rawSlug: o.slug,
+    url: `/offres/${buildSeoSlug(o)}`,
     excerpt: stripHtml(o.description).slice(0, 150),
   }
 }

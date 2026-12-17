@@ -1,3 +1,5 @@
+import { buildSeoSlug } from './lib/seoSlug.js'
+
 const STATIC_PATHS = [
   '/',
   '/offres',
@@ -23,15 +25,29 @@ export async function onRequestGet(context) {
   const dynamicUrls = []
 
   try {
-    const [recs, arts] = await Promise.all([
+    const [recs, arts, jobsRes] = await Promise.all([
       context.env.DB.prepare('SELECT id, updated_at FROM recruiters WHERE active = 1').all(),
       context.env.DB.prepare('SELECT slug, updated_at FROM articles WHERE published = 1').all(),
+      fetch('https://offres.rezolibri.fr/api/v1/offers?perPage=100&page=1', {
+        headers: { Accept: 'application/json', 'User-Agent': 'Rezolibri-Sitemap/1.0' },
+        cf: { cacheTtl: 300, cacheEverything: true },
+      }).catch(() => null),
     ])
+
     for (const r of recs.results || []) {
       dynamicUrls.push({ loc: `${origin}/recruteurs/${r.id}`, lastmod: (r.updated_at || '').slice(0, 10) })
     }
     for (const a of arts.results || []) {
       dynamicUrls.push({ loc: `${origin}/guides/${a.slug}`, lastmod: (a.updated_at || '').slice(0, 10) })
+    }
+    if (jobsRes && jobsRes.ok) {
+      const jobsData = await jobsRes.json()
+      for (const o of jobsData.offers || []) {
+        dynamicUrls.push({
+          loc: `${origin}/offres/${buildSeoSlug(o)}`,
+          lastmod: (o.updatedAt || o.publishedAt || '').slice(0, 10),
+        })
+      }
     }
   } catch {}
 
@@ -39,7 +55,7 @@ export async function onRequestGet(context) {
     (p) => `  <url><loc>${origin}${p}</loc><changefreq>weekly</changefreq></url>`
   ).join('\n')
   const dynamicXml = dynamicUrls
-    .map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>weekly</changefreq></url>`)
+    .map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>daily</changefreq></url>`)
     .join('\n')
 
   return new Response(
