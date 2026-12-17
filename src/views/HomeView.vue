@@ -439,47 +439,32 @@ function slideTeam(dir) {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div
-            data-tilt
-            data-delay="0"
-            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-lime/40 transition-all duration-300"
-          >
-            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-lime/15 blur-2xl pointer-events-none" />
-            <div class="w-12 h-12 rounded-2xl bg-brand-lime/15 border border-brand-lime/30 flex items-center justify-center mb-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+          <div data-delay="0" class="slash-reveal">
+            <div class="w-11 h-11 rounded-2xl bg-brand-lime/15 flex items-center justify-center mb-4">
               <MapPin class="w-6 h-6 text-brand-lime" />
             </div>
-            <p class="text-5xl sm:text-6xl font-extrabold text-brand-lime leading-none">
+            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lime leading-none">
               +<span class="tabular-nums">{{ displayDepts }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Départements couverts par nos managers de carrières</p>
           </div>
 
-          <div
-            data-tilt
-            data-delay="120"
-            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-pink/40 transition-all duration-300"
-          >
-            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-pink/15 blur-2xl pointer-events-none" />
-            <div class="w-12 h-12 rounded-2xl bg-brand-pink/15 border border-brand-pink/30 flex items-center justify-center mb-5">
+          <div data-delay="120" class="slash-reveal">
+            <div class="w-11 h-11 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-4">
               <Briefcase class="w-6 h-6 text-brand-pink" />
             </div>
-            <p class="text-5xl sm:text-6xl font-extrabold text-brand-pink leading-none">
+            <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
               +<span class="tabular-nums">{{ displayJobs }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi actualisées en direct partout en France</p>
           </div>
 
-          <div
-            data-tilt
-            data-delay="240"
-            class="slash-reveal rz-tilt-card group relative overflow-hidden rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7 hover:bg-white/[0.07] hover:border-brand-lavender/40 transition-all duration-300"
-          >
-            <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-lavender/15 blur-2xl pointer-events-none" />
-            <div class="w-12 h-12 rounded-2xl bg-brand-lavender/15 border border-brand-lavender/30 flex items-center justify-center mb-5">
+          <div data-delay="240" class="slash-reveal">
+            <div class="w-11 h-11 rounded-2xl bg-brand-lavender/15 flex items-center justify-center mb-4">
               <Layers class="w-6 h-6 text-brand-lavender" />
             </div>
-            <p class="text-5xl sm:text-6xl font-extrabold text-brand-lavender leading-none">
+            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
               +<span class="tabular-nums">{{ displayDomains }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Grands secteurs d'expertise du BTP au Tertiaire</p>
