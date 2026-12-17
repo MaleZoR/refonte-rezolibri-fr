@@ -26,6 +26,8 @@ const filteredOptions = computed(() => {
   return normalizedOptions.value.filter((o) => o.label.toLowerCase().includes(q))
 })
 
+const hasEmptyOption = computed(() => normalizedOptions.value.some((o) => o.value === ''))
+
 const currentLabel = computed(() => {
   const found = normalizedOptions.value.find((o) => o.value === props.modelValue)
   return found ? found.label : props.placeholder
@@ -104,7 +106,7 @@ onUnmounted(() => {
         </div>
 
         <ul class="max-h-64 overflow-y-auto p-1.5 space-y-1">
-          <li v-if="props.placeholder">
+          <li v-if="props.placeholder && !hasEmptyOption">
             <button
               type="button"
               class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors"
