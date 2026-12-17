@@ -279,18 +279,27 @@ function slideTeam(dir) {
       <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-lime/60 to-transparent" />
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col items-center gap-3">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-extrabold uppercase tracking-widest text-brand-lime">
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-lime opacity-75" />
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-lime" />
+        <!-- Jauge lumineuse 3 jalons synchronisée au scroll -->
+        <div class="max-w-md w-full mx-auto space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-widest">
+            <span class="transition-colors duration-300" :class="karaokeProgress >= 10 ? 'text-white' : 'text-white/35'">
+              Humain
             </span>
-            Manifeste Rézolibri
+            <span class="transition-colors duration-300" :class="karaokeProgress >= 45 ? 'text-[#FF7AD9]' : 'text-white/35'">
+              Local
+            </span>
+            <span class="transition-colors duration-300" :class="karaokeProgress >= 80 ? 'text-brand-lime' : 'text-white/35'">
+              Collectif
+            </span>
           </div>
-          <div class="w-36 h-1 rounded-full bg-white/15 overflow-hidden">
+          <div class="relative h-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10">
             <div
-              class="h-full rounded-full bg-gradient-to-r from-brand-lime via-brand-pink to-brand-lavender transition-all duration-150"
-              :style="{ width: `${Math.max(12, karaokeProgress)}%` }"
+              class="h-full rounded-full bg-gradient-to-r from-white via-brand-pink to-brand-lime transition-all duration-150"
+              :style="{ width: `${Math.max(6, karaokeProgress)}%` }"
+            />
+            <span
+              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-brand-lime shadow-[0_0_12px_#A9FE00] border-2 border-white transition-all duration-150"
+              :style="{ left: `${Math.max(6, karaokeProgress)}%` }"
             />
           </div>
         </div>
