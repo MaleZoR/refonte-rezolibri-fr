@@ -509,7 +509,7 @@ function slideTeam(dir) {
                 <span>{{ pillar.ctaLabel }}</span>
                 <ExternalLink class="w-4 h-4" />
               </a>
-              <RouterLink v-else :to="pillar.ctaTo" class="btn-secondary w-full justify-center text-sm">
+              <RouterLink v-else :to="pillar.ctaTo || pillar.ctaHref || '/offres'" class="btn-secondary w-full justify-center text-sm">
                 <span>{{ pillar.ctaLabel }}</span>
                 <ArrowRight class="w-4 h-4" />
               </RouterLink>

@@ -5,7 +5,7 @@ export const candidatePillars = [
     description:
       'Des offres organisées et filtrées selon votre métier et votre secteur géographique, avec des annonces détaillées pour postuler en toute liberté.',
     ctaLabel: 'Consulter nos offres',
-    ctaHref: '/offres',
+    ctaTo: '/offres',
     external: false,
     image: '/images/rezolibri-accueil-candidat01.webp',
     picto: '/images/icon-trouver-offre.svg',
