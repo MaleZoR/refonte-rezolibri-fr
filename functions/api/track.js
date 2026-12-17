@@ -1,6 +1,6 @@
 import { json } from './_lib/auth'
 
-const ALLOWED_EVENTS = ['pageview', 'click_phone', 'click_email', 'click_offer', 'form_submit']
+const ALLOWED_EVENTS = ['pageview', 'click_phone', 'click_email', 'click_contact_form', 'click_offer', 'form_submit']
 
 export async function onRequestPost(context) {
   const body = await context.request.json().catch(() => null)
