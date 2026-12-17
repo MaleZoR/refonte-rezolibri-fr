@@ -1,5 +1,5 @@
 <script setup>
-import { Phone, Mail, MapPin } from 'lucide-vue-next'
+import { Phone, Mail, MapPin, Heart } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
 </script>
 
@@ -79,6 +79,26 @@ import { siteConfig } from '../data/siteConfig'
           <RouterLink to="/contact" class="hover:text-white">Contact</RouterLink>
           <RouterLink to="/admin" class="hover:text-white opacity-75">Espace Admin</RouterLink>
         </div>
+      </div>
+
+      <div class="pt-5 mt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center text-xs">
+        <span class="inline-flex items-center gap-1.5 text-slate-200">
+          Imaginé avec
+          <Heart class="w-3.5 h-3.5 text-brand-pink fill-current inline" />
+          pour Rézolibri
+        </span>
+        <span class="text-white/30 hidden sm:inline">•</span>
+        <a
+          href="https://mide.support"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-slate-200 hover:text-brand-lime transition group"
+        >
+          <span>Réalisé par</span>
+          <span class="font-semibold text-white group-hover:text-brand-lime underline underline-offset-4 decoration-brand-pink/70">
+            MIDE by Addecom Support
+          </span>
+        </a>
       </div>
     </div>
   </footer>
