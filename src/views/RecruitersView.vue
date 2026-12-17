@@ -80,21 +80,28 @@ const activeTerritoryLabel = computed(() => {
   return 'votre territoire'
 })
 
-const filteredRecruiters = computed(() => {
+const mapRecruiters = computed(() => {
   return recruiters.value.filter((rec) => {
     const q = searchText.value.trim().toLowerCase()
     const matchText =
       !q ||
       rec.name.toLowerCase().includes(q) ||
       rec.zone.toLowerCase().includes(q) ||
-      rec.predilection.toLowerCase().includes(q)
-    const code = activeDeptCode.value
-    const matchDept = !code || (rec.departments || []).some((d) => {
+      rec.predilection.toLowerCase().includes(q) ||
+      (rec.expertises || []).some((e) => e.toLowerCase().includes(q))
+    const matchDomain = !selectedDomain.value || (rec.expertises || []).includes(selectedDomain.value)
+    return matchText && matchDomain
+  })
+})
+
+const filteredRecruiters = computed(() => {
+  const code = activeDeptCode.value
+  return mapRecruiters.value.filter((rec) => {
+    if (!code) return true
+    return (rec.departments || []).some((d) => {
       if (code === '2A' || code === '2B') return d === code || d === '20'
       return d === code
     })
-    const matchDomain = !selectedDomain.value || (rec.expertises || []).includes(selectedDomain.value)
-    return matchText && matchDept && matchDomain
   })
 })
 </script>
@@ -145,7 +152,7 @@ const filteredRecruiters = computed(() => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5">
           <FranceMap
-            :recruiters="recruiters"
+            :recruiters="mapRecruiters"
             :selected-dept-code="activeDeptCode"
             @select-department="handleSelectDepartment"
           />
@@ -161,7 +168,7 @@ const filteredRecruiters = computed(() => {
             <div v-for="n in 4" :key="n" class="h-72 rounded-3xl bg-white border border-slate-200 animate-pulse" />
           </div>
 
-          <div v-else-if="filteredRecruiters.length === 0" class="slash-grad-border">
+          <div v-else-if="filteredRecruiters.length === 0 && activeDeptCode" class="slash-grad-border">
             <div class="bg-brand-navy text-white rounded-3xl p-8 sm:p-10 space-y-6">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                 <Sparkles class="w-4 h-4" />
@@ -171,7 +178,7 @@ const filteredRecruiters = computed(() => {
                 Devenez le 1er Colibri sur <HighlightWord variant="stabilo" tone="lime">{{ activeTerritoryLabel }}</HighlightWord>
               </h2>
               <p class="text-slate-100/90 leading-relaxed">
-                Aucun manager de carrières n'est encore positionné sur cette recherche. C'est l'opportunité idéale pour développer votre activité d'indépendant sur un secteur ouvert avec tout l'écosystème Rézolibri.
+                Aucun manager de carrières n'est encore positionné sur ce département. C'est l'opportunité idéale pour développer votre activité d'indépendant sur un secteur ouvert avec tout l'écosystème Rézolibri.
               </p>
               <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
                 <li class="p-3.5 rounded-2xl bg-white/10 border border-white/15">Secteur ouvert à fort potentiel</li>
@@ -194,6 +201,26 @@ const filteredRecruiters = computed(() => {
                   Voir tous les managers
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div v-else-if="filteredRecruiters.length === 0" class="slash-card p-8 sm:p-10 text-center space-y-5">
+            <h2 class="text-2xl font-extrabold text-brand-navy">
+              Aucun manager trouvé pour "{{ searchText || selectedDomain }}"
+            </h2>
+            <p class="text-sm text-slate-600 max-w-lg mx-auto">
+              Nos managers interviennent sur plusieurs secteurs et métiers proches. Déposez votre CV ou réinitialisez les filtres pour découvrir toute l'équipe.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <RouterLink
+                :to="`/envoyer-mon-cv${searchText ? `?poste=${encodeURIComponent(searchText)}` : ''}`"
+                class="btn-primary"
+              >
+                Déposer mon CV
+              </RouterLink>
+              <button type="button" class="btn-secondary" @click="resetFilters">
+                Voir tous les managers
+              </button>
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
@@ -47,14 +47,17 @@ async function loadRecruiters() {
   }
 }
 
-async function loadJobs() {
+async function loadJobs(q = '', contract = '') {
   loadingJobs.value = true
   try {
-    const res = await fetch('/api/jobs?perPage=12')
+    const params = new URLSearchParams({ perPage: '12' })
+    if (q.trim()) params.set('q', q.trim())
+    if (contract) params.set('contractType', contract)
+    const res = await fetch(`/api/jobs?${params.toString()}`)
     const data = await res.json()
     if (res.ok && data.ok) {
       jobs.value = data.offers || []
-      jobsTotal.value = data.total || jobs.value.length
+      if (!q && !contract) jobsTotal.value = data.total || jobs.value.length
     }
   } catch {
     jobs.value = []
@@ -62,6 +65,12 @@ async function loadJobs() {
     loadingJobs.value = false
   }
 }
+
+let jobDebounce = null
+watch([jobFilterText, jobFilterContract], ([q, c]) => {
+  clearTimeout(jobDebounce)
+  jobDebounce = setTimeout(() => loadJobs(q, c), 260)
+})
 
 async function loadArticles() {
   try {
@@ -122,22 +131,21 @@ const contractOptions = [
   { label: 'Saisonnier', value: 'Saisonnier' },
 ]
 
-const filteredJobs = computed(() => {
-  return jobs.value.filter((job) => {
-    const matchContract =
-      !jobFilterContract.value ||
-      job.contract.toLowerCase() === jobFilterContract.value.toLowerCase()
-    const q = jobFilterText.value.trim().toLowerCase()
-    const matchText = !q || job.title.toLowerCase().includes(q) || job.location.toLowerCase().includes(q)
-    return matchContract && matchText
-  })
+const filteredJobs = computed(() => jobs.value)
+
+const offersExternalUrl = computed(() => {
+  const q = jobFilterText.value.trim()
+  return q
+    ? `${siteConfig.externalLinks.offers}?keywords=${encodeURIComponent(q)}`
+    : siteConfig.externalLinks.offers
 })
 
 function handleHeroSearch() {
   if (searchTab.value === 'job') {
-    const el = document.getElementById('offres-emploi')
-    jobFilterText.value = heroQuery.value || heroLocation.value
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    const q = [heroQuery.value, heroLocation.value].filter(Boolean).join(' ').trim()
+    jobFilterText.value = q
+    loadJobs(q, jobFilterContract.value)
+    document.getElementById('offres-emploi')?.scrollIntoView({ behavior: 'smooth' })
   } else {
     router.push({ path: '/recruteurs', query: { q: heroLocation.value || heroQuery.value } })
   }
@@ -562,6 +570,29 @@ function slideTeam(dir) {
           <div v-for="n in 6" :key="n" class="h-28 rounded-3xl bg-slate-100 animate-pulse" />
         </div>
 
+        <div v-else-if="filteredJobs.length === 0" class="slash-card p-8 sm:p-10 text-center space-y-5 bg-brand-cream">
+          <p class="text-xl font-extrabold text-brand-navy">
+            Aucune offre en cours ne correspond à "{{ jobFilterText || jobFilterContract }}"
+          </p>
+          <p class="text-sm text-slate-600 max-w-xl mx-auto">
+            Nos managers de carrières ont aussi des postes confidentiels non publiés. Déposez votre CV ou élargissez votre recherche sur le portail complet.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <RouterLink
+              :to="`/envoyer-mon-cv${jobFilterText ? `?poste=${encodeURIComponent(jobFilterText)}` : ''}`"
+              class="btn-primary"
+            >
+              Déposer mon CV
+            </RouterLink>
+            <a :href="offersExternalUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              Chercher sur offres.rezolibri.fr
+            </a>
+            <button type="button" class="text-sm font-bold text-brand-navy underline px-3" @click="jobFilterText = ''; jobFilterContract = ''">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
         <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <a
             v-for="job in filteredJobs"
@@ -590,7 +621,7 @@ function slideTeam(dir) {
         </div>
 
         <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a :href="siteConfig.externalLinks.offers" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <a :href="offersExternalUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
             <span>Voir toutes les offres</span>
             <ExternalLink class="w-4 h-4" />
           </a>

@@ -14,20 +14,12 @@ function stripHtml(html) {
 export async function onRequestGet(context) {
   const url = new URL(context.request.url)
   const agencyUid = url.searchParams.get('agencyUid') || ''
-  const upstream = new URL('https://offres.rezolibri.fr/api/v1/offers')
-
-  const perPage = agencyUid ? '100' : url.searchParams.get('perPage') || '18'
-  const page = agencyUid ? '1' : url.searchParams.get('page') || '1'
-  upstream.searchParams.set('perPage', perPage)
-  upstream.searchParams.set('page', page)
-
-  for (const key of ['q', 'contractType', 'city']) {
-    const val = url.searchParams.get(key)
-    if (val) upstream.searchParams.set(key, val)
-  }
+  const q = (url.searchParams.get('q') || '').trim().toLowerCase()
+  const contractType = (url.searchParams.get('contractType') || '').trim().toLowerCase()
+  const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('perPage') || 18)))
 
   try {
-    const res = await fetch(upstream.toString(), {
+    const res = await fetch('https://offres.rezolibri.fr/api/v1/offers?perPage=100&page=1', {
       headers: { Accept: 'application/json', 'User-Agent': 'Rezolibri-Web/1.0' },
     })
     if (!res.ok) {
@@ -55,17 +47,23 @@ export async function onRequestGet(context) {
     }))
 
     const agencyUids = [...new Set(mapped.map((o) => o.agencyUid).filter(Boolean))]
-    const offers = agencyUid ? mapped.filter((o) => o.agencyUid === agencyUid) : mapped
+    const filtered = mapped.filter((o) => {
+      if (agencyUid && o.agencyUid !== agencyUid) return false
+      if (contractType && o.contract.toLowerCase() !== contractType) return false
+      if (q) {
+        const hay = `${o.title} ${o.location} ${o.city} ${o.zipCode} ${o.excerpt}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
 
+    const hasFilters = Boolean(agencyUid || q || contractType)
     return new Response(
       JSON.stringify({
         ok: true,
-        total: agencyUid ? offers.length : (data.total ?? offers.length),
-        page: data.page ?? 1,
-        perPage: data.perPage ?? Number(perPage),
-        totalPages: data.totalPages ?? 1,
+        total: hasFilters ? filtered.length : (data.total ?? filtered.length),
         agencyUids,
-        offers,
+        offers: filtered.slice(0, limit),
       }),
       {
         status: 200,

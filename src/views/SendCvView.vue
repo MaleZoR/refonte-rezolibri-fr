@@ -1,7 +1,11 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { UploadCloud, CheckCircle2 } from 'lucide-vue-next'
+import { reactive, ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { UploadCloud, CheckCircle2, UserCheck } from 'lucide-vue-next'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
+
+const route = useRoute()
+const targetManager = ref('')
 
 const form = reactive({
   prenom: '',
@@ -9,6 +13,7 @@ const form = reactive({
   telephone: '',
   email: '',
   poste: '',
+  localisation: '',
   cvName: '',
   rgpd: false,
   website: '',
@@ -17,6 +22,15 @@ const form = reactive({
 const loading = ref(false)
 const error = ref('')
 const success = ref('')
+
+onMounted(() => {
+  if (typeof route.query.poste === 'string' && route.query.poste.trim()) {
+    form.poste = route.query.poste.trim()
+  }
+  if (typeof route.query.manager === 'string' && route.query.manager.trim()) {
+    targetManager.value = route.query.manager.trim()
+  }
+})
 
 function handleFile(e) {
   const file = e.target.files?.[0]
@@ -38,6 +52,7 @@ async function handleSubmit() {
   }
   loading.value = true
   try {
+    const managerNote = targetManager.value ? ` | Manager ciblé : ${targetManager.value}` : ''
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -46,7 +61,7 @@ async function handleSubmit() {
         nom: `${form.prenom} ${form.nom}`.trim(),
         email: form.email,
         telephone: form.telephone,
-        message: `Dépôt CV — Poste recherché : ${form.poste || 'Non précisé'} | Fichier : ${form.cvName || 'Non joint'}`,
+        message: `Dépôt CV — Poste : ${form.poste || 'Non précisé'} | Zone : ${form.localisation || 'Non précisée'}${managerNote} | Fichier : ${form.cvName || 'Non joint'}`,
         website: form.website,
       }),
     })
@@ -75,6 +90,11 @@ async function handleSubmit() {
     <section class="py-14 bg-brand-cream">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="slash-card p-6 sm:p-10">
+          <div v-if="targetManager" class="mb-6 p-4 rounded-2xl bg-brand-soft border border-brand-lavender text-brand-navy flex items-center gap-3 text-sm font-bold">
+            <UserCheck class="w-5 h-5 text-brand-pink shrink-0" />
+            <span>Candidature transmise en priorité à : <strong>{{ targetManager }}</strong></span>
+          </div>
+
           <div v-if="success" class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
             <CheckCircle2 class="w-6 h-6 text-emerald-600 shrink-0" />
             <p class="font-semibold">{{ success }}</p>
@@ -84,29 +104,35 @@ async function handleSubmit() {
             <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom</label>
-                <input v-model="form.prenom" type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom</label>
+                <input id="cv-prenom" v-model="form.prenom" type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-nom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
+                <input id="cv-nom" v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-tel" class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
+                <input id="cv-tel" v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <label for="cv-email" class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
+                <input id="cv-email" v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Poste recherché</label>
-              <input v-model="form.poste" type="text" placeholder="Ex : Électricien, Conseiller-vendeur..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cv-poste" class="block text-xs font-bold uppercase text-slate-600 mb-1">Poste recherché</label>
+                <input id="cv-poste" v-model="form.poste" type="text" placeholder="Ex : Boucher, Électricien..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+              </div>
+              <div>
+                <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département *</label>
+                <input id="cv-loc" v-model="form.localisation" required type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+              </div>
             </div>
 
             <div>

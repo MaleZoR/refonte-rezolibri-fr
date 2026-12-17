@@ -294,7 +294,11 @@ onUnmounted(() => {
                   </p>
                   <p class="font-bold text-sm mt-1">Voir le profil →</p>
                 </a>
-                <RouterLink v-else to="/envoyer-mon-cv" class="slash-glass p-4 hover:bg-white/20 transition-colors">
+                <RouterLink
+                  v-else
+                  :to="`/envoyer-mon-cv?manager=${encodeURIComponent(recruiter.name)}`"
+                  class="slash-glass p-4 hover:bg-white/20 transition-colors"
+                >
                   <p class="text-xs uppercase font-extrabold text-brand-lime">Candidature</p>
                   <p class="font-bold text-sm mt-1">Déposer mon CV →</p>
                 </RouterLink>
