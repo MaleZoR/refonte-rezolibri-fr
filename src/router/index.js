@@ -51,6 +51,13 @@ const routes = [
   r('/contact', 'contact', ContactView, 'Nous contacter | Rézolibri', 'Contactez l\'équipe Rézolibri ou un manager de carrières près de chez vous.'),
   r('/mentions-legales', 'legal', LegalView, 'Mentions légales et RGPD | Rézolibri', 'Mentions légales, politique de confidentialité et gestion des cookies de SASU COLIBRI SOLUTION RH.'),
   r('/admin', 'admin', AdminView, 'Back-Office Rézolibri | Administration', 'Espace d\'administration Rézolibri.'),
+  // Redirections SEO des anciennes URLs WordPress
+  { path: '/espace-entreprises/nos-solutions', redirect: (to) => ({ path: '/espace-entreprises-nos-solutions', hash: to.hash }) },
+  { path: '/espace-entreprises/guides-pratiques', redirect: '/espace-entreprises-guides-pratiques' },
+  { path: '/espace-candidat/guide-emploi', redirect: '/espace-candidat-guide-emploi' },
+  { path: '/espace-recruteurs/les-avantages', redirect: '/espace-recruteurs-les-avantages' },
+  { path: '/espace-recruteurs/rejoindre-le-reseau', redirect: '/espace-recruteurs-rejoindre-le-reseau' },
+  { path: '/category/entreprises/actualites-et-engagements', redirect: '/category-entreprises-actualites-et-engagements' },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 

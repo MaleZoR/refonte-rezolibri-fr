@@ -108,6 +108,10 @@ onMounted(async () => {
                 <span>{{ b }}</span>
               </li>
             </ul>
+            <RouterLink :to="`/espace-entreprises-nos-solutions#${sol.id}`" class="btn-primary self-start mt-2">
+              <span>En savoir plus</span>
+              <ArrowRight class="w-4 h-4" />
+            </RouterLink>
           </article>
         </div>
       </div>
@@ -143,7 +147,7 @@ onMounted(async () => {
 
     <!-- CTA FINAL -->
     <section class="py-14 bg-brand-navy text-white">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-5">
           <img src="/images/optimiser-recrutement-rezolibri.webp" alt="Optimiser votre recrutement" class="w-20 h-20 rounded-2xl object-cover hidden sm:block" />
           <div>

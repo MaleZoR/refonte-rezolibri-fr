@@ -25,12 +25,12 @@ const modalOpen = ref(false)
     </section>
 
     <section class="py-16 bg-brand-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <article
           v-for="sol in enterpriseSolutions"
           :id="sol.id"
           :key="sol.id"
-          class="slash-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          class="slash-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-28"
         >
           <div class="lg:col-span-7 space-y-3">
             <span class="inline-flex items-center px-3 py-1 rounded-lg bg-brand-royal text-white text-xs font-extrabold">
