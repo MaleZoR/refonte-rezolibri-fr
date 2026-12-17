@@ -20,7 +20,7 @@ const activeTab = ref('recruiters')
 const tabs = [
   { id: 'recruiters', label: 'Recruteurs' },
   { id: 'articles', label: 'Articles' },
-  { id: 'taxonomies', label: 'Localisations & Domaines' },
+  { id: 'taxonomies', label: 'Domaines' },
   { id: 'team', label: 'Équipe' },
   { id: 'reviews', label: 'Avis' },
   { id: 'stats', label: 'Statistiques' },
