@@ -275,6 +275,7 @@ async function confirmDeleteRecruiter() {
     <AdminRecruiterForm
       :open="modalOpen"
       :recruiter="editingRecruiter"
+      :recruiters="recruiters"
       @close="modalOpen = false"
       @saved="loadRecruiters"
     />

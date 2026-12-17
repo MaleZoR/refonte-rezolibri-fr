@@ -1,12 +1,13 @@
 <script setup>
-import { reactive, ref, watch, onMounted } from 'vue'
+import { reactive, ref, computed, watch, onMounted } from 'vue'
 import { X, UploadCloud } from 'lucide-vue-next'
 import RzCheckbox from './ui/RzCheckbox.vue'
+import RzSelect from './ui/RzSelect.vue'
 import { departments as fallbackDepts, expertiseDomains as fallbackDomains } from '../data/recruiters'
 
 const departments = ref(fallbackDepts)
 const expertiseDomains = ref(fallbackDomains)
-const detectedAgencyUids = ref([])
+const detectedAgencies = ref([])
 
 onMounted(async () => {
   try {
@@ -21,7 +22,9 @@ onMounted(async () => {
     }
     const jobsData = await jobsRes.json()
     if (jobsRes.ok && jobsData.ok) {
-      detectedAgencyUids.value = jobsData.agencyUids || []
+      detectedAgencies.value = jobsData.agencies?.length
+        ? jobsData.agencies
+        : (jobsData.agencyUids || []).map((uid) => ({ uid, offersCount: 0, cities: [], sampleOffer: '' }))
     }
   } catch {}
 })
@@ -29,6 +32,7 @@ onMounted(async () => {
 const props = defineProps({
   open: Boolean,
   recruiter: { type: Object, default: null },
+  recruiters: { type: Array, default: () => [] },
 })
 const emit = defineEmits(['close', 'saved'])
 
@@ -83,6 +87,42 @@ function toggleItem(list, val) {
   if (idx === -1) list.push(val)
   else list.splice(idx, 1)
 }
+
+const agencyOptions = computed(() => {
+  const ownerByUid = new Map()
+  for (const r of props.recruiters || []) {
+    if (r.clicnworkAgencyUid) ownerByUid.set(r.clicnworkAgencyUid, r)
+  }
+
+  const enriched = detectedAgencies.value.map((a) => {
+    const owner = ownerByUid.get(a.uid)
+    const isCurrent = Boolean(form.clicnworkAgencyUid && a.uid === form.clicnworkAgencyUid)
+    let priority = 1
+    let prefix = '🟢 Non attribuée'
+    if (isCurrent) {
+      priority = 0
+      prefix = '✅ Actuel'
+    } else if (owner && owner.id !== form.id) {
+      priority = 2
+      prefix = `🔒 Liée à ${owner.name}`
+    }
+    const citiesStr = (a.cities || []).join(', ')
+    const sample = a.sampleOffer ? ` (${a.sampleOffer.slice(0, 32)})` : ''
+    const label = `${prefix} — ${a.offersCount} offre(s)${citiesStr ? ` · ${citiesStr}` : ''}${sample} [${a.uid.slice(-6)}]`
+    return { priority, label, value: a.uid }
+  })
+
+  enriched.sort((a, b) => a.priority - b.priority || a.label.localeCompare(b.label, 'fr'))
+
+  const options = [{ label: 'Aucune agence reliée', value: '' }]
+  if (form.clicnworkAgencyUid && !detectedAgencies.value.some((a) => a.uid === form.clicnworkAgencyUid)) {
+    options.push({ label: `Identifiant saisi (${form.clicnworkAgencyUid})`, value: form.clicnworkAgencyUid })
+  }
+  for (const item of enriched) {
+    options.push({ label: item.label, value: item.value })
+  }
+  return options
+})
 
 async function handleUpload(e) {
   const file = e.target.files?.[0]
@@ -223,27 +263,30 @@ async function saveRecruiter() {
         </div>
 
         <div class="p-4 rounded-2xl bg-brand-cream border border-brand-lavender/40 space-y-2.5">
-          <label class="block text-xs font-bold uppercase text-brand-navy">Identifiant agence offres</label>
-          <input
-            v-model="form.clicnworkAgencyUid"
-            type="text"
-            autocomplete="off"
-            placeholder="Ex : 1772475856839x344768434420022340"
-            class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-mono slash-input"
-          />
-          <div v-if="detectedAgencyUids.length" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-slate-500">Identifiants détectés :</span>
-            <button
-              v-for="uid in detectedAgencyUids"
-              :key="uid"
-              type="button"
-              class="min-h-[44px] px-3 py-1 rounded-full text-[11px] font-mono font-bold border transition-colors break-all max-w-full"
-              :class="form.clicnworkAgencyUid === uid ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-brand-royal border-brand-lavender hover:bg-brand-soft'"
-              @click="form.clicnworkAgencyUid = uid"
-            >
-              {{ uid }}
-            </button>
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-navy">Agence Clicnwork reliée</label>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              Les nouvelles agences non attribuées apparaissent en premier. Filtrable par ville, métier, nom ou UID.
+            </p>
           </div>
+          <RzSelect
+            v-model="form.clicnworkAgencyUid"
+            :options="agencyOptions"
+            placeholder="Choisir ou rechercher une agence..."
+            searchable
+          />
+          <details class="pt-1">
+            <summary class="text-[11px] font-bold text-brand-royal cursor-pointer select-none">
+              Saisir ou coller un identifiant manuellement (si aucune offre publiée)
+            </summary>
+            <input
+              v-model="form.clicnworkAgencyUid"
+              type="text"
+              autocomplete="off"
+              placeholder="Ex : 1772475856839x344768434420022340"
+              class="mt-2 w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-mono slash-input"
+            />
+          </details>
         </div>
 
         <div>
