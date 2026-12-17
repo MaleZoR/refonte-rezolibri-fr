@@ -74,7 +74,7 @@ onMounted(async () => {
             L'histoire de <HighlightWord variant="stabilo" tone="lime">Rézolibri</HighlightWord>
           </h2>
           <p class="text-base sm:text-lg text-brand-ink leading-relaxed">
-            Porté par <strong>SASU COLIBRI SOLUTION RH</strong>, Rézolibri est né d'une conviction simple. Le recrutement ne se résume pas à trier des CV derrière un écran. Il repose sur la connaissance réelle des entreprises locales et des femmes et des hommes qui font vivre les territoires.
+            Rézolibri est né d'une conviction simple. Le recrutement ne se résume pas à trier des CV derrière un écran. Il repose sur la connaissance réelle des entreprises locales et des femmes et des hommes qui font vivre les territoires.
           </p>
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
             Installé au cœur du Maine-et-Loire, notre siège accompagne au quotidien un réseau national de managers de carrières indépendants en intérim, CDD et CDI, avec des outils modernes et une liberté d'action totale.
@@ -85,23 +85,27 @@ onMounted(async () => {
           <div class="slash-card p-7 sm:p-8 bg-white border-2 border-brand-soft space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-brand-navy text-xs font-extrabold uppercase tracking-wider">
               <Building2 class="w-4 h-4 text-brand-pink" />
-              Identité juridique
+              Ancrage &amp; collectif
             </div>
-            <h3 class="text-xl font-extrabold text-brand-navy">SASU COLIBRI SOLUTION RH</h3>
+            <h3 class="text-xl font-extrabold text-brand-navy">Un réseau humain, partout en France</h3>
             <ul class="space-y-3 text-sm font-semibold text-slate-700">
               <li class="flex items-start gap-2.5">
                 <MapPin class="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
-                <span>14 Place Théophane Vénard, 49700 Doué-en-Anjou</span>
+                <span>Siège ancré à Doué-en-Anjou, au plus près du terrain</span>
               </li>
               <li class="flex items-center justify-between border-t border-brand-soft pt-3">
-                <span class="text-slate-500">Capital social</span>
-                <span class="font-extrabold text-brand-navy">120 000 €</span>
+                <span class="text-slate-500">Contrats gérés</span>
+                <span class="font-extrabold text-brand-navy">CDI, CDD &amp; Intérim</span>
               </li>
               <li class="flex items-center justify-between border-t border-brand-soft pt-3">
-                <span class="text-slate-500">RCS Angers</span>
-                <span class="font-extrabold text-brand-navy">940 118 904</span>
+                <span class="text-slate-500">Modèle réseau</span>
+                <span class="font-extrabold text-brand-navy">0 commission sur filleuls</span>
               </li>
             </ul>
+            <RouterLink to="/recruteurs" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-royal hover:text-brand-pink pt-1">
+              <span>Découvrir nos Managers sur la carte</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </RouterLink>
           </div>
         </div>
       </div>

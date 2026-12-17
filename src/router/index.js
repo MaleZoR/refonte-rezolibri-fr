@@ -33,7 +33,7 @@ const routes = [
   r('/offres/:slug', 'job-detail', JobDetailView, 'Détail de l\'offre d\'emploi | Rézolibri', 'Consultez le détail de l\'offre et postulez en direct sur Rézolibri.'),
   r('/recruteurs', 'recruiters', RecruitersView, 'Localisez des recruteurs près de chez vous facilement | Rézolibri', 'Accédez à des fiches détaillées et la carte interactive des managers de carrières locaux.'),
   r('/recruteurs/:id', 'recruiter-detail', RecruiterDetailView, 'Manager de carrières Rézolibri', 'Fiche détaillée et contact direct de votre manager de carrières Rézolibri.'),
-  r('/qui-sommes-nous', 'about', AboutView, 'Qui sommes-nous ? | Rézolibri', 'Découvrez l\'équipe et l\'histoire de Rézolibri — SASU COLIBRI SOLUTION RH à Doué-en-Anjou.'),
+  r('/qui-sommes-nous', 'about', AboutView, 'Qui sommes-nous ? | Rézolibri', 'Découvrez l\'équipe, la vision et l\'histoire du réseau Rézolibri.'),
   r('/donner-mon-avis', 'reviews', ReviewsView, 'Donner votre avis | Rézolibri', 'Partagez votre expérience avec le réseau Rézolibri.'),
   r('/espace-entreprises', 'enterprise', EnterpriseView, 'Des solutions RH innovantes pour les entreprises avec Rézolibri', 'Découvrez le géosourcing, l\'offsite, la CVthèque et la cantine des talents.'),
   r('/espace-entreprises-nos-solutions', 'enterprise-solutions', EnterpriseSolutionsView, 'Nos solutions RH : géosourcing, Off-Site, CVthèque | Rézolibri', 'Découvrez nos solutions innovantes pour optimiser votre recrutement de collaborateurs.'),
