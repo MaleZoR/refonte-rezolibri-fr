@@ -62,23 +62,45 @@ function scrollToStep(idx) {
   stepRefs.value[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
-let stepObserver = null
+let stepRaf = 0
+
+function updateActiveStepFromScroll() {
+  const els = stepRefs.value.filter(Boolean)
+  if (!els.length) return
+  const focusLine = (window.innerHeight || 800) * 0.38
+  const firstRect = els[0].getBoundingClientRect()
+  if (firstRect.top > focusLine) {
+    activeStep.value = 0
+    return
+  }
+  let bestIdx = 0
+  let bestDist = Infinity
+  els.forEach((el, idx) => {
+    const rect = el.getBoundingClientRect()
+    const center = rect.top + rect.height / 2
+    const dist = Math.abs(center - focusLine)
+    if (dist < bestDist) {
+      bestDist = dist
+      bestIdx = idx
+    }
+  })
+  activeStep.value = bestIdx
+}
+
+function onStepsScroll() {
+  cancelAnimationFrame(stepRaf)
+  stepRaf = requestAnimationFrame(updateActiveStepFromScroll)
+}
+
 onMounted(() => {
-  stepObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = Number(entry.target.getAttribute('data-step-index'))
-          if (!Number.isNaN(idx)) activeStep.value = idx
-        }
-      })
-    },
-    { rootMargin: '-35% 0px -35% 0px', threshold: 0.1 }
-  )
-  stepRefs.value.forEach((el) => el && stepObserver.observe(el))
+  updateActiveStepFromScroll()
+  window.addEventListener('scroll', onStepsScroll, { passive: true })
 })
 
-onUnmounted(() => stepObserver?.disconnect())
+onUnmounted(() => {
+  cancelAnimationFrame(stepRaf)
+  window.removeEventListener('scroll', onStepsScroll)
+})
 </script>
 
 <template>
@@ -204,14 +226,15 @@ onUnmounted(() => stepObserver?.disconnect())
             </div>
           </div>
 
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-7 space-y-8 lg:space-y-10">
             <article
               v-for="(step, idx) in journeySteps"
               :key="step.num"
               :ref="(el) => (stepRefs[idx] = el)"
               :data-step-index="idx"
-              class="rounded-3xl bg-white p-6 sm:p-8 border-2 transition-all duration-300 cursor-pointer"
+              class="min-h-[200px] sm:min-h-[220px] flex items-center rounded-3xl bg-white p-6 sm:p-8 border-2 transition-all duration-300 cursor-pointer"
               :class="activeStep === idx ? 'border-brand-pink shadow-xl scale-[1.01]' : 'border-brand-soft/90 opacity-85 hover:opacity-100'"
+              @mouseenter="activeStep = idx"
               @click="scrollToStep(idx)"
             >
               <div class="flex items-start gap-4">
