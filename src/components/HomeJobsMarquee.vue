@@ -15,7 +15,9 @@ const props = defineProps({
 })
 
 const router = useRouter()
+const searchTab = ref('job')
 const quickQuery = ref('')
+const quickLocation = ref('')
 const quickContract = ref('')
 const scrollShift = useScrollVelocity()
 
@@ -58,52 +60,92 @@ const rowTwo = computed(() => {
 })
 
 function goSearch() {
-  const query = {}
-  if (quickQuery.value.trim()) query.q = quickQuery.value.trim()
-  if (quickContract.value) query.contract = quickContract.value
-  router.push({ path: '/offres', query })
+  if (searchTab.value === 'job') {
+    const query = {}
+    if (quickQuery.value.trim()) query.q = quickQuery.value.trim()
+    if (quickLocation.value.trim()) query.where = quickLocation.value.trim()
+    if (quickContract.value) query.contract = quickContract.value
+    router.push({ path: '/offres', query })
+  } else {
+    const q = quickLocation.value.trim() || quickQuery.value.trim()
+    router.push({ path: '/recruteurs', query: q ? { q } : {} })
+  }
 }
 </script>
 
 <template>
   <section id="offres" class="py-16 lg:py-24 bg-white overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="section-tag mb-3 inline-flex items-center gap-2">
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-lime opacity-75" />
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-lime" />
+      <div class="space-y-6 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="section-tag mb-3 inline-flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-lime opacity-75" />
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-lime" />
+              </span>
+              <span>{{ jobsTotal || jobs.length }} opportunités en cours</span>
             </span>
-            <span>{{ jobsTotal || jobs.length }} opportunités en cours</span>
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-            Trouver votre <HighlightWord variant="stabilo" tone="pink">job</HighlightWord>
-          </h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
+              Trouver votre <HighlightWord variant="stabilo" tone="pink">job</HighlightWord>
+            </h2>
+          </div>
         </div>
 
-        <form class="flex flex-wrap gap-2.5 items-center" @submit.prevent="goSearch">
-          <div class="relative flex-1 sm:flex-none sm:w-56">
-            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              v-model="quickQuery"
-              type="text"
-              placeholder="Métier ou ville..."
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border-2 border-brand-lavender/50 text-sm slash-input"
-            />
+        <div class="rounded-2xl bg-brand-soft/60 border border-brand-lavender/40 p-4 sm:p-5">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button
+              type="button"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-white text-brand-navy border border-brand-lavender/40 hover:bg-brand-soft'"
+              @click="searchTab = 'job'"
+            >
+              Trouver un job
+            </button>
+            <button
+              type="button"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-white text-brand-navy border border-brand-lavender/40 hover:bg-brand-soft'"
+              @click="searchTab = 'recruiter'"
+            >
+              Trouver un manager de carrières
+            </button>
           </div>
-          <div class="w-44">
-            <RzSelect
-              v-model="quickContract"
-              :options="contractOptions"
-              placeholder="Tous contrats"
-              aria-label="Filtrer par contrat"
-            />
-          </div>
-          <button type="submit" class="btn-purple cursor-pointer">
-            Chercher
-          </button>
-        </form>
+
+          <form class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center" @submit.prevent="goSearch">
+            <div class="relative" :class="searchTab === 'job' ? 'sm:col-span-4' : 'sm:col-span-5'">
+              <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                v-model="quickQuery"
+                type="text"
+                :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-sm slash-input"
+              />
+            </div>
+            <div class="relative" :class="searchTab === 'job' ? 'sm:col-span-3' : 'sm:col-span-4'">
+              <MapPin class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                v-model="quickLocation"
+                type="text"
+                placeholder="Où ? (ville, département)"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-sm slash-input"
+              />
+            </div>
+            <div v-if="searchTab === 'job'" class="sm:col-span-3">
+              <RzSelect
+                v-model="quickContract"
+                :options="contractOptions"
+                placeholder="Tous contrats"
+                aria-label="Filtrer par contrat"
+              />
+            </div>
+            <div :class="searchTab === 'job' ? 'sm:col-span-2' : 'sm:col-span-3'">
+              <button type="submit" class="btn-primary w-full justify-center cursor-pointer">
+                Rechercher
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
