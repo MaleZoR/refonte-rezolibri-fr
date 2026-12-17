@@ -22,7 +22,9 @@ const heroVideoRef = ref(null)
 const karaokeRef = ref(null)
 const teamTrackRef = ref(null)
 const canLoadVideo = ref(false)
+const videoReady = ref(false)
 const videoPlaying = ref(false)
+let videoDelayTimer = null
 
 useRevealOnScroll(pageRef)
 const karaokeProgress = useKaraokeScroll(karaokeRef)
@@ -176,7 +178,11 @@ watch(
 onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
-  canLoadVideo.value = !reduced && !saveData
+  if (!reduced && !saveData) {
+    videoDelayTimer = setTimeout(() => {
+      canLoadVideo.value = true
+    }, 450)
+  }
   loadRecruiters()
   loadJobs()
   loadArticles()
@@ -200,6 +206,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearTimeout(videoDelayTimer)
   statsObserver?.disconnect()
   animFrames.forEach((id) => cancelAnimationFrame(id))
   animFrames.clear()
@@ -282,6 +289,13 @@ function slideTeam(dir) {
   <div ref="pageRef">
     <!-- HERO FAÇON SLASH (VIDÉO PLEIN ÉCRAN ÉPURÉE + DOUBLE CTA) -->
     <section ref="heroRef" class="relative overflow-hidden bg-brand-navy text-white min-h-screen min-h-[100dvh] pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center">
+      <img
+        src="/images/rezolibri-hero01.webp"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+      />
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"
@@ -291,16 +305,12 @@ function slideTeam(dir) {
         muted
         loop
         playsinline
-        preload="none"
-        class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        preload="metadata"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
+        :class="videoReady ? 'opacity-100' : 'opacity-0'"
+        @canplay="videoReady = true"
         @play="videoPlaying = true"
         @pause="videoPlaying = false"
-      />
-      <img
-        v-else
-        src="/images/rezolibri-hero01.webp"
-        alt=""
-        class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
       />
       <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/65 to-brand-royal/55 pointer-events-none" />
       <div

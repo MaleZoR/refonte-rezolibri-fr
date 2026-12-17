@@ -10,11 +10,15 @@ const props = defineProps({
 })
 
 const DURATION = 5500
+const sectionRef = ref(null)
+const progressBarRef = ref(null)
 const activeIdx = ref(0)
 const paused = ref(false)
-const progressPct = ref(0)
+let progress = 0
+let isInView = false
 let rafId = 0
 let lastTs = 0
+let viewObserver = null
 
 const slides = computed(() => {
   if (!props.recruiters.length) return []
@@ -26,10 +30,17 @@ const slides = computed(() => {
 
 const active = computed(() => slides.value[activeIdx.value] || null)
 
+function updateBar() {
+  if (progressBarRef.value) {
+    progressBarRef.value.style.transform = `scaleX(${progress.toFixed(4)})`
+  }
+}
+
 function goTo(idx) {
   if (!slides.value.length) return
   activeIdx.value = (idx + slides.value.length) % slides.value.length
-  progressPct.value = 0
+  progress = 0
+  updateBar()
 }
 
 function step(delta) {
@@ -37,40 +48,74 @@ function step(delta) {
 }
 
 function loop(ts) {
+  if (!isInView) {
+    rafId = 0
+    return
+  }
   if (!lastTs) lastTs = ts
   const dt = Math.min(ts - lastTs, 100)
   lastTs = ts
 
   if (!paused.value && slides.value.length > 1) {
-    progressPct.value += (dt / DURATION) * 100
-    if (progressPct.value >= 100) {
-      progressPct.value = 0
+    progress += dt / DURATION
+    if (progress >= 1) {
+      progress = 0
       activeIdx.value = (activeIdx.value + 1) % slides.value.length
     }
+    updateBar()
   }
   rafId = requestAnimationFrame(loop)
+}
+
+function startLoop() {
+  if (rafId || !isInView) return
+  lastTs = 0
+  rafId = requestAnimationFrame(loop)
+}
+
+function stopLoop() {
+  if (rafId) {
+    cancelAnimationFrame(rafId)
+    rafId = 0
+  }
+  lastTs = 0
 }
 
 watch(
   () => slides.value.length,
   () => {
     activeIdx.value = 0
-    progressPct.value = 0
+    progress = 0
+    updateBar()
   }
 )
 
 onMounted(() => {
-  lastTs = 0
-  rafId = requestAnimationFrame(loop)
+  if (sectionRef.value && typeof IntersectionObserver !== 'undefined') {
+    viewObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = entries.some((e) => e.isIntersecting)
+        if (isInView) startLoop()
+        else stopLoop()
+      },
+      { threshold: 0.05 }
+    )
+    viewObserver.observe(sectionRef.value)
+  } else {
+    isInView = true
+    startLoop()
+  }
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(rafId)
+  viewObserver?.disconnect()
+  stopLoop()
 })
 </script>
 
 <template>
   <section
+    ref="sectionRef"
     class="py-16 lg:py-24 bg-brand-navy text-white relative overflow-hidden"
     @mouseenter="paused = true"
     @mousemove="paused = true"
@@ -101,8 +146,9 @@ onBeforeUnmount(() => {
       <div v-if="loading" class="h-80 rounded-3xl bg-white/10 animate-pulse" />
 
       <div v-else-if="active">
+        <div class="min-h-[520px] sm:min-h-[460px] lg:min-h-[370px] flex items-center">
         <Transition name="rz-spot" mode="out-in">
-          <div :key="active.id" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div :key="active.id" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <template v-if="active.isJoin">
               <div class="lg:col-span-5 flex justify-center">
                 <div class="relative inline-flex items-center justify-center">
@@ -135,15 +181,15 @@ onBeforeUnmount(() => {
                   </span>
                 </div>
 
-                <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight line-clamp-2">
                   Et si c'était vous, le prochain Manager de carrières ?
                 </h3>
 
-                <blockquote class="text-xl sm:text-2xl font-semibold text-white/95 leading-snug">
+                <blockquote class="text-xl sm:text-2xl font-semibold text-white/95 leading-snug line-clamp-2">
                   "On garde une place au chaud pour votre photo ici. Indépendant sur votre secteur, jamais seul."
                 </blockquote>
 
-                <p class="text-sm sm:text-base text-slate-200/85 leading-relaxed">
+                <p class="text-sm sm:text-base text-slate-200/85 leading-relaxed line-clamp-3">
                   Lancez votre activité de recrutement indépendant et intérim avec Rézolibri. Zéro droit d'entrée, 100 % de vos commissions conservées, outils Clicnwork et gestion administrative pris en charge par le siège.
                 </p>
 
@@ -171,6 +217,8 @@ onBeforeUnmount(() => {
                     v-if="active.photo"
                     :src="active.photo"
                     :alt="active.name"
+                    loading="lazy"
+                    decoding="async"
                     class="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-full object-cover object-top drop-shadow-2xl"
                   />
                   <div
@@ -205,11 +253,11 @@ onBeforeUnmount(() => {
                   </span>
                 </div>
 
-                <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight line-clamp-2">
                   {{ active.name }}
                 </h3>
 
-                <blockquote v-if="active.motto" class="text-xl sm:text-2xl font-semibold text-white/95 leading-snug">
+                <blockquote v-if="active.motto" class="text-xl sm:text-2xl font-semibold text-white/95 leading-snug line-clamp-2">
                   "{{ active.motto }}"
                 </blockquote>
 
@@ -230,6 +278,7 @@ onBeforeUnmount(() => {
             </template>
           </div>
         </Transition>
+        </div>
 
         <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -253,6 +302,8 @@ onBeforeUnmount(() => {
                 v-else-if="slide.photo"
                 :src="slide.photo"
                 :alt="slide.name"
+                loading="lazy"
+                decoding="async"
                 class="w-11 h-11 rounded-full object-cover object-top"
               />
               <span
@@ -286,8 +337,9 @@ onBeforeUnmount(() => {
 
         <div class="mt-4 h-1 w-full rounded-full bg-white/10 overflow-hidden">
           <div
-            class="h-full bg-gradient-to-r from-brand-pink to-brand-lime"
-            :style="{ width: `${progressPct}%` }"
+            ref="progressBarRef"
+            class="h-full w-full origin-left will-change-transform bg-gradient-to-r from-brand-pink to-brand-lime"
+            style="transform: scaleX(0)"
           />
         </div>
       </div>
