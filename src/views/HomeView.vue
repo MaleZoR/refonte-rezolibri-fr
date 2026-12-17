@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { Search, MapPin, Briefcase, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
+import { Search, MapPin, Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
@@ -143,10 +143,6 @@ function handleHeroSearch() {
   }
 }
 
-function scrollToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-}
-
 function slideTeam(dir) {
   teamTrackRef.value?.scrollBy({ left: dir * 320, behavior: 'smooth' })
 }
@@ -249,17 +245,6 @@ function slideTeam(dir) {
               </div>
             </RouterLink>
           </div>
-        </div>
-
-        <div class="mt-10 flex justify-center">
-          <button
-            type="button"
-            aria-label="Découvrir la suite"
-            class="w-12 h-12 rounded-full border-2 border-brand-lime text-brand-lime hover:bg-brand-lime hover:text-brand-ink flex items-center justify-center transition-colors duration-300 animate-bounce"
-            @click="scrollToSection('manifeste-karaoke')"
-          >
-            <ArrowDown class="w-5 h-5" />
-          </button>
         </div>
       </div>
     </section>
