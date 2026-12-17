@@ -5,7 +5,6 @@ import { MapPin, ArrowRight, Search, UserCheck } from 'lucide-vue-next'
 import HighlightWord from './HighlightWord.vue'
 import RzSelect from './ui/RzSelect.vue'
 import { trackEvent } from '../utils/tracker'
-import { useScrollVelocity } from '../composables/useParallaxMotion'
 
 const props = defineProps({
   jobs: { type: Array, default: () => [] },
@@ -19,7 +18,6 @@ const searchTab = ref('job')
 const quickQuery = ref('')
 const quickLocation = ref('')
 const quickContract = ref('')
-const scrollShift = useScrollVelocity()
 
 const contractOptions = [
   { label: 'Tous contrats', value: '' },
@@ -157,8 +155,7 @@ function goSearch() {
       <div class="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
       <div class="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
-      <div class="will-change-transform" :style="{ transform: `translate3d(${scrollShift}px, 0, 0)` }">
-        <div class="flex w-max gap-5 rz-marquee-left hover:[animation-play-state:paused]">
+      <div class="flex w-max gap-5 rz-marquee-left hover:[animation-play-state:paused]">
         <RouterLink
           v-for="(job, idx) in [...rowOne, ...rowOne]"
           :key="`r1-${job.id}-${idx}`"
@@ -192,11 +189,9 @@ function goSearch() {
             <ArrowRight class="w-4 h-4 text-slate-400 group-hover:text-brand-pink group-hover:translate-x-1 transition-all shrink-0" />
           </div>
         </RouterLink>
-        </div>
       </div>
 
-      <div class="will-change-transform" :style="{ transform: `translate3d(${-scrollShift}px, 0, 0)` }">
-        <div class="flex w-max gap-5 rz-marquee-right hover:[animation-play-state:paused]">
+      <div class="flex w-max gap-5 rz-marquee-right hover:[animation-play-state:paused]">
         <RouterLink
           v-for="(job, idx) in [...rowTwo, ...rowTwo]"
           :key="`r2-${job.id}-${idx}`"
@@ -230,7 +225,6 @@ function goSearch() {
             <ArrowRight class="w-4 h-4 text-slate-400 group-hover:text-brand-pink group-hover:translate-x-1 transition-all shrink-0" />
           </div>
         </RouterLink>
-        </div>
       </div>
     </div>
 
