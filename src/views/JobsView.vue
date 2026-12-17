@@ -148,18 +148,24 @@ onMounted(fetchJobs)
               <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 v-model="searchQuery"
-                type="text"
+                type="search"
+                inputmode="search"
+                enterkeyhint="search"
+                autocomplete="off"
                 placeholder="Métier, mot-clé (ex: Boucher, Soudeur...)"
-                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input"
               />
             </div>
             <div class="md:col-span-4 relative">
               <MapPin class="w-4 h-4 text-brand-pink absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 v-model="locationQuery"
-                type="text"
+                type="search"
+                inputmode="search"
+                enterkeyhint="search"
+                autocomplete="address-level2"
                 placeholder="Ville ou code postal (ex: Nantes, 44...)"
-                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input"
               />
             </div>
             <div class="md:col-span-3">
@@ -199,25 +205,25 @@ onMounted(fetchJobs)
       </div>
     </section>
 
-    <section class="py-12 lg:py-16 bg-brand-cream min-h-[50vh]">
+    <section class="py-12 lg:py-16 bg-brand-cream min-h-[50dvh]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
           <p class="text-sm font-extrabold text-brand-royal">
             <span v-if="!loading">{{ filteredJobs.length }} offre(s) disponible(s)</span>
             <span v-else>Chargement des offres en cours...</span>
           </p>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <button
               v-if="hasActiveFilter"
               type="button"
-              class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-white border border-brand-lavender/50 text-brand-navy hover:border-brand-pink cursor-pointer"
+              class="inline-flex items-center gap-2 min-h-[44px] text-xs font-bold px-4 py-2 rounded-full bg-white border border-brand-lavender/50 text-brand-navy hover:border-brand-pink cursor-pointer"
               @click="resetFilters"
             >
               <RotateCcw class="w-3.5 h-3.5" /> Réinitialiser
             </button>
             <RouterLink
               to="/envoyer-mon-cv"
-              class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-pink hover:text-white transition-colors"
+              class="inline-flex items-center gap-2 min-h-[44px] text-xs font-bold px-4 py-2 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-pink hover:text-white transition-colors"
             >
               Candidature spontanée <ArrowRight class="w-3.5 h-3.5" />
             </RouterLink>

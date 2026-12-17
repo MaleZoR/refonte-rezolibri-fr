@@ -30,6 +30,8 @@ const selectedItem = computed(() =>
   departmentsWithCounts.value.find((d) => d.code === props.selectedDeptCode) || null
 )
 
+const activeDept = computed(() => hovered.value || selectedItem.value)
+
 function deptFill(dep) {
   if (props.selectedDeptCode === dep.code) return '#A9FE00'
   if (hovered.value?.code === dep.code) return dep.count > 0 ? '#FF4DBF' : '#D9C2FF'
@@ -38,7 +40,7 @@ function deptFill(dep) {
 </script>
 
 <template>
-  <div class="slash-card p-6 space-y-4">
+  <div class="slash-card p-4 sm:p-6 space-y-4">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <MapPin class="w-5 h-5 text-brand-pink shrink-0" />
@@ -50,7 +52,7 @@ function deptFill(dep) {
       <button
         v-if="props.selectedDeptCode"
         type="button"
-        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-soft text-brand-navy text-xs font-bold hover:bg-brand-lavender/50 transition-colors"
+        class="inline-flex items-center gap-1 min-h-[44px] px-4 rounded-full bg-brand-soft text-brand-navy text-xs font-bold hover:bg-brand-lavender/50 transition-colors"
         @click="emit('select-department', null)"
       >
         <RotateCcw class="w-3.5 h-3.5" />
@@ -58,21 +60,18 @@ function deptFill(dep) {
       </button>
     </div>
 
-    <div class="h-[60px] px-4 overflow-hidden rounded-xl bg-brand-cream border border-brand-lavender/40 text-xs font-semibold text-brand-navy flex items-center">
-      <span v-if="hovered" class="line-clamp-2 leading-snug">
-        {{ hovered.code }} – {{ hovered.name }} —
-        <template v-if="hovered.count > 0">
-          <strong class="text-brand-pink">{{ hovered.count }}</strong> manager(s)
+    <div class="min-h-[60px] py-2.5 px-4 rounded-xl bg-brand-cream border border-brand-lavender/40 text-xs font-semibold text-brand-navy flex items-center">
+      <span v-if="activeDept" class="leading-snug">
+        {{ activeDept.code }} – {{ activeDept.name }} —
+        <template v-if="activeDept.count > 0">
+          <strong class="text-brand-pink">{{ activeDept.count }}</strong> manager(s)
         </template>
         <template v-else>
           <strong class="text-brand-violet">Territoire disponible !</strong> Devenez le 1er Colibri
         </template>
       </span>
-      <span v-else-if="selectedItem" class="line-clamp-2 leading-snug">
-        Département sélectionné : <strong class="text-brand-royal">{{ selectedItem.code }} – {{ selectedItem.name }}</strong>
-      </span>
-      <span v-else class="text-slate-600 line-clamp-2 leading-snug">
-        Survolez ou cliquez sur un département pour filtrer ou revendiquer une zone.
+      <span v-else class="text-slate-600 leading-snug">
+        Touchez un département pour filtrer ou revendiquer une zone.
       </span>
     </div>
 

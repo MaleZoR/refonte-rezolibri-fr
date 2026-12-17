@@ -244,7 +244,7 @@ const steps = [
             <div v-if="featuredRecruiters.length" class="pt-2 space-y-3 w-full">
               <div
                 class="grid gap-3 w-full"
-                :class="recruiters.length > 5 ? 'grid-cols-6' : 'grid-cols-5'"
+                :class="recruiters.length > 5 ? 'grid-cols-4 sm:grid-cols-6' : 'grid-cols-4 sm:grid-cols-5'"
               >
                 <RouterLink
                   v-for="rec in featuredRecruiters"
@@ -315,7 +315,7 @@ const steps = [
                       <FileText class="w-4 h-4 text-brand-royal shrink-0" />
                       <span class="truncate">{{ form.cvName }}</span>
                     </span>
-                    <button type="button" class="text-slate-500 hover:text-brand-pink shrink-0 cursor-pointer" aria-label="Retirer le fichier" @click="clearFile">
+                    <button type="button" class="text-slate-500 hover:text-brand-pink shrink-0 cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2" aria-label="Retirer le fichier" @click="clearFile">
                       <X class="w-4 h-4" />
                     </button>
                   </div>
@@ -326,28 +326,28 @@ const steps = [
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="cv-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
-                    <input id="cv-prenom" v-model="form.prenom" required type="text" placeholder="Votre prénom" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                    <input id="cv-prenom" v-model="form.prenom" required type="text" autocomplete="given-name" enterkeyhint="next" placeholder="Votre prénom" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                   </div>
                   <div>
                     <label for="cv-nom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                    <input id="cv-nom" v-model="form.nom" required type="text" placeholder="Votre nom" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                    <input id="cv-nom" v-model="form.nom" required type="text" autocomplete="family-name" enterkeyhint="next" placeholder="Votre nom" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="cv-tel" class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                    <input id="cv-tel" v-model="form.telephone" required type="tel" placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                    <input id="cv-tel" v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                   </div>
                   <div>
                     <label for="cv-email" class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                    <input id="cv-email" v-model="form.email" required type="email" placeholder="vous@exemple.fr" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                    <input id="cv-email" v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="vous@exemple.fr" class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                   </div>
                 </div>
 
                 <div>
                   <label for="cv-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville / Département</label>
-                  <input id="cv-loc" v-model="form.localisation" type="text" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                  <input id="cv-loc" v-model="form.localisation" type="text" autocomplete="address-level2" enterkeyhint="done" placeholder="Ex : Nantes (44), Angers (49)..." class="w-full min-h-[48px] px-3.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                 </div>
 
                 <div>
@@ -361,7 +361,7 @@ const steps = [
                   />
                 </div>
 
-                <div v-if="selectedRecruiter" class="p-3.5 rounded-2xl bg-brand-soft/60 border border-brand-lavender/50 flex items-center justify-between gap-3">
+                <div v-if="selectedRecruiter" class="p-3.5 rounded-2xl bg-brand-soft/60 border border-brand-lavender/50 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
                     <img
                       v-if="selectedRecruiter.photo"
@@ -377,7 +377,7 @@ const steps = [
                   <a
                     v-if="selectedRecruiter.phone"
                     :href="`tel:${selectedRecruiter.phone.replace(/\s+/g, '')}`"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold shrink-0"
+                    class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold shrink-0"
                   >
                     <Phone class="w-3.5 h-3.5" /> {{ selectedRecruiter.phone }}
                   </a>
@@ -439,7 +439,7 @@ const steps = [
               Consultez nos opportunités actives en CDI, CDD et intérim ou contactez directement votre Manager local.
             </p>
           </div>
-          <div class="flex flex-wrap gap-3 shrink-0">
+          <div class="flex flex-wrap gap-3 lg:shrink-0">
             <RouterLink to="/offres" class="btn-primary">
               <span>Voir nos offres en cours</span>
               <ArrowRight class="w-4 h-4" />

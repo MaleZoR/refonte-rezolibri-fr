@@ -101,10 +101,10 @@ const filteredArticles = computed(() => {
                 </span>
               </div>
               <p class="text-xs font-bold text-brand-pink mb-1.5">{{ art.publishedDate }}</p>
-              <h2 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors leading-snug mb-2">
+              <h2 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors leading-snug mb-2 break-words">
                 {{ art.title }}
               </h2>
-              <p class="text-sm text-slate-600 leading-relaxed">{{ art.excerpt }}</p>
+              <p class="text-sm text-slate-600 leading-relaxed break-words">{{ art.excerpt }}</p>
             </div>
             <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-royal group-hover:text-brand-pink">
               <span>Lire l'article</span>

@@ -40,12 +40,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-brand-cream">
+  <div class="min-h-screen min-h-dvh overflow-x-clip flex flex-col bg-brand-cream">
     <AppHeader />
     <main class="flex-1">
       <RouterView />
     </main>
     <AppFooter />
-    <MobileQuickBar />
+    <MobileQuickBar v-if="!route.path.startsWith('/admin')" />
   </div>
 </template>

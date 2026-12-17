@@ -94,7 +94,7 @@ function goSearch() {
           <div class="flex flex-wrap gap-2 mb-3">
             <button
               type="button"
-              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              class="min-h-[48px] px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
               :class="searchTab === 'job' ? 'bg-brand-navy text-white shadow' : 'bg-white text-brand-navy border border-brand-lavender/40 hover:bg-brand-soft'"
               @click="searchTab = 'job'"
             >
@@ -102,7 +102,7 @@ function goSearch() {
             </button>
             <button
               type="button"
-              class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              class="min-h-[48px] px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
               :class="searchTab === 'recruiter' ? 'bg-brand-navy text-white shadow' : 'bg-white text-brand-navy border border-brand-lavender/40 hover:bg-brand-soft'"
               @click="searchTab = 'recruiter'"
             >
@@ -115,9 +115,12 @@ function goSearch() {
               <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 v-model="quickQuery"
-                type="text"
+                type="search"
+                inputmode="search"
+                enterkeyhint="search"
+                autocomplete="off"
                 :placeholder="searchTab === 'job' ? 'Quoi ? (métier, secteur...)' : 'Secteur ou expertise...'"
-                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-sm slash-input"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-base sm:text-sm slash-input"
               />
             </div>
             <div class="relative" :class="searchTab === 'job' ? 'sm:col-span-3' : 'sm:col-span-4'">
@@ -125,8 +128,11 @@ function goSearch() {
               <input
                 v-model="quickLocation"
                 type="text"
+                inputmode="text"
+                enterkeyhint="search"
+                autocomplete="address-level2"
                 placeholder="Où ? (ville, département)"
-                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-sm slash-input"
+                class="w-full min-h-[48px] pl-10 pr-3 rounded-xl border border-brand-lavender/50 bg-white text-base sm:text-sm slash-input"
               />
             </div>
             <div v-if="searchTab === 'job'" class="sm:col-span-3">
@@ -155,7 +161,7 @@ function goSearch() {
       <div class="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10" />
       <div class="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
-      <div class="flex w-max gap-5 rz-marquee-left hover:[animation-play-state:paused]">
+      <div class="flex w-max gap-5 rz-marquee-left hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
         <RouterLink
           v-for="(job, idx) in [...rowOne, ...rowOne]"
           :key="`r1-${job.id}-${idx}`"
@@ -181,7 +187,7 @@ function goSearch() {
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-brand-soft flex items-center justify-between gap-2">
-            <span v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-royal truncate">
+            <span v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="min-w-0 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-royal truncate">
               <UserCheck class="w-3.5 h-3.5 text-brand-pink shrink-0" />
               <span class="truncate">{{ recruiterByAgency[job.agencyUid].name }}</span>
             </span>
@@ -191,7 +197,7 @@ function goSearch() {
         </RouterLink>
       </div>
 
-      <div class="flex w-max gap-5 rz-marquee-right hover:[animation-play-state:paused]">
+      <div class="flex w-max gap-5 rz-marquee-right hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
         <RouterLink
           v-for="(job, idx) in [...rowTwo, ...rowTwo]"
           :key="`r2-${job.id}-${idx}`"
@@ -217,7 +223,7 @@ function goSearch() {
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-brand-soft flex items-center justify-between gap-2">
-            <span v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-royal truncate">
+            <span v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="min-w-0 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-royal truncate">
               <UserCheck class="w-3.5 h-3.5 text-brand-pink shrink-0" />
               <span class="truncate">{{ recruiterByAgency[job.agencyUid].name }}</span>
             </span>

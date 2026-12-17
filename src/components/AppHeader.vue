@@ -104,7 +104,7 @@ const headerWrapperStyle = computed(() => {
   const t = morph.value
   const pad = viewportWidth.value < 640 ? lerp(12, 0, t) : lerp(24, 0, t)
   return {
-    top: `${lerp(12, 0, t).toFixed(1)}px`,
+    top: `calc(${lerp(12, 0, t).toFixed(1)}px + env(safe-area-inset-top, 0px))`,
     paddingLeft: `${pad.toFixed(1)}px`,
     paddingRight: `${pad.toFixed(1)}px`,
     transform: headerRevealed.value ? 'translate3d(0, 0, 0)' : 'translate3d(0, -140%, 0)',
@@ -201,7 +201,7 @@ const burgerStyle = computed(() => {
       :style="barStyle"
     >
       <div class="max-w-7xl mx-auto w-full px-4 sm:px-7 flex items-center justify-between gap-4">
-        <RouterLink to="/" class="relative flex items-center shrink-0 h-8 sm:h-9" @click="mobileOpen = false">
+        <RouterLink to="/" class="relative flex items-center shrink-0 min-h-[44px] py-1" @click="mobileOpen = false">
           <img
             src="/images/rezolibri-logo.svg"
             alt="Logo Rézolibri"
@@ -219,7 +219,7 @@ const burgerStyle = computed(() => {
             width="155"
             height="36"
             decoding="async"
-            class="absolute inset-0 h-8 sm:h-9 w-auto object-contain pointer-events-none"
+            class="absolute left-0 top-1/2 -translate-y-1/2 h-8 sm:h-9 w-auto object-contain pointer-events-none"
             :style="{ opacity: morph.toFixed(3) }"
           />
         </RouterLink>
@@ -265,7 +265,7 @@ const burgerStyle = computed(() => {
 
         <button
           type="button"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border hover:bg-white/10"
+          class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border hover:bg-white/10 active:scale-95 transition-transform"
           :style="burgerStyle"
           :aria-expanded="mobileOpen"
           aria-label="Ouvrir le menu"
@@ -290,7 +290,7 @@ const burgerStyle = computed(() => {
 
     <div
       v-if="mobileOpen"
-      class="lg:hidden max-w-7xl mx-auto mt-2 pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-[18px] border border-brand-lavender/40 px-4 py-5 space-y-2 text-brand-navy shadow-2xl"
+      class="lg:hidden max-w-7xl mx-auto mt-2 pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-[18px] border border-brand-lavender/40 px-4 py-5 pb-safe space-y-2 text-brand-navy shadow-2xl max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
     >
       <RouterLink
         v-for="item in siteConfig.navigation"
@@ -311,14 +311,14 @@ const burgerStyle = computed(() => {
       <div class="pt-2 grid grid-cols-2 gap-2.5">
         <RouterLink
           to="/simulateur?src=header-mobile"
-          class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full border-2 border-brand-navy/25 text-brand-navy font-extrabold text-sm w-full"
+          class="inline-flex items-center justify-center min-h-[48px] px-3 sm:px-6 rounded-full border-2 border-brand-navy/25 text-brand-navy font-extrabold text-sm w-full active:scale-95 transition-transform"
           @click="mobileOpen = false"
         >
           Simuler
         </RouterLink>
         <RouterLink
           :to="siteConfig.ctaNav.to"
-          class="btn-primary w-full justify-center"
+          class="btn-primary w-full justify-center px-3 sm:px-6"
           @click="mobileOpen = false"
         >
           <span>{{ siteConfig.ctaNav.label }}</span>

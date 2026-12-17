@@ -86,7 +86,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="py-16 lg:py-24 bg-brand-cream">
+  <section class="py-16 lg:py-24 bg-brand-cream overflow-x-clip">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-2xl">

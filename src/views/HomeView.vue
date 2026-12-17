@@ -325,7 +325,7 @@ function slideTeam(dir) {
         v-if="canLoadVideo"
         type="button"
         aria-label="Lire ou mettre en pause la vidéo"
-        class="absolute bottom-5 right-5 z-20 w-10 h-10 rounded-full bg-brand-navy/80 hover:bg-brand-pink text-white border border-white/25 backdrop-blur flex items-center justify-center transition-colors shadow-lg cursor-pointer"
+        class="absolute bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-brand-navy/80 hover:bg-brand-pink text-white border border-white/25 backdrop-blur flex items-center justify-center transition-colors shadow-lg cursor-pointer"
         @click="toggleHeroVideo"
       >
         <Pause v-if="videoPlaying" class="w-4 h-4" />
@@ -337,7 +337,7 @@ function slideTeam(dir) {
             <Sparkles class="w-4 h-4 text-brand-pink" />
             Votre réseau de recrutement humain &amp; local
           </span>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight break-words">
             <span class="block hero-line-enter hero-delay-1">Révélez votre <HighlightWord variant="stabilo" tone="pink">potentiel</HighlightWord>,</span>
             <span class="block hero-line-enter hero-delay-2 mt-1">boostez votre avenir pro</span>
           </h1>
@@ -388,7 +388,7 @@ function slideTeam(dir) {
             class="rz-tilt-card group block rounded-2xl bg-white p-5 border-2 border-brand-lavender/40 shadow-card hover:border-brand-pink"
           >
             <div class="flex items-center justify-between gap-4">
-              <div class="space-y-1.5">
+              <div class="min-w-0 space-y-1.5">
                 <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider" :class="card.badgeClass">
                   {{ card.num }} • {{ card.tag }}
                 </span>
@@ -419,7 +419,7 @@ function slideTeam(dir) {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <RouterLink to="/espace-recruteurs" class="block slash-cta-card group">
           <div class="flex items-center justify-between gap-4">
-            <div>
+            <div class="min-w-0">
               <p class="text-xs font-extrabold uppercase tracking-wider opacity-80">Devenir manager de carrières</p>
               <p class="text-lg sm:text-xl font-extrabold mt-0.5">Je me lance avec Rézolibri — indépendant, mais jamais seul !</p>
             </div>
@@ -454,7 +454,7 @@ function slideTeam(dir) {
             <div class="w-11 h-11 rounded-2xl bg-brand-lime/15 flex items-center justify-center mb-4">
               <MapPin class="w-6 h-6 text-brand-lime" />
             </div>
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lime leading-none">
+            <p class="text-5xl sm:text-7xl font-extrabold text-brand-lime leading-none">
               +<span class="tabular-nums">{{ displayDepts }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Départements couverts par nos managers de carrières</p>
@@ -464,7 +464,7 @@ function slideTeam(dir) {
             <div class="w-11 h-11 rounded-2xl bg-brand-pink/15 flex items-center justify-center mb-4">
               <Briefcase class="w-6 h-6 text-brand-pink" />
             </div>
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-pink leading-none">
+            <p class="text-5xl sm:text-7xl font-extrabold text-brand-pink leading-none">
               +<span class="tabular-nums">{{ displayJobs }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Offres d'emploi actualisées en direct partout en France</p>
@@ -474,7 +474,7 @@ function slideTeam(dir) {
             <div class="w-11 h-11 rounded-2xl bg-brand-lavender/15 flex items-center justify-center mb-4">
               <Layers class="w-6 h-6 text-brand-lavender" />
             </div>
-            <p class="text-6xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
+            <p class="text-5xl sm:text-7xl font-extrabold text-brand-lavender leading-none">
               +<span class="tabular-nums">{{ displayDomains }}</span>
             </p>
             <p class="mt-3 text-base font-bold text-slate-200">Grands secteurs d'expertise du BTP au Tertiaire</p>

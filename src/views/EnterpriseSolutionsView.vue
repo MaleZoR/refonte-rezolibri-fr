@@ -96,7 +96,7 @@ function toggleSection(idx) {
           id="solution-viewer"
           class="slash-card p-6 sm:p-10 lg:p-12 bg-white grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start scroll-mt-28"
         >
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-7 min-w-0 space-y-6">
             <div class="space-y-2">
               <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-royal text-white text-xs font-extrabold">
                 Solution {{ activeSolution.number }}
@@ -122,7 +122,7 @@ function toggleSection(idx) {
               >
                 <button
                   type="button"
-                  class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  class="w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                   @click="toggleSection(idx)"
                 >
                   <span class="font-extrabold text-sm sm:text-base text-brand-navy">{{ sec.title }}</span>
@@ -149,7 +149,7 @@ function toggleSection(idx) {
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-brand-soft/60 rounded-3xl p-6 sm:p-7 border border-brand-lavender/40 space-y-5 lg:sticky lg:top-28">
+          <div class="lg:col-span-5 min-w-0 bg-brand-soft/60 rounded-3xl p-6 sm:p-7 border border-brand-lavender/40 space-y-5 lg:sticky lg:top-28">
             <img
               :src="activeSolution.image"
               :alt="activeSolution.title"

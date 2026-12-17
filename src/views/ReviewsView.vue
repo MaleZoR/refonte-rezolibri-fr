@@ -73,7 +73,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div class="bg-brand-cream min-h-screen">
+  <div class="bg-brand-cream min-h-screen min-h-dvh">
     <section class="bg-brand-navy text-white pt-32 pb-14 lg:pt-36 lg:pb-20">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
@@ -122,8 +122,10 @@ async function handleSubmit() {
                   v-model="form.authorName"
                   type="text"
                   required
+                  autocomplete="name"
+                  enterkeyhint="next"
                   placeholder="Ex. Camille D."
-                  class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
+                  class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-base sm:text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
                 />
               </div>
 
@@ -135,8 +137,10 @@ async function handleSubmit() {
                   id="authorRole"
                   v-model="form.authorRole"
                   type="text"
+                  autocomplete="organization-title"
+                  enterkeyhint="next"
                   placeholder="Ex. Conducteur de travaux — Angers"
-                  class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
+                  class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-base sm:text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
                 />
               </div>
             </div>
@@ -156,13 +160,13 @@ async function handleSubmit() {
               <span class="block text-sm font-bold text-brand-navy mb-2">
                 Votre note <span class="text-brand-pink">*</span>
               </span>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <button
                   v-for="star in 5"
                   :key="star"
                   type="button"
                   :aria-label="`${star} étoile${star > 1 ? 's' : ''}`"
-                  class="p-1.5 rounded-xl hover:bg-brand-soft transition-colors"
+                  class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-xl hover:bg-brand-soft transition-colors"
                   @mouseenter="hoverRating = star"
                   @mouseleave="hoverRating = 0"
                   @click="form.rating = star"
@@ -189,15 +193,16 @@ async function handleSubmit() {
                 v-model="form.comment"
                 rows="4"
                 required
+                enterkeyhint="send"
                 placeholder="Racontez votre expérience avec Rézolibri..."
-                class="w-full p-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
+                class="w-full p-4 rounded-xl bg-white border-2 border-brand-lavender/50 text-base sm:text-sm font-semibold text-brand-ink focus:border-brand-pink focus:outline-none"
               />
             </div>
 
             <div class="pt-1">
               <RzCheckbox v-model="form.rgpd">
                 J'accepte que mon avis soit publié sur le site Rézolibri conformément à la
-                <RouterLink to="/mentions-legales" class="underline text-brand-royal hover:text-brand-pink">
+                <RouterLink to="/mentions-legales" class="inline-block py-1.5 underline text-brand-royal hover:text-brand-pink">
                   politique de confidentialité
                 </RouterLink>. <span class="text-brand-pink">*</span>
               </RzCheckbox>

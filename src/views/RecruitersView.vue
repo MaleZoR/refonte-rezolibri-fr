@@ -125,9 +125,12 @@ const filteredRecruiters = computed(() => {
             <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               v-model="searchText"
-              type="text"
+              type="search"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
               placeholder="Nom, ville, secteur..."
-              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input"
+              class="w-full min-h-[48px] pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input"
             />
           </div>
           <RzSelect
@@ -150,7 +153,7 @@ const filteredRecruiters = computed(() => {
 
     <section class="py-12 lg:py-16 bg-brand-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-28">
           <FranceMap
             :recruiters="mapRecruiters"
             :selected-dept-code="activeDeptCode"
@@ -158,7 +161,7 @@ const filteredRecruiters = computed(() => {
           />
         </div>
 
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 min-w-0">
           <p class="text-sm font-extrabold text-brand-royal mb-5">
             <span v-if="loading">Chargement des managers de carrières...</span>
             <span v-else>{{ filteredRecruiters.length }} manager(s) de carrières affiché(s)</span>
@@ -197,7 +200,7 @@ const filteredRecruiters = computed(() => {
                 <RouterLink to="/espace-recruteurs#simulateur" class="btn-slash-outline">
                   Simuler mes revenus
                 </RouterLink>
-                <button type="button" class="text-xs font-bold text-slate-300 hover:text-white underline px-3" @click="resetFilters">
+                <button type="button" class="inline-flex items-center min-h-[44px] text-xs font-bold text-slate-300 hover:text-white underline px-3" @click="resetFilters">
                   Voir tous les managers
                 </button>
               </div>
@@ -225,7 +228,7 @@ const filteredRecruiters = computed(() => {
           </div>
 
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <article v-for="rec in filteredRecruiters" :key="rec.id" class="slash-card p-6 flex flex-col justify-between">
+            <article v-for="rec in filteredRecruiters" :key="rec.id" class="slash-card p-6 flex flex-col justify-between min-w-0">
               <div class="space-y-4">
                 <div class="flex items-center gap-4">
                   <img
@@ -241,7 +244,7 @@ const filteredRecruiters = computed(() => {
                   >
                     {{ rec.initials }}
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <h2 class="text-xl font-extrabold text-brand-navy">{{ rec.name }}</h2>
                     <p class="text-sm font-semibold text-brand-pink flex items-center gap-1 mt-0.5">
                       <MapPin class="w-4 h-4 shrink-0" />

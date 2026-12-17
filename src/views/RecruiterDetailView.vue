@@ -204,11 +204,11 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <div v-if="loading" class="min-h-screen bg-brand-cream pt-36 pb-20 px-4">
+    <div v-if="loading" class="min-h-dvh bg-brand-cream pt-36 pb-20 px-4">
       <div class="max-w-5xl mx-auto h-72 rounded-3xl bg-white animate-pulse" />
     </div>
 
-    <div v-else-if="notFound || !recruiter" class="min-h-screen bg-brand-cream pt-36 pb-20 px-4 text-center">
+    <div v-else-if="notFound || !recruiter" class="min-h-dvh bg-brand-cream pt-36 pb-20 px-4 text-center">
       <div class="max-w-xl mx-auto slash-card p-10 space-y-5">
         <h1 class="text-3xl font-extrabold text-brand-navy">Manager de carrières introuvable</h1>
         <p class="text-slate-600">Ce profil n'est plus actif ou l'adresse est incorrecte.</p>
@@ -220,10 +220,10 @@ onUnmounted(() => {
       <!-- HERO PROFIL FAÇON SLASH + COULEURS RÉZOLIBRI -->
       <section class="bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <nav aria-label="Fil d'Ariane" class="text-xs font-bold text-slate-300 flex items-center gap-2">
-            <RouterLink to="/" class="hover:text-white">Accueil</RouterLink>
+          <nav aria-label="Fil d'Ariane" class="text-xs font-bold text-slate-300 flex flex-wrap items-center gap-2">
+            <RouterLink to="/" class="inline-flex items-center min-h-[44px] hover:text-white">Accueil</RouterLink>
             <span>/</span>
-            <RouterLink to="/recruteurs" class="hover:text-white">Managers de carrières</RouterLink>
+            <RouterLink to="/recruteurs" class="inline-flex items-center min-h-[44px] hover:text-white">Managers de carrières</RouterLink>
             <span>/</span>
             <span class="text-brand-lime">{{ recruiter.name }}</span>
           </nav>
@@ -375,16 +375,16 @@ onUnmounted(() => {
               <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom / Prénom *</label>
-                <input v-model="form.nom" required type="text" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                <input v-model="form.nom" required type="text" autocomplete="name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                  <input v-model="form.email" required type="email" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                  <input v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                  <input v-model="form.telephone" required type="tel" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+                  <input v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
                 </div>
               </div>
               <div>
@@ -393,7 +393,7 @@ onUnmounted(() => {
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Message *</label>
-                <textarea v-model="form.message" required rows="4" class="w-full p-3.5 rounded-xl border border-slate-300 slash-input" />
+                <textarea v-model="form.message" required rows="4" enterkeyhint="done" class="w-full p-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <RzCheckbox v-model="form.rgpd">
                 J'accepte que mes données soient traitées par COLIBRI SOLUTION RH (RGPD). *
@@ -481,9 +481,9 @@ onUnmounted(() => {
       <!-- MAILLAGE INTERNE AUTRES MANAGERS -->
       <section v-if="others.length" class="py-14 bg-brand-soft">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between gap-4 mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-8">
             <h2 class="text-2xl font-extrabold text-brand-navy">Autres managers de carrières Rézolibri</h2>
-            <RouterLink to="/recruteurs" class="text-sm font-extrabold text-brand-navy hover:text-brand-pink">
+            <RouterLink to="/recruteurs" class="inline-flex items-center min-h-[44px] shrink-0 text-sm font-extrabold text-brand-navy hover:text-brand-pink">
               Voir tout l'annuaire →
             </RouterLink>
           </div>

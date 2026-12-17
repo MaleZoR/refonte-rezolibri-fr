@@ -154,17 +154,19 @@ async function confirmDelete() {
             v-model="newDepartment.code"
             required
             type="text"
+            autocomplete="off"
             placeholder="49"
-            class="w-full sm:w-24 min-h-[46px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-sm font-bold slash-input"
+            class="w-full sm:w-24 min-h-[48px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm font-bold slash-input"
           />
           <input
             v-model="newDepartment.label"
             required
             type="text"
+            autocomplete="off"
             placeholder="49 – Maine-et-Loire"
-            class="flex-1 min-h-[46px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-sm slash-input"
+            class="flex-1 min-h-[48px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
           />
-          <button type="submit" :disabled="newDepartment.saving" class="btn-primary px-4 min-h-[46px] shrink-0">
+          <button type="submit" :disabled="newDepartment.saving" class="btn-primary px-4 min-h-[48px] shrink-0 justify-center">
             <Plus class="w-4 h-4" />
             <span>Ajouter</span>
           </button>
@@ -195,7 +197,7 @@ async function confirmDelete() {
               <button
                 type="button"
                 aria-label="Supprimer le département"
-                class="w-9 h-9 rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
+                class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
                 @click="pendingDelete = dept"
               >
                 <Trash2 class="w-4 h-4" />
@@ -225,10 +227,11 @@ async function confirmDelete() {
             v-model="newDomain.label"
             required
             type="text"
+            autocomplete="off"
             placeholder="Ex : BTP & Construction"
-            class="flex-1 min-h-[46px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-sm slash-input"
+            class="flex-1 min-h-[48px] px-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
           />
-          <button type="submit" :disabled="newDomain.saving" class="btn-primary px-4 min-h-[46px] shrink-0">
+          <button type="submit" :disabled="newDomain.saving" class="btn-primary px-4 min-h-[48px] shrink-0 justify-center">
             <Plus class="w-4 h-4" />
             <span>Ajouter</span>
           </button>
@@ -240,7 +243,7 @@ async function confirmDelete() {
             :key="domain.id"
             class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-brand-cream border border-brand-lavender/35"
           >
-            <span class="text-sm font-bold text-brand-navy truncate">{{ domain.label }}</span>
+            <span class="min-w-0 flex-1 text-sm font-bold text-brand-navy truncate">{{ domain.label }}</span>
 
             <div class="flex items-center gap-3 shrink-0">
               <RzCheckbox
@@ -252,7 +255,7 @@ async function confirmDelete() {
               <button
                 type="button"
                 aria-label="Supprimer le domaine"
-                class="w-9 h-9 rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
+                class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
                 @click="pendingDelete = domain"
               >
                 <Trash2 class="w-4 h-4" />

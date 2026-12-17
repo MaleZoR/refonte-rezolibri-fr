@@ -157,7 +157,7 @@ onMounted(loadAll)
           ]"
           :key="tab.id"
           type="button"
-          class="px-4 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
+          class="min-h-[44px] px-4 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
           :class="subTab === tab.id ? 'bg-brand-pink text-white' : 'bg-white text-brand-navy border border-brand-lavender/50'"
           @click="subTab = tab.id"
         >
@@ -174,12 +174,12 @@ onMounted(loadAll)
     <!-- SOUS-VUE 1 : STATS & ENTONNOIR -->
     <div v-if="subTab === 'stats'" class="space-y-6">
       <div class="slash-card p-4 bg-white flex flex-wrap items-center gap-3">
-        <div class="w-52">
+        <div class="w-full sm:w-52">
           <RzSelect v-model="filterSource" :options="sourceOptions" placeholder="Provenance" />
         </div>
-        <input v-model="filterFrom" type="date" class="slash-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-        <input v-model="filterTo" type="date" class="slash-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-        <button type="button" class="btn-primary text-xs cursor-pointer" @click="loadAll">Filtrer</button>
+        <input v-model="filterFrom" type="date" class="slash-input min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs w-full sm:w-auto" />
+        <input v-model="filterTo" type="date" class="slash-input min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs w-full sm:w-auto" />
+        <button type="button" class="btn-primary min-h-[44px] w-full sm:w-auto justify-center text-xs cursor-pointer" @click="loadAll">Filtrer</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -231,7 +231,7 @@ onMounted(loadAll)
         <div class="slash-card p-6 bg-white space-y-4">
           <h3 class="text-base font-extrabold text-brand-navy">Activité journalière</h3>
           <div v-if="!stats.dailyStats.length" class="text-xs text-slate-400">Aucune donnée sur cette période.</div>
-          <div v-else class="flex items-end gap-1.5 h-40 pt-4">
+          <div v-else class="flex items-end gap-1.5 h-40 pt-4 overflow-x-auto">
             <div
               v-for="d in stats.dailyStats.slice(-24)"
               :key="d.day"
@@ -252,7 +252,24 @@ onMounted(loadAll)
 
       <div class="slash-card p-6 bg-white overflow-x-auto">
         <h3 class="text-base font-extrabold text-brand-navy mb-4">Performance par provenance</h3>
-        <table class="w-full text-xs text-left">
+        <div class="md:hidden space-y-2.5">
+          <div
+            v-for="s in stats.sourceFunnel"
+            :key="`m-${s.source}`"
+            class="p-3.5 rounded-2xl bg-brand-cream border border-brand-soft space-y-2 text-xs"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-brand-navy">{{ s.source }}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-pinkSoft text-brand-pink font-extrabold">{{ s.leads }} leads</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1 border-t border-brand-soft">
+              <div><span class="block text-[10px] text-slate-400 uppercase">Étape 1</span><span class="font-bold text-brand-navy">{{ s.step1 }}</span></div>
+              <div><span class="block text-[10px] text-slate-400 uppercase">Étape 2</span><span class="font-bold text-brand-navy">{{ s.step2 }}</span></div>
+              <div><span class="block text-[10px] text-slate-400 uppercase">Étape 3</span><span class="font-bold text-brand-navy">{{ s.step3 }}</span></div>
+            </div>
+          </div>
+        </div>
+        <table class="hidden md:table w-full text-xs text-left">
           <thead class="text-slate-400 uppercase border-b border-brand-soft">
             <tr>
               <th class="py-2 pr-4">Source</th>
@@ -285,8 +302,39 @@ onMounted(loadAll)
         </button>
       </div>
 
+      <div class="md:hidden space-y-2.5">
+        <div
+          v-for="l in leads"
+          :key="`m-${l.id}`"
+          class="p-4 rounded-2xl bg-brand-cream border border-brand-soft space-y-2 text-xs"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-extrabold text-brand-navy text-sm">{{ l.prenom }} {{ l.nom }}</p>
+              <p class="text-slate-500">{{ String(l.createdAt || '').slice(0, 16) }}</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Supprimer ce lead"
+              class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-brand-pink hover:bg-brand-pinkSoft cursor-pointer shrink-0"
+              @click="pendingDelete = { type: 'leads', id: l.id }"
+            >
+              <Trash2 class="w-4 h-4" />
+            </button>
+          </div>
+          <div class="space-y-0.5 text-slate-600">
+            <p class="truncate">{{ l.email }}</p>
+            <p>{{ l.telephone }} • {{ l.codePostal }} {{ l.ville }}</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-brand-soft">
+            <span class="font-bold text-brand-royal">{{ l.etp }} ETP — {{ Math.round(l.revenuNet).toLocaleString('fr-FR') }} €</span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-soft text-brand-navy font-bold">{{ l.source }}</span>
+          </div>
+        </div>
+      </div>
+
       <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left">
+        <table class="hidden md:table w-full text-xs text-left">
           <thead class="text-slate-400 uppercase border-b border-brand-soft">
             <tr>
               <th class="py-2 pr-3">Date</th>
@@ -316,7 +364,7 @@ onMounted(loadAll)
               <td class="py-3 text-right">
                 <button
                   type="button"
-                  class="p-2 rounded-lg text-brand-pink hover:bg-brand-pinkSoft cursor-pointer"
+                  class="w-11 h-11 inline-flex items-center justify-center rounded-lg text-brand-pink hover:bg-brand-pinkSoft cursor-pointer"
                   @click="pendingDelete = { type: 'leads', id: l.id }"
                 >
                   <Trash2 class="w-4 h-4" />
@@ -335,24 +383,24 @@ onMounted(loadAll)
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label class="space-y-1 text-xs font-bold text-brand-navy">
             <span>Marge / ETP (€ HT)</span>
-            <input v-model.number="config.marginPerEtp" type="number" step="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 slash-input" />
+            <input v-model.number="config.marginPerEtp" type="number" inputmode="numeric" step="1" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm slash-input" />
           </label>
           <label class="space-y-1 text-xs font-bold text-brand-navy">
             <span>Accès Plateforme (€ HT)</span>
-            <input v-model.number="config.platformFee" type="number" step="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 slash-input" />
+            <input v-model.number="config.platformFee" type="number" inputmode="numeric" step="1" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm slash-input" />
           </label>
           <label class="space-y-1 text-xs font-bold text-brand-navy">
             <span>Taux objectif (ex: 0.256)</span>
-            <input v-model.number="config.ambitionTaxRate" type="number" step="0.001" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 slash-input" />
+            <input v-model.number="config.ambitionTaxRate" type="number" inputmode="decimal" step="0.001" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm slash-input" />
           </label>
           <label class="space-y-1 text-xs font-bold text-brand-navy">
             <span>Email notification interne</span>
-            <input v-model="config.notifyEmail" type="email" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 slash-input" />
+            <input v-model="config.notifyEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm slash-input" />
           </label>
         </div>
         <label class="block space-y-1 text-xs font-bold text-brand-navy">
           <span>Lien Calendly de prise de RDV</span>
-          <input v-model="config.calendlyUrl" type="url" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 slash-input" />
+          <input v-model="config.calendlyUrl" type="url" inputmode="url" autocomplete="url" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm slash-input" />
         </label>
         <div class="flex items-center justify-between gap-3">
           <span class="text-xs font-bold text-brand-royal">{{ feedback }}</span>
@@ -365,14 +413,15 @@ onMounted(loadAll)
 
       <div class="slash-card p-6 bg-white space-y-4">
         <h3 class="text-base font-extrabold text-brand-navy">Liens de campagnes (?src=)</h3>
-        <form class="flex gap-2" @submit.prevent="createCampaign">
+        <form class="flex flex-col sm:flex-row gap-2" @submit.prevent="createCampaign">
           <input
             v-model="newCampaignName"
             type="text"
+            autocomplete="off"
             placeholder="Ex: linkedin-janvier"
-            class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 text-xs slash-input"
+            class="flex-1 min-h-[48px] px-3 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs slash-input"
           />
-          <button type="submit" class="btn-lime text-xs cursor-pointer">
+          <button type="submit" class="btn-lime min-h-[48px] justify-center text-xs cursor-pointer">
             <Plus class="w-4 h-4" />
             <span>Créer</span>
           </button>
@@ -388,11 +437,11 @@ onMounted(loadAll)
               <p class="text-slate-500 truncate">{{ c.url }}</p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" class="p-2 rounded-lg hover:bg-brand-soft text-brand-royal cursor-pointer" @click="copyUrl(c)">
+              <button type="button" class="w-11 h-11 inline-flex items-center justify-center rounded-lg hover:bg-brand-soft text-brand-royal cursor-pointer" @click="copyUrl(c)">
                 <Check v-if="copiedId === c.id" class="w-4 h-4 text-brand-navy" />
                 <Copy v-else class="w-4 h-4" />
               </button>
-              <button type="button" class="p-2 rounded-lg hover:bg-brand-pinkSoft text-brand-pink cursor-pointer" @click="pendingDelete = { type: 'campaigns', id: c.id }">
+              <button type="button" class="w-11 h-11 inline-flex items-center justify-center rounded-lg hover:bg-brand-pinkSoft text-brand-pink cursor-pointer" @click="pendingDelete = { type: 'campaigns', id: c.id }">
                 <Trash2 class="w-4 h-4" />
               </button>
             </div>

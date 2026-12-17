@@ -15,7 +15,7 @@ import { legalSections } from '../data/legal'
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <article v-for="sec in legalSections" :key="sec.title" class="slash-card p-6 sm:p-8 space-y-3">
           <h2 class="text-xl font-extrabold text-brand-navy">{{ sec.title }}</h2>
-          <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+          <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5 break-words [overflow-wrap:anywhere]">
             <li v-for="item in sec.items" :key="item">{{ item }}</li>
           </ul>
         </article>

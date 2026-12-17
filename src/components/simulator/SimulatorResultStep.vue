@@ -97,7 +97,7 @@ async function handleUnlock() {
 
 <template>
   <div class="space-y-8">
-    <div class="rounded-3xl bg-brand-navy text-white p-7 sm:p-8 relative overflow-hidden">
+    <div class="rounded-3xl bg-brand-navy text-white p-5 sm:p-8 relative overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider">
@@ -173,25 +173,25 @@ async function handleUnlock() {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input v-model="lead.prenom" required type="text" placeholder="Prénom *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.nom" required type="text" placeholder="Nom *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.email" required type="email" placeholder="Email professionnel ou perso *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.telephone" required type="tel" placeholder="Téléphone *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.codePostal" required type="text" placeholder="Code postal *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.ville" required type="text" placeholder="Ville *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.experienceSecteur" required type="text" placeholder="Expérience RH / Intérim *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
-        <input v-model="lead.experienceDevComm" required type="text" placeholder="Expérience développement commercial *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-sm" />
+        <input v-model="lead.prenom" required type="text" autocomplete="given-name" placeholder="Prénom *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.nom" required type="text" autocomplete="family-name" placeholder="Nom *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.email" required type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="Email professionnel ou perso *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.telephone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="Téléphone *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.codePostal" required type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Code postal *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.ville" required type="text" autocomplete="address-level2" placeholder="Ville *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.experienceSecteur" required type="text" autocomplete="off" placeholder="Expérience RH / Intérim *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
+        <input v-model="lead.experienceDevComm" required type="text" autocomplete="off" placeholder="Expérience développement commercial *" class="slash-input min-h-[48px] px-4 rounded-xl border border-slate-200 text-base sm:text-sm" />
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-4 rounded-2xl bg-brand-cream border border-brand-soft flex items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-brand-cream border border-brand-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span class="text-xs font-bold text-brand-navy">Travail hybride souhaité ?</span>
-          <div class="flex gap-1.5">
+          <div class="flex gap-2">
             <button
               v-for="opt in ['Oui', 'Non']"
               :key="`hyb-${opt}`"
               type="button"
-              class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
+              class="min-h-[44px] min-w-[52px] px-4 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
               :class="lead.travailHybride === opt ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy border border-slate-200'"
               @click="lead.travailHybride = opt"
             >
@@ -199,14 +199,14 @@ async function handleUnlock() {
             </button>
           </div>
         </div>
-        <div class="p-4 rounded-2xl bg-brand-cream border border-brand-soft flex items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-brand-cream border border-brand-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span class="text-xs font-bold text-brand-navy">Envisagez-vous l'entrepreneuriat ?</span>
-          <div class="flex gap-1.5">
+          <div class="flex gap-2">
             <button
               v-for="opt in ['Oui', 'Non']"
               :key="`ent-${opt}`"
               type="button"
-              class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
+              class="min-h-[44px] min-w-[52px] px-4 py-1.5 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
               :class="lead.envisageEntrepreneur === opt ? 'bg-brand-navy text-white' : 'bg-white text-brand-navy border border-slate-200'"
               @click="lead.envisageEntrepreneur = opt"
             >
@@ -220,12 +220,12 @@ async function handleUnlock() {
         {{ submitError }}
       </p>
 
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" class="btn-secondary cursor-pointer" @click="emit('prev')">
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button type="button" class="btn-secondary w-full sm:w-auto text-center justify-center cursor-pointer" @click="emit('prev')">
           <ArrowLeft class="w-4 h-4" />
           <span>Modifier mes charges</span>
         </button>
-        <button type="submit" :disabled="submitting" class="btn-lime cursor-pointer disabled:opacity-60">
+        <button type="submit" :disabled="submitting" class="btn-lime w-full sm:w-auto text-center justify-center cursor-pointer disabled:opacity-60">
           <span>{{ submitting ? 'Génération en cours...' : 'Débloquer mon revenu & télécharger le PDF' }}</span>
         </button>
       </div>

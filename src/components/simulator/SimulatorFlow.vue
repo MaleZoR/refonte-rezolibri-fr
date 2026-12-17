@@ -77,7 +77,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="slash-card p-6 sm:p-10 bg-white border-2 border-brand-soft shadow-xl space-y-8">
+  <div class="slash-card p-4 sm:p-10 bg-white border-2 border-brand-soft shadow-xl space-y-8">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-soft">
       <div>
         <span class="section-tag">Simulateur officiel Rézolibri</span>
@@ -86,12 +86,12 @@ onMounted(async () => {
         </h2>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 shrink-0 overflow-x-auto max-w-full">
         <button
           v-for="s in stepsMeta"
           :key="s.num"
           type="button"
-          class="inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
           :class="step === s.num ? 'bg-brand-navy text-white shadow' : step > s.num ? 'bg-brand-limeSoft text-brand-navy' : 'bg-brand-soft/60 text-slate-500'"
           @click="goToStep(s.num)"
         >

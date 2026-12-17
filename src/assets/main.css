@@ -10,15 +10,25 @@
   }
 
   body {
-    padding-bottom: env(safe-area-inset-bottom);
     background-color: #FCFAF7;
     color: #232034;
     overflow-x: clip;
   }
 
   * {
+    -webkit-tap-highlight-color: transparent;
     scrollbar-width: thin;
     scrollbar-color: #7607ED #F0E5FF;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="checkbox"] {
+    touch-action: manipulation;
   }
 
   *::-webkit-scrollbar {
@@ -55,7 +65,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-gradient-to-r from-brand-pink to-brand-pinkHover shadow-glow hover:opacity-95 active:scale-[0.99] transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-white bg-gradient-to-r from-brand-pink to-brand-pinkHover shadow-glow hover:opacity-95 active:scale-95 transition-all duration-300;
   }
 
   .btn-purple {
@@ -63,11 +73,11 @@
   }
 
   .btn-lime {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-extrabold text-brand-ink bg-brand-lime hover:bg-brand-limeHover transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-extrabold text-brand-ink bg-brand-lime hover:bg-brand-limeHover active:scale-95 transition-all duration-300;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-brand-navy bg-white border-2 border-brand-navy/25 hover:border-brand-violet hover:bg-brand-soft transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-brand-navy bg-white border-2 border-brand-navy/25 hover:border-brand-violet hover:bg-brand-soft active:scale-95 transition-all duration-300;
   }
 
   .btn-cyan {
@@ -75,11 +85,11 @@
   }
 
   .btn-slash-outline {
-    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full font-bold text-sm border border-brand-lime text-brand-lime bg-transparent hover:bg-brand-lime hover:text-brand-ink transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2 rounded-full font-bold text-sm border border-brand-lime text-brand-lime bg-transparent hover:bg-brand-lime hover:text-brand-ink active:scale-95 transition-colors duration-300;
   }
 
   .btn-slash-invert {
-    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full font-bold text-sm bg-brand-pink text-white border border-brand-pink hover:bg-brand-navy hover:text-brand-pink transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 rounded-full font-bold text-sm bg-brand-pink text-white border border-brand-pink hover:bg-brand-navy hover:text-brand-pink active:scale-95 transition-colors duration-300;
   }
 
   .slash-cta-card {
@@ -206,7 +216,7 @@
   }
 
   .btn-close-modal {
-    @apply w-10 h-10 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors duration-200;
+    @apply w-12 h-12 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white active:scale-95 flex items-center justify-center transition-colors duration-200;
   }
 
   .rz-tilt-card {
@@ -244,5 +254,31 @@
     .rz-tilt-card::after {
       display: none;
     }
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  .modal-scroll-container {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 767px) {
+  .crisp-client .cc-1brb6,
+  .crisp-client [data-full-view="false"] {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }

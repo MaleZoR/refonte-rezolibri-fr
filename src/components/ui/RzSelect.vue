@@ -66,7 +66,7 @@ onUnmounted(() => {
       type="button"
       :aria-label="props.ariaLabel"
       :aria-expanded="open"
-      class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 text-left text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200"
+      class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 text-left text-base sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200"
       :class="open
         ? 'border-brand-pink shadow-[0_0_0_4px_rgba(255,77,191,0.20)] text-brand-navy'
         : 'border-brand-lavender/50 text-brand-ink hover:border-brand-violet'"
@@ -98,18 +98,21 @@ onUnmounted(() => {
             <Search class="w-4 h-4 text-brand-royal absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               v-model="query"
-              type="text"
+              type="search"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
               placeholder="Filtrer..."
-              class="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-white border border-brand-lavender/60 text-xs font-semibold text-brand-ink slash-input"
+              class="w-full min-h-[44px] sm:min-h-[40px] pl-9 pr-3 rounded-xl bg-white border border-brand-lavender/60 text-base sm:text-sm font-semibold text-brand-ink slash-input"
             />
           </div>
         </div>
 
-        <ul class="max-h-72 overflow-y-auto p-2 space-y-1">
+        <ul class="max-h-[min(18rem,45dvh)] overflow-y-auto overscroll-contain p-2 space-y-1.5">
           <li v-if="props.placeholder && !hasEmptyOption">
             <button
               type="button"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors"
+              class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors"
               :class="props.modelValue === '' ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-brand-soft hover:text-brand-navy'"
               @click="selectOption('')"
             >
@@ -120,7 +123,7 @@ onUnmounted(() => {
           <li v-for="opt in filteredOptions" :key="opt.value">
             <button
               type="button"
-              class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between gap-2 transition-colors"
+              class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between gap-2 transition-colors"
               :class="props.modelValue === opt.value ? 'bg-brand-navy text-white' : 'text-brand-ink hover:bg-brand-soft hover:text-brand-navy'"
               @click="selectOption(opt.value)"
             >

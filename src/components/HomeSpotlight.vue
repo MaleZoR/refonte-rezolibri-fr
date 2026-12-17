@@ -120,6 +120,7 @@ onBeforeUnmount(() => {
     @mouseenter="paused = true"
     @mousemove="paused = true"
     @mouseleave="paused = false"
+    @touchstart.passive="paused = true"
     @focusin="paused = true"
     @focusout="paused = false"
   >
@@ -160,7 +161,7 @@ onBeforeUnmount(() => {
                   </div>
                   <RouterLink
                     to="/espace-recruteurs"
-                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
+                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
                   >
                     <Sparkles class="w-3.5 h-3.5" />
                     <span>0 € droit d'entrée</span>
@@ -169,7 +170,7 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <div class="lg:col-span-7 space-y-5">
+              <div class="lg:col-span-7 min-w-0 space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                     Devenir recruteur indépendant
@@ -232,7 +233,7 @@ onBeforeUnmount(() => {
                     v-if="active.clicnworkAgencyUid && jobsCountByAgency[active.clicnworkAgencyUid]"
                     :to="{ path: '/offres', query: { agency: active.clicnworkAgencyUid } }"
                     :title="`Voir les offres de ${active.name}`"
-                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
+                    class="absolute -bottom-2 right-2 z-20 inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-brand-lime text-brand-ink hover:bg-brand-pink hover:text-white hover:scale-105 transition-all text-xs font-extrabold shadow-lg cursor-pointer"
                   >
                     <Briefcase class="w-3.5 h-3.5" />
                     <span>{{ jobsCountByAgency[active.clicnworkAgencyUid] }} offre(s) en cours</span>
@@ -241,7 +242,7 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <div class="lg:col-span-7 space-y-5">
+              <div class="lg:col-span-7 min-w-0 space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                     {{ active.predilection || 'Multi-secteurs' }}
@@ -294,7 +295,7 @@ onBeforeUnmount(() => {
             >
               <span
                 v-if="slide.isJoin"
-                class="w-11 h-11 rounded-full border-2 border-dashed border-brand-lime/80 bg-brand-pink/25 text-brand-lime flex items-center justify-center"
+                class="w-12 h-12 rounded-full border-2 border-dashed border-brand-lime/80 bg-brand-pink/25 text-brand-lime flex items-center justify-center"
               >
                 <UserPlus class="w-5 h-5" />
               </span>
@@ -304,11 +305,11 @@ onBeforeUnmount(() => {
                 :alt="slide.name"
                 loading="lazy"
                 decoding="async"
-                class="w-11 h-11 rounded-full object-cover object-top"
+                class="w-12 h-12 rounded-full object-cover object-top"
               />
               <span
                 v-else
-                class="w-11 h-11 rounded-full bg-brand-royal text-white text-xs font-extrabold flex items-center justify-center"
+                class="w-12 h-12 rounded-full bg-brand-royal text-white text-xs font-extrabold flex items-center justify-center"
               >
                 {{ slide.initials }}
               </span>
@@ -319,7 +320,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               aria-label="Manager précédent"
-              class="w-11 h-11 rounded-full border border-white/25 text-white hover:border-brand-lime hover:text-brand-lime flex items-center justify-center transition-colors cursor-pointer"
+              class="w-12 h-12 rounded-full border border-white/25 text-white hover:border-brand-lime hover:text-brand-lime flex items-center justify-center transition-colors cursor-pointer"
               @click="step(-1)"
             >
               <ChevronLeft class="w-5 h-5" />
@@ -327,7 +328,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               aria-label="Manager suivant"
-              class="w-11 h-11 rounded-full border border-white/25 text-white hover:border-brand-lime hover:text-brand-lime flex items-center justify-center transition-colors cursor-pointer"
+              class="w-12 h-12 rounded-full border border-white/25 text-white hover:border-brand-lime hover:text-brand-lime flex items-center justify-center transition-colors cursor-pointer"
               @click="step(1)"
             >
               <ChevronRight class="w-5 h-5" />

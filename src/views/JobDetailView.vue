@@ -255,10 +255,10 @@ onBeforeUnmount(clearSeoInjections)
 </script>
 
 <template>
-  <div class="bg-brand-cream min-h-screen pb-24">
+  <div class="bg-brand-cream min-h-dvh pb-24">
     <section class="bg-brand-navy text-white pt-32 pb-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RouterLink to="/offres" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-lime hover:underline mb-6">
+        <RouterLink to="/offres" class="inline-flex items-center gap-2 min-h-[44px] text-xs font-extrabold uppercase tracking-wider text-brand-lime hover:underline mb-6">
           <ArrowLeft class="w-4 h-4" /> Retour aux offres d'emploi
         </RouterLink>
 
@@ -334,7 +334,7 @@ onBeforeUnmount(clearSeoInjections)
               Déposez votre CV en 30 secondes pour être contacté en priorité par le Manager de carrières de votre secteur.
             </p>
           </div>
-          <div class="flex flex-wrap gap-3 shrink-0">
+          <div class="flex flex-wrap gap-3 w-full sm:w-auto">
             <RouterLink :to="expiredLabel ? `/envoyer-mon-cv?poste=${encodeURIComponent(expiredLabel)}` : '/envoyer-mon-cv'" class="btn-primary">
               Déposer ma candidature spontanée
             </RouterLink>
@@ -418,8 +418,8 @@ onBeforeUnmount(clearSeoInjections)
               Chaque candidature est étudiée humainement pour vous garantir un accompagnement réactif de la prise de contact jusqu'à votre intégration.
             </p>
             <div class="mt-4 flex flex-wrap gap-4 text-xs font-bold text-brand-royal">
-              <RouterLink to="/offres" class="hover:text-brand-pink">Toutes nos offres d'emploi →</RouterLink>
-              <RouterLink to="/recruteurs" class="hover:text-brand-pink">Localiser un Manager de carrières →</RouterLink>
+              <RouterLink to="/offres" class="inline-flex items-center min-h-[44px] hover:text-brand-pink">Toutes nos offres d'emploi →</RouterLink>
+              <RouterLink to="/recruteurs" class="inline-flex items-center min-h-[44px] hover:text-brand-pink">Localiser un Manager de carrières →</RouterLink>
             </div>
           </div>
         </div>
@@ -443,13 +443,13 @@ onBeforeUnmount(clearSeoInjections)
               <a
                 v-if="recruiter.phone"
                 :href="`tel:${recruiter.phone.replace(/\s+/g, '')}`"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold hover:bg-brand-limeHover transition-colors"
+                class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold hover:bg-brand-limeHover transition-colors"
               >
                 <Phone class="w-3.5 h-3.5" /> {{ recruiter.phone }}
               </a>
               <RouterLink
                 :to="`/recruteurs/${recruiter.id}`"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-soft text-brand-navy text-xs font-bold hover:bg-brand-pink hover:text-white transition-colors"
+                class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-soft text-brand-navy text-xs font-bold hover:bg-brand-pink hover:text-white transition-colors"
               >
                 Voir sa fiche <ArrowRight class="w-3.5 h-3.5" />
               </RouterLink>
@@ -472,9 +472,9 @@ onBeforeUnmount(clearSeoInjections)
 
               <div>
                 <label class="block text-xs font-bold text-brand-navy mb-1.5">Votre CV (PDF, Word, image — max 8 Mo)</label>
-                <label class="flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
+                <label class="flex items-center justify-center gap-3 min-w-0 p-4 rounded-xl border-2 border-dashed border-brand-lavender bg-brand-soft/40 cursor-pointer hover:bg-brand-soft transition-colors">
                   <UploadCloud class="w-5 h-5 text-brand-navy shrink-0" />
-                  <span class="text-xs sm:text-sm font-bold text-brand-navy truncate">{{ cvName || 'Glisser ou sélectionner votre CV' }}</span>
+                  <span class="text-xs sm:text-sm font-bold text-brand-navy truncate min-w-0 flex-1">{{ cvName || 'Glisser ou sélectionner votre CV' }}</span>
                   <input type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" class="hidden" @change="handleCvSelect" />
                 </label>
                 <p v-if="parsingCv" class="text-[11px] font-semibold text-brand-royal mt-1">Analyse du CV en cours...</p>
@@ -484,21 +484,21 @@ onBeforeUnmount(clearSeoInjections)
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-brand-navy mb-1.5">Prénom *</label>
-                  <input v-model="form.first_name" type="text" required placeholder="Votre prénom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                  <input v-model="form.first_name" type="text" autocomplete="given-name" enterkeyhint="next" required placeholder="Votre prénom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-brand-navy mb-1.5">Nom *</label>
-                  <input v-model="form.last_name" type="text" required placeholder="Votre nom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                  <input v-model="form.last_name" type="text" autocomplete="family-name" enterkeyhint="next" required placeholder="Votre nom" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-brand-navy mb-1.5">E-mail *</label>
-                <input v-model="form.email" type="email" required placeholder="vous@exemple.fr" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                <input v-model="form.email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required placeholder="vous@exemple.fr" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-brand-navy mb-1.5">Téléphone *</label>
-                <input v-model="form.phone" type="tel" required placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm slash-input" />
+                <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" required placeholder="06 00 00 00 00" class="w-full min-h-[48px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm slash-input" />
               </div>
 
               <RzCheckbox

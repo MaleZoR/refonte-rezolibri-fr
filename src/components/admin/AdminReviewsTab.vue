@@ -152,7 +152,7 @@ async function confirmDelete() {
         <div class="flex flex-wrap justify-end gap-2">
           <button
             type="button"
-            class="px-4 min-h-[40px] rounded-full bg-brand-lime text-brand-ink font-extrabold text-xs inline-flex items-center gap-1.5 hover:bg-brand-limeHover transition-colors"
+            class="px-4 min-h-[44px] flex-1 sm:flex-initial justify-center rounded-full bg-brand-lime text-brand-ink font-extrabold text-xs inline-flex items-center gap-1.5 hover:bg-brand-limeHover transition-colors"
             @click="updateStatus(review, 'approved')"
           >
             <Check class="w-4 h-4" />
@@ -160,7 +160,7 @@ async function confirmDelete() {
           </button>
           <button
             type="button"
-            class="px-4 min-h-[40px] rounded-full bg-brand-soft text-brand-navy font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-navy hover:text-white transition-colors"
+            class="px-4 min-h-[44px] flex-1 sm:flex-initial justify-center rounded-full bg-brand-soft text-brand-navy font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-navy hover:text-white transition-colors"
             @click="updateStatus(review, 'rejected')"
           >
             <XCircle class="w-4 h-4" />
@@ -168,7 +168,7 @@ async function confirmDelete() {
           </button>
           <button
             type="button"
-            class="px-4 min-h-[40px] rounded-full bg-brand-pinkSoft text-brand-pinkHover font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-pink hover:text-white transition-colors"
+            class="px-4 min-h-[44px] flex-1 sm:flex-initial justify-center rounded-full bg-brand-pinkSoft text-brand-pinkHover font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-pink hover:text-white transition-colors"
             @click="pendingDelete = review"
           >
             <Trash2 class="w-4 h-4" />

@@ -120,7 +120,7 @@ async function confirmDeleteRecruiter() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-brand-cream pt-32 pb-20">
+  <div class="min-h-screen min-h-dvh bg-brand-cream pt-32 pb-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div v-if="checking" class="text-center py-20 text-slate-500 font-semibold">Vérification de session...</div>
 
@@ -144,7 +144,7 @@ async function confirmDeleteRecruiter() {
               type="password"
               required
               autocomplete="current-password"
-              class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 slash-input"
+              class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 text-base sm:text-sm slash-input"
             />
           </div>
           <p v-if="loginError" class="text-sm font-bold text-red-600">{{ loginError }}</p>
@@ -167,12 +167,12 @@ async function confirmDeleteRecruiter() {
           </button>
         </div>
 
-        <div class="flex flex-wrap gap-2 pb-2 border-b border-brand-lavender/40">
+        <div class="flex overflow-x-auto sm:flex-wrap gap-2 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-brand-lavender/40">
           <button
             v-for="tab in tabs"
             :key="tab.id"
             type="button"
-            class="min-h-[44px] px-5 py-2 rounded-full text-sm font-bold transition-all"
+            class="shrink-0 whitespace-nowrap min-h-[48px] px-5 py-2 rounded-full text-sm font-bold transition-all"
             :class="activeTab === tab.id ? 'bg-brand-navy text-white shadow-md' : 'bg-white text-brand-navy border border-brand-lavender/50 hover:bg-brand-soft'"
             @click="activeTab = tab.id"
           >
@@ -185,9 +185,12 @@ async function confirmDeleteRecruiter() {
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <input
               v-model="search"
-              type="text"
+              type="search"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
               placeholder="Rechercher par nom ou zone..."
-              class="w-full sm:w-80 min-h-[46px] px-4 rounded-xl border border-slate-300 bg-white text-sm slash-input"
+              class="w-full sm:w-80 min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-base sm:text-sm slash-input"
             />
             <button type="button" class="btn-primary" @click="openCreate">
               <Plus class="w-4 h-4" />
@@ -201,7 +204,7 @@ async function confirmDeleteRecruiter() {
             <article
               v-for="rec in filtered"
               :key="rec.id"
-              class="slash-card p-5 flex items-center justify-between gap-4"
+              class="slash-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               :class="{ 'opacity-60': !rec.active }"
             >
               <div class="flex items-center gap-4 min-w-0">
@@ -233,7 +236,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   :title="rec.active ? 'Masquer' : 'Activer'"
-                  class="w-10 h-10 rounded-full bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center transition-colors"
+                  class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-soft hover:bg-brand-lavender/40 text-brand-navy flex items-center justify-center transition-colors"
                   @click="toggleActive(rec)"
                 >
                   <Eye v-if="rec.active" class="w-4 h-4" />
@@ -242,7 +245,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   title="Modifier"
-                  class="w-10 h-10 rounded-full bg-brand-soft hover:bg-brand-navy hover:text-white text-brand-navy flex items-center justify-center transition-colors"
+                  class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-soft hover:bg-brand-navy hover:text-white text-brand-navy flex items-center justify-center transition-colors"
                   @click="openEdit(rec)"
                 >
                   <Pencil class="w-4 h-4" />
@@ -250,7 +253,7 @@ async function confirmDeleteRecruiter() {
                 <button
                   type="button"
                   title="Supprimer"
-                  class="w-10 h-10 rounded-full bg-brand-pinkSoft hover:bg-brand-pink hover:text-white text-brand-pinkHover flex items-center justify-center transition-colors"
+                  class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-pinkSoft hover:bg-brand-pink hover:text-white text-brand-pinkHover flex items-center justify-center transition-colors"
                   @click="pendingDelete = rec"
                 >
                   <Trash2 class="w-4 h-4" />

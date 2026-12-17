@@ -79,7 +79,7 @@ function handleTargetInput(e) {
           <button
             type="button"
             aria-label="Diminuer les ETP"
-            class="w-11 h-11 rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer"
+            class="w-12 h-12 min-w-[48px] min-h-[48px] active:scale-95 rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center font-bold transition-all cursor-pointer"
             @click="stepEtp(-0.5)"
           >
             <Minus class="w-4 h-4" />
@@ -88,16 +88,18 @@ function handleTargetInput(e) {
             id="sim-etp-input"
             :value="etp"
             type="number"
+            inputmode="decimal"
+            autocomplete="off"
             min="0.5"
             max="100"
             step="0.5"
-            class="w-24 min-h-[44px] text-center font-black text-lg text-brand-navy rounded-xl border-2 border-brand-lavender/60 bg-white slash-input"
+            class="w-24 min-h-[48px] text-center font-black text-lg text-brand-navy rounded-xl border-2 border-brand-lavender/60 bg-white slash-input"
             @input="handleEtpInput"
           />
           <button
             type="button"
             aria-label="Augmenter les ETP"
-            class="w-11 h-11 rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer"
+            class="w-12 h-12 min-w-[48px] min-h-[48px] active:scale-95 rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center font-bold transition-all cursor-pointer"
             @click="stepEtp(0.5)"
           >
             <Plus class="w-4 h-4" />
@@ -113,7 +115,7 @@ function handleTargetInput(e) {
           max="50"
           step="0.5"
           aria-label="Curseur ETP"
-          class="rz-range w-full"
+          class="rz-range w-full min-h-[44px] py-2"
           :style="sliderTrackStyle"
           @input="(e) => emit('update:etp', parseFloat(e.target.value))"
         />
@@ -141,6 +143,8 @@ function handleTargetInput(e) {
             id="sim-target-input"
             :value="targetIncome"
             type="number"
+            inputmode="numeric"
+            autocomplete="off"
             min="1000"
             max="20000"
             step="100"
@@ -174,7 +178,7 @@ function handleTargetInput(e) {
     </div>
 
     <div class="flex justify-end">
-      <button type="button" class="btn-primary cursor-pointer" @click="emit('next')">
+      <button type="button" class="btn-primary w-full sm:w-auto justify-center cursor-pointer" @click="emit('next')">
         <span>Étape suivante : vos charges</span>
         <ArrowRight class="w-4 h-4" />
       </button>

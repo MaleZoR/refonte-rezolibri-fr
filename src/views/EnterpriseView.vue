@@ -120,9 +120,9 @@ onMounted(async () => {
     <!-- ACTUALITÉS ENTREPRISES (100 % D1) -->
     <section v-if="enterpriseArticles.length" class="py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-8">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Actualités &amp; Conseils pour bien recruter</h2>
-          <RouterLink to="/espace-entreprises-guides-pratiques" class="text-sm font-extrabold text-brand-navy hover:text-brand-pink">
+          <RouterLink to="/espace-entreprises-guides-pratiques" class="inline-flex items-center min-h-[44px] shrink-0 text-sm font-extrabold text-brand-navy hover:text-brand-pink">
             Voir tous les guides →
           </RouterLink>
         </div>

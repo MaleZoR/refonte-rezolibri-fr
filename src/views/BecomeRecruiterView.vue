@@ -115,7 +115,7 @@ onUnmounted(() => {
         :style="orbPinkStyle"
       />
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-7 min-w-0 space-y-6">
           <span class="hero-line-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider text-brand-lime">
             <Sparkles class="w-4 h-4" />
             Espace Recruteurs Indépendants
@@ -137,7 +137,7 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-5 hero-line-enter hero-delay-2">
+        <div class="lg:col-span-5 min-w-0 space-y-5 hero-line-enter hero-delay-2">
           <img
             src="/images/rezolibri-recruteur01.png"
             alt="Devenir manager de carrières indépendant Rézolibri"
@@ -176,7 +176,7 @@ onUnmounted(() => {
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-28">
             <div class="rounded-3xl bg-brand-navy text-white p-7 sm:p-8 shadow-2xl border border-white/15 space-y-6">
               <div class="flex items-center justify-between gap-4">
                 <span class="px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider">
@@ -215,7 +215,7 @@ onUnmounted(() => {
                     v-for="(step, idx) in journeySteps"
                     :key="step.num"
                     type="button"
-                    class="py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer"
+                    class="min-h-[44px] py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer"
                     :class="activeStep === idx ? 'bg-brand-pink text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'"
                     @click="scrollToStep(idx)"
                   >
@@ -226,14 +226,14 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <div class="lg:col-span-7 space-y-8 lg:space-y-10">
+          <div class="lg:col-span-7 min-w-0 space-y-8 lg:space-y-10">
             <article
               v-for="(step, idx) in journeySteps"
               :key="step.num"
               :ref="(el) => (stepRefs[idx] = el)"
               :data-step-index="idx"
               class="min-h-[200px] sm:min-h-[220px] flex items-center rounded-3xl bg-white p-6 sm:p-8 border-2 transition-all duration-300 cursor-pointer"
-              :class="activeStep === idx ? 'border-brand-pink shadow-xl scale-[1.01]' : 'border-brand-soft/90 opacity-85 hover:opacity-100'"
+              :class="activeStep === idx ? 'border-brand-pink shadow-xl sm:scale-[1.01]' : 'border-brand-soft/90 opacity-85 hover:opacity-100'"
               @mouseenter="activeStep = idx"
               @click="scrollToStep(idx)"
             >

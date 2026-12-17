@@ -5,7 +5,7 @@ import HighlightWord from '../components/HighlightWord.vue'
 </script>
 
 <template>
-  <div class="bg-brand-cream min-h-screen">
+  <div class="bg-brand-cream min-h-screen min-h-dvh">
     <section class="bg-brand-navy text-white pt-32 pb-16 lg:pt-36 lg:pb-20 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-brand-lime text-xs font-extrabold uppercase tracking-wider mb-4">

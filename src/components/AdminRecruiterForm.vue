@@ -126,12 +126,13 @@ async function saveRecruiter() {
 </script>
 
 <template>
-  <div v-if="props.open" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+  <div v-if="props.open" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full p-5 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:pb-8 shadow-2xl relative max-h-[92dvh] overflow-y-auto overscroll-contain">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto mb-4 sm:hidden"></div>
       <button
         type="button"
         aria-label="Fermer"
-        class="btn-close-modal absolute top-4 right-4"
+        class="btn-close-modal w-11 h-11 min-w-[44px] min-h-[44px] absolute top-4 right-4"
         @click="emit('close')"
       >
         <X class="w-5 h-5" />
@@ -161,8 +162,10 @@ async function saveRecruiter() {
             <input
               v-model="form.photo"
               type="text"
+              inputmode="url"
+              autocomplete="off"
               placeholder="Ou URL image (/api/media/... ou /images/...)"
-              class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 text-xs slash-input"
+              class="w-full min-h-[48px] px-3 rounded-xl border border-slate-300 text-base sm:text-xs slash-input"
             />
           </div>
         </div>
@@ -170,22 +173,22 @@ async function saveRecruiter() {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom complet *</label>
-            <input v-model="form.name" required type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.name" required type="text" autocomplete="name" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Zone géographique *</label>
-            <input v-model="form.zone" required type="text" placeholder="Ex : Maine-et-Loire, Loire-Atlantique" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.zone" required type="text" autocomplete="off" placeholder="Ex : Maine-et-Loire, Loire-Atlantique" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prédilection</label>
-            <input v-model="form.predilection" type="text" placeholder="Ex : BTP, Second œuvre" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.predilection" type="text" autocomplete="off" placeholder="Ex : BTP, Second œuvre" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ordre d'affichage</label>
-            <input v-model.number="form.sortOrder" type="number" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model.number="form.sortOrder" type="number" inputmode="numeric" autocomplete="off" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
           <div class="flex items-end pb-2">
             <RzCheckbox v-model="form.active" variant="switch">
@@ -196,26 +199,26 @@ async function saveRecruiter() {
 
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Devise / Accroche</label>
-          <input v-model="form.motto" type="text" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          <input v-model="form.motto" type="text" autocomplete="off" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Bio / Présentation SEO &amp; GEO</label>
-          <textarea v-model="form.bio" rows="3" placeholder="Présentation détaillée pour sa page profil..." class="w-full p-3.5 rounded-xl border border-slate-300 slash-input text-sm" />
+          <textarea v-model="form.bio" rows="3" placeholder="Présentation détaillée pour sa page profil..." class="w-full min-h-[48px] p-3.5 rounded-xl border border-slate-300 slash-input text-base sm:text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail</label>
-            <input v-model="form.email" type="email" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone</label>
-            <input v-model="form.phone" type="tel" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">LinkedIn URL</label>
-            <input v-model="form.linkedin" type="url" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+            <input v-model="form.linkedin" type="url" inputmode="url" autocomplete="url" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-xs slash-input" />
           </div>
         </div>
 
@@ -224,8 +227,9 @@ async function saveRecruiter() {
           <input
             v-model="form.clicnworkAgencyUid"
             type="text"
+            autocomplete="off"
             placeholder="Ex : 1772475856839x344768434420022340"
-            class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-mono slash-input"
+            class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-base sm:text-xs font-mono slash-input"
           />
           <div v-if="detectedAgencyUids.length" class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-bold text-slate-500">Identifiants détectés :</span>
@@ -233,7 +237,7 @@ async function saveRecruiter() {
               v-for="uid in detectedAgencyUids"
               :key="uid"
               type="button"
-              class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border transition-colors"
+              class="min-h-[44px] px-3 py-1 rounded-full text-[11px] font-mono font-bold border transition-colors break-all max-w-full"
               :class="form.clicnworkAgencyUid === uid ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-brand-royal border-brand-lavender hover:bg-brand-soft'"
               @click="form.clicnworkAgencyUid = uid"
             >
@@ -249,7 +253,7 @@ async function saveRecruiter() {
               v-for="dom in expertiseDomains"
               :key="dom"
               type="button"
-              class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
+              class="min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors"
               :class="form.expertises.includes(dom) ? 'bg-brand-navy text-white border-brand-navy' : 'bg-brand-cream text-slate-700 border-brand-lavender/50'"
               @click="toggleItem(form.expertises, dom)"
             >
@@ -265,7 +269,7 @@ async function saveRecruiter() {
               v-for="dept in departments"
               :key="dept"
               type="button"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors"
+              class="min-h-[44px] px-3 py-1 rounded-lg text-xs font-bold border transition-colors"
               :class="form.departments.includes(dept.slice(0, 2)) ? 'bg-brand-pink text-white border-brand-pink' : 'bg-white text-slate-700 border-slate-200'"
               @click="toggleItem(form.departments, dept.slice(0, 2))"
             >
@@ -275,9 +279,9 @@ async function saveRecruiter() {
         </div>
 
         <p v-if="error" class="text-sm font-bold text-red-600">{{ error }}</p>
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" class="btn-secondary" @click="emit('close')">Annuler</button>
-          <button type="submit" :disabled="saving" class="btn-primary">
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+          <button type="button" class="btn-secondary w-full sm:w-auto justify-center" @click="emit('close')">Annuler</button>
+          <button type="submit" :disabled="saving" class="btn-primary w-full sm:w-auto justify-center">
             {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
           </button>
         </div>

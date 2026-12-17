@@ -32,7 +32,7 @@ function selectTab(id) {
           v-for="tab in faqTabs"
           :key="tab.id"
           type="button"
-          class="min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm transition-all duration-300"
+          class="min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm active:scale-95 transition-all duration-300"
           :class="activeTab === tab.id
             ? 'bg-brand-navy text-white shadow-lg scale-[1.02]'
             : 'bg-brand-soft text-brand-navy hover:bg-brand-lavender/40'"
@@ -56,7 +56,7 @@ function selectTab(id) {
         >
           <button
             type="button"
-            class="w-full min-h-[56px] px-6 py-4 flex items-center justify-between gap-4 text-left font-bold text-brand-navy hover:bg-white transition-colors"
+            class="w-full min-h-[56px] px-4 sm:px-6 py-4 flex items-center justify-between gap-4 text-left font-bold text-brand-navy hover:bg-white transition-colors"
             @click="openIndex = openIndex === idx ? -1 : idx"
           >
             <span>{{ item.q }}</span>
@@ -67,9 +67,9 @@ function selectTab(id) {
           </button>
           <div
             class="overflow-hidden transition-all duration-500 ease-in-out bg-white"
-            :style="{ maxHeight: openIndex === idx ? '320px' : '0px', opacity: openIndex === idx ? 1 : 0 }"
+            :style="{ maxHeight: openIndex === idx ? '640px' : '0px', opacity: openIndex === idx ? 1 : 0 }"
           >
-            <div class="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <div class="px-4 sm:px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
               {{ item.a }}
             </div>
           </div>

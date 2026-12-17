@@ -161,13 +161,13 @@ function barHeight(item) {
           Aucune donnée journalière sur cette période.
         </div>
 
-        <div v-else class="h-48 flex items-end gap-2 pt-6 border-b border-brand-lavender/40 pb-2">
+        <div v-else class="h-48 flex items-end gap-2 pt-6 border-b border-brand-lavender/40 pb-2 overflow-x-auto">
           <div
             v-for="item in last14Days"
             :key="item.date"
-            class="flex-1 h-full flex flex-col justify-end items-center gap-1.5 group"
+            class="flex-1 min-w-[20px] h-full flex flex-col justify-end items-center gap-1.5 group"
           >
-            <span class="text-[11px] font-extrabold text-brand-navy opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="text-[11px] font-extrabold text-brand-navy opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
               {{ item.views ?? item.count ?? 0 }}
             </span>
             <div
@@ -187,8 +187,19 @@ function barHeight(item) {
         <!-- TOP PAGES -->
         <section class="slash-card p-6 space-y-4">
           <h3 class="text-lg font-extrabold text-brand-navy">Top Pages</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+          <div class="md:hidden space-y-2.5">
+            <div
+              v-for="row in stats.topPages"
+              :key="`m-${row.path || row.page}`"
+              class="p-3 rounded-2xl bg-brand-cream border border-brand-soft flex items-center justify-between gap-3 text-sm"
+            >
+              <span class="font-semibold text-brand-ink truncate min-w-0 flex-1">{{ row.path || row.page }}</span>
+              <span class="font-extrabold text-brand-navy shrink-0">{{ row.views ?? row.count ?? 0 }}</span>
+            </div>
+            <p v-if="stats.topPages.length === 0" class="py-4 text-center text-xs text-slate-500">Aucune donnée</p>
+          </div>
+          <div class="hidden md:block overflow-x-auto">
+            <table class="hidden md:table w-full text-sm">
               <thead>
                 <tr class="text-left text-xs uppercase text-slate-500 border-b border-brand-lavender/35">
                   <th class="pb-2">Page</th>
@@ -215,8 +226,19 @@ function barHeight(item) {
         <!-- TOP RECRUTEURS -->
         <section class="slash-card p-6 space-y-4">
           <h3 class="text-lg font-extrabold text-brand-navy">Top Recruteurs</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+          <div class="md:hidden space-y-2.5">
+            <div
+              v-for="row in stats.topRecruiters"
+              :key="`m-${row.id || row.name}`"
+              class="p-3 rounded-2xl bg-brand-cream border border-brand-soft flex items-center justify-between gap-3 text-sm"
+            >
+              <span class="font-semibold text-brand-ink truncate min-w-0 flex-1">{{ row.name || row.label || row.id }}</span>
+              <span class="font-extrabold text-brand-navy shrink-0">{{ row.views ?? row.count ?? 0 }}</span>
+            </div>
+            <p v-if="stats.topRecruiters.length === 0" class="py-4 text-center text-xs text-slate-500">Aucune donnée</p>
+          </div>
+          <div class="hidden md:block overflow-x-auto">
+            <table class="hidden md:table w-full text-sm">
               <thead>
                 <tr class="text-left text-xs uppercase text-slate-500 border-b border-brand-lavender/35">
                   <th class="pb-2">Manager</th>
@@ -243,8 +265,18 @@ function barHeight(item) {
         <!-- RÉPARTITION DES CLICS -->
         <section class="slash-card p-6 space-y-4">
           <h3 class="text-lg font-extrabold text-brand-navy">Répartition des clics</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
+          <div class="md:hidden space-y-2.5">
+            <div
+              v-for="row in clickRows"
+              :key="`m-${row.key}`"
+              class="p-3 rounded-2xl bg-brand-cream border border-brand-soft flex items-center justify-between gap-3 text-sm"
+            >
+              <span class="font-semibold text-brand-ink">{{ row.label }}</span>
+              <span class="font-extrabold text-brand-pink shrink-0">{{ row.count }}</span>
+            </div>
+          </div>
+          <div class="hidden md:block overflow-x-auto">
+            <table class="hidden md:table w-full text-sm">
               <thead>
                 <tr class="text-left text-xs uppercase text-slate-500 border-b border-brand-lavender/35">
                   <th class="pb-2">Action</th>

@@ -59,9 +59,11 @@ function removeVariable(idx) {
               :value="item.value"
               :disabled="item.locked"
               type="number"
+              inputmode="decimal"
+              autocomplete="off"
               min="0"
               step="1"
-              class="w-full min-h-[42px] pl-3 pr-7 rounded-xl border text-right font-extrabold text-sm slash-input disabled:opacity-75 disabled:bg-white/70"
+              class="w-full min-h-[48px] pl-3 pr-7 rounded-xl border text-right font-extrabold text-base sm:text-sm slash-input disabled:opacity-75 disabled:bg-white/70"
               @input="(e) => updateFixed(idx, e.target.value)"
             />
             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">€</span>
@@ -71,11 +73,11 @@ function removeVariable(idx) {
     </div>
 
     <div class="space-y-3">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <h3 class="text-base font-extrabold text-brand-navy">Charges variables &amp; frais annexes (HT)</h3>
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white text-xs font-extrabold transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 min-h-[44px] shrink-0 px-3.5 py-2 rounded-full bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white text-xs font-extrabold transition-colors cursor-pointer"
           @click="addVariable"
         >
           <Plus class="w-3.5 h-3.5" />
@@ -92,18 +94,21 @@ function removeVariable(idx) {
           <input
             :value="item.label"
             type="text"
+            autocomplete="off"
             placeholder="Nom de la charge..."
-            class="flex-1 min-h-[42px] px-3 rounded-xl border border-slate-200 text-sm font-semibold text-brand-navy slash-input"
+            class="flex-1 min-h-[48px] px-3 rounded-xl border border-slate-200 text-base sm:text-sm font-semibold text-brand-navy slash-input"
             @input="(e) => updateVariable(idx, { label: e.target.value })"
           />
           <div class="flex items-center gap-2">
-            <div class="relative w-32">
+            <div class="relative flex-1 sm:flex-initial sm:w-32">
               <input
                 :value="item.value"
                 type="number"
+                inputmode="decimal"
+                autocomplete="off"
                 min="0"
                 step="1"
-                class="w-full min-h-[42px] pl-3 pr-7 rounded-xl border border-slate-200 text-right font-extrabold text-sm slash-input"
+                class="w-full min-h-[48px] pl-3 pr-7 rounded-xl border border-slate-200 text-right font-extrabold text-base sm:text-sm slash-input"
                 @input="(e) => updateVariable(idx, { value: Math.max(0, parseFloat(e.target.value) || 0) })"
               />
               <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">€</span>
@@ -111,7 +116,7 @@ function removeVariable(idx) {
             <button
               type="button"
               aria-label="Supprimer cette charge"
-              class="w-10 h-10 rounded-xl bg-brand-pinkSoft text-brand-pink hover:bg-brand-pink hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-brand-pinkSoft text-brand-pink hover:bg-brand-pink hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
               @click="removeVariable(idx)"
             >
               <Trash2 class="w-4 h-4" />
@@ -126,12 +131,12 @@ function removeVariable(idx) {
       <span class="text-2xl font-black text-brand-pink">{{ totalCharges.toLocaleString('fr-FR') }} €</span>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <button type="button" class="btn-secondary cursor-pointer" @click="emit('prev')">
+    <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <button type="button" class="btn-secondary w-full sm:w-auto justify-center cursor-pointer" @click="emit('prev')">
         <ArrowLeft class="w-4 h-4" />
         <span>Retour</span>
       </button>
-      <button type="button" class="btn-primary cursor-pointer" @click="emit('next')">
+      <button type="button" class="btn-primary w-full sm:w-auto justify-center cursor-pointer" @click="emit('next')">
         <span>Voir mon résultat personnalisé</span>
         <ArrowRight class="w-4 h-4" />
       </button>

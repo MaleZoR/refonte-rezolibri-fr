@@ -188,15 +188,15 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="bg-brand-cream min-h-screen">
+  <div class="bg-brand-cream min-h-screen min-h-dvh">
     <section class="bg-brand-navy text-white pt-32 pb-14 lg:pt-36 lg:pb-20 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <nav aria-label="Fil d'Ariane" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-brand-lavender mb-6">
-          <RouterLink to="/" class="hover:text-brand-lime transition-colors">Accueil</RouterLink>
+          <RouterLink to="/" class="inline-flex items-center min-h-[44px] px-1 hover:text-brand-lime transition-colors">Accueil</RouterLink>
           <ChevronRight class="w-4 h-4 opacity-70" />
-          <RouterLink to="/espace-candidat-guide-emploi" class="hover:text-brand-lime transition-colors">Guides</RouterLink>
+          <RouterLink to="/espace-candidat-guide-emploi" class="inline-flex items-center min-h-[44px] px-1 hover:text-brand-lime transition-colors">Guides</RouterLink>
           <ChevronRight class="w-4 h-4 opacity-70" />
-          <span class="text-white truncate max-w-[260px] sm:max-w-md">{{ article?.title || 'Article' }}</span>
+          <span class="text-white truncate min-w-0 max-w-full sm:max-w-md">{{ article?.title || 'Article' }}</span>
         </nav>
 
         <div v-if="loading" class="space-y-4 animate-pulse">
@@ -260,9 +260,9 @@ onUnmounted(() => {
           </RouterLink>
         </div>
 
-        <article v-else class="space-y-12">
+        <article v-else class="space-y-12 break-words">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-8 space-y-8">
+            <div class="lg:col-span-8 min-w-0 space-y-8">
               <div v-if="article.coverUrl || article.image" class="rounded-3xl overflow-hidden shadow-card border-2 border-brand-soft bg-white">
                 <img
                   :src="article.coverUrl || article.image"
@@ -331,10 +331,10 @@ onUnmounted(() => {
                 </div>
               </div>
 
-              <div class="slash-card p-5 bg-white">
+              <div class="slash-card bg-white">
                 <RouterLink
                   to="/espace-candidat-guide-emploi"
-                  class="inline-flex items-center gap-2 text-sm font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                  class="flex w-full min-h-[48px] items-center gap-2 p-5 text-sm font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
                 >
                   <ArrowLeft class="w-4 h-4" />
                   Retour à tous les guides

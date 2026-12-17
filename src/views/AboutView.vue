@@ -136,16 +136,16 @@ onMounted(async () => {
                 <MapPin class="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
                 <span>Siège ancré à Doué-en-Anjou, au plus près du terrain</span>
               </li>
-              <li class="flex items-center justify-between border-t border-brand-soft pt-3">
+              <li class="flex flex-wrap items-center justify-between gap-2 border-t border-brand-soft pt-3">
                 <span class="text-slate-500">Contrats gérés</span>
                 <span class="font-extrabold text-brand-navy">CDI, CDD &amp; Intérim</span>
               </li>
-              <li class="flex items-center justify-between border-t border-brand-soft pt-3">
+              <li class="flex flex-wrap items-center justify-between gap-2 border-t border-brand-soft pt-3">
                 <span class="text-slate-500">Modèle réseau</span>
                 <span class="font-extrabold text-brand-navy">0 commission sur filleuls</span>
               </li>
             </ul>
-            <RouterLink to="/recruteurs" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-royal hover:text-brand-pink pt-1">
+            <RouterLink to="/recruteurs" class="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-extrabold text-brand-royal hover:text-brand-pink">
               <span>Découvrir nos Managers sur la carte</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </RouterLink>
@@ -267,7 +267,7 @@ onMounted(async () => {
                     :href="founderMember.linkedinUrl || founderMember.linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                    class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
                   >
                     <Linkedin class="w-3.5 h-3.5" />
                     Profil LinkedIn
@@ -353,7 +353,7 @@ onMounted(async () => {
                     :href="member.linkedinUrl || member.linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
+                    class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-soft/60 hover:bg-brand-soft text-xs font-extrabold text-brand-royal hover:text-brand-pink transition-colors"
                   >
                     <Linkedin class="w-3.5 h-3.5" />
                     Profil LinkedIn

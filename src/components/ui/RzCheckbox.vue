@@ -19,7 +19,7 @@ function toggle() {
     type="button"
     role="checkbox"
     :aria-checked="props.modelValue"
-    class="inline-flex items-start gap-3 text-left cursor-pointer group select-none"
+    class="inline-flex items-start gap-3 min-h-[44px] py-1.5 text-left cursor-pointer group select-none"
     @click="toggle"
   >
     <span
@@ -43,7 +43,7 @@ function toggle() {
       <Check v-if="props.modelValue" class="w-3.5 h-3.5 stroke-[3]" />
     </span>
 
-    <span class="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+    <span class="text-sm font-medium text-slate-700 leading-snug">
       <slot>{{ props.label }}</slot>
     </span>
   </button>

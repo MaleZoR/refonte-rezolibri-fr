@@ -249,7 +249,7 @@ async function confirmDelete() {
         <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
           <button
             type="button"
-            class="px-4 min-h-[42px] rounded-full bg-brand-soft text-brand-navy font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-navy hover:text-white transition-colors"
+            class="px-4 min-h-[44px] rounded-full bg-brand-soft text-brand-navy font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-navy hover:text-white transition-colors"
             @click="openEdit(article)"
           >
             <Pencil class="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ async function confirmDelete() {
           <button
             type="button"
             aria-label="Supprimer l'article"
-            class="w-10 h-10 rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
+            class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-pinkSoft text-brand-pinkHover flex items-center justify-center hover:bg-brand-pink hover:text-white transition-colors"
             @click="pendingDelete = article"
           >
             <Trash2 class="w-4 h-4" />
@@ -270,14 +270,15 @@ async function confirmDelete() {
     <!-- MODALE CRÉATION / ÉDITION -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 z-50 bg-brand-navy/60 backdrop-blur-sm flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-brand-navy/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overscroll-contain"
       @click.self="modalOpen = false"
     >
-      <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border-2 border-brand-lavender/40 relative max-h-[90vh] overflow-y-auto">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full p-5 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:pb-8 shadow-2xl border-2 border-brand-lavender/40 relative max-h-[92dvh] overflow-y-auto overscroll-contain">
+        <div class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto mb-4 sm:hidden"></div>
         <button
           type="button"
           aria-label="Fermer"
-          class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors"
+          class="absolute top-4 right-4 w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-brand-soft text-brand-navy hover:bg-brand-navy hover:text-white flex items-center justify-center transition-colors"
           @click="modalOpen = false"
         >
           <X class="w-5 h-5" />
@@ -307,8 +308,10 @@ async function confirmDelete() {
               <input
                 v-model="form.coverImage"
                 type="text"
+                inputmode="url"
+                autocomplete="off"
                 placeholder="Ou URL image (/api/media/... ou /images/...)"
-                class="w-full min-h-[42px] px-3.5 rounded-xl bg-white border border-brand-lavender/50 text-xs slash-input"
+                class="w-full min-h-[48px] px-3.5 rounded-xl bg-white border border-brand-lavender/50 text-base sm:text-xs slash-input"
               />
             </div>
           </div>
@@ -320,8 +323,9 @@ async function confirmDelete() {
                 v-model="form.title"
                 required
                 type="text"
+                autocomplete="off"
                 placeholder="Titre de l'article"
-                class="w-full min-h-[46px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
               />
             </div>
             <div>
@@ -329,8 +333,9 @@ async function confirmDelete() {
               <input
                 v-model="form.slug"
                 type="text"
+                autocomplete="off"
                 placeholder="mon-article-rezolibri"
-                class="w-full min-h-[46px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
               />
             </div>
           </div>
@@ -350,8 +355,9 @@ async function confirmDelete() {
               <input
                 v-model="form.categoriesText"
                 type="text"
+                autocomplete="off"
                 placeholder="Candidats, Conseils"
-                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
               />
             </div>
             <div>
@@ -359,7 +365,7 @@ async function confirmDelete() {
               <input
                 v-model="form.publishedAt"
                 type="date"
-                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
               />
             </div>
           </div>
@@ -370,7 +376,7 @@ async function confirmDelete() {
               v-model="form.excerpt"
               rows="2"
               placeholder="Résumé court affiché dans la liste des guides..."
-              class="w-full p-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+              class="w-full min-h-[48px] p-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
             />
           </div>
 
@@ -380,7 +386,7 @@ async function confirmDelete() {
               v-model="form.content"
               rows="7"
               placeholder="Contenu complet de l'article (HTML ou Markdown)..."
-              class="w-full p-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 slash-input"
+              class="w-full min-h-[48px] p-3.5 rounded-xl bg-brand-cream border border-brand-lavender/50 text-base sm:text-sm slash-input"
             />
           </div>
 
@@ -390,9 +396,9 @@ async function confirmDelete() {
 
           <p v-if="formError" class="text-sm font-bold text-red-600">{{ formError }}</p>
 
-          <div class="flex justify-end gap-3 pt-2">
-            <button type="button" class="btn-secondary" @click="modalOpen = false">Annuler</button>
-            <button type="submit" :disabled="saving" class="btn-primary">
+          <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+            <button type="button" class="btn-secondary w-full sm:w-auto justify-center" @click="modalOpen = false">Annuler</button>
+            <button type="submit" :disabled="saving" class="btn-primary w-full sm:w-auto justify-center">
               {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
             </button>
           </div>

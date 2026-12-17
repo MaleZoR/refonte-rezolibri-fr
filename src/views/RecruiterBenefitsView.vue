@@ -25,7 +25,7 @@ import { jobFacets, independenceAssets, ecosystemTools, sponsorshipModel } from 
 
     <section class="py-16 bg-brand-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="slash-card p-6 sm:p-8 space-y-4">
+        <div class="slash-card p-5 sm:p-8 space-y-4">
           <h2 class="text-2xl font-extrabold text-brand-navy">5 facettes du métier de manager de carrières</h2>
           <ul class="space-y-3">
             <li v-for="item in jobFacets" :key="item" class="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
@@ -35,7 +35,7 @@ import { jobFacets, independenceAssets, ecosystemTools, sponsorshipModel } from 
           </ul>
         </div>
 
-        <div class="slash-card p-6 sm:p-8 space-y-4">
+        <div class="slash-card p-5 sm:p-8 space-y-4">
           <h2 class="text-2xl font-extrabold text-brand-navy">5 atouts de l'indépendance</h2>
           <ul class="space-y-3">
             <li v-for="item in independenceAssets" :key="item" class="flex items-start gap-2.5 text-sm text-slate-700 font-medium">
@@ -57,7 +57,7 @@ import { jobFacets, independenceAssets, ecosystemTools, sponsorshipModel } from 
           </div>
         </div>
 
-        <div class="rounded-2xl bg-gradient-to-r from-brand-navy to-brand-royal text-white p-8 space-y-5">
+        <div class="rounded-2xl bg-gradient-to-r from-brand-navy to-brand-royal text-white p-5 sm:p-8 space-y-5">
           <h2 class="text-2xl font-extrabold">Modèle collaboratif &amp; Parrainage</h2>
           <p class="text-slate-100 leading-relaxed">{{ sponsorshipModel.rule }}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -81,7 +81,7 @@ const pillars = [
                       target="_blank"
                       rel="noopener noreferrer"
                       :aria-label="`LinkedIn de ${m.name}`"
-                      class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-white text-brand-navy flex items-center justify-center shadow-lg hover:bg-brand-lime transition-colors"
+                      class="absolute bottom-2.5 right-2.5 w-11 h-11 rounded-full bg-white text-brand-navy flex items-center justify-center shadow-lg hover:bg-brand-lime transition-colors"
                     >
                       <Linkedin class="w-4 h-4" />
                     </a>
@@ -96,7 +96,7 @@ const pillars = [
             <RouterLink
               v-if="members.length > 2"
               to="/qui-sommes-nous"
-              class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-lime/60 transition-colors"
+              class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-lime/60 transition-colors"
             >
               <div class="flex -space-x-2">
                 <img
@@ -107,7 +107,7 @@ const pillars = [
                   class="w-9 h-9 rounded-full object-cover object-top border-2 border-brand-ink bg-brand-navy"
                 />
               </div>
-              <span class="text-xs font-bold text-slate-200">+ {{ members.length - 2 }} autres personnes au support</span>
+              <span class="min-w-0 text-xs font-bold text-slate-200">+ {{ members.length - 2 }} autres personnes au support</span>
               <ArrowRight class="w-4 h-4 text-brand-lime shrink-0" />
             </RouterLink>
           </div>
