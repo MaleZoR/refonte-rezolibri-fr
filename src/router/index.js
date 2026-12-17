@@ -16,6 +16,8 @@ import SendCvView from '../views/SendCvView.vue'
 import ContactView from '../views/ContactView.vue'
 import LegalView from '../views/LegalView.vue'
 import AdminView from '../views/AdminView.vue'
+import JobsView from '../views/JobsView.vue'
+import JobDetailView from '../views/JobDetailView.vue'
 
 const r = (path, name, component, title, description, props) => ({
   path,
@@ -27,6 +29,8 @@ const r = (path, name, component, title, description, props) => ({
 
 const routes = [
   r('/', 'home', HomeView, 'Rézolibri : votre allié pour réussir votre recherche d\'emploi', 'Démarrez votre carrière avec Rézolibri, le réseau de recrutement et de managers de carrières locaux.'),
+  r('/offres', 'jobs', JobsView, 'Offres d\'emploi en CDI, CDD et Intérim | Rézolibri', 'Consultez toutes nos offres d\'emploi en temps réel et postulez directement auprès d\'un Manager de carrières local Rézolibri.'),
+  r('/offres/:slug', 'job-detail', JobDetailView, 'Détail de l\'offre d\'emploi | Rézolibri', 'Consultez le détail de l\'offre et postulez en direct sur Rézolibri.'),
   r('/recruteurs', 'recruiters', RecruitersView, 'Localisez des recruteurs près de chez vous facilement | Rézolibri', 'Accédez à des fiches détaillées et la carte interactive des managers de carrières locaux.'),
   r('/recruteurs/:id', 'recruiter-detail', RecruiterDetailView, 'Manager de carrières Rézolibri', 'Fiche détaillée et contact direct de votre manager de carrières Rézolibri.'),
   r('/qui-sommes-nous', 'about', AboutView, 'Qui sommes-nous ? | Rézolibri', 'Découvrez l\'équipe et l\'histoire de Rézolibri — SASU COLIBRI SOLUTION RH à Doué-en-Anjou.'),

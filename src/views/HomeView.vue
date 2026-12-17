@@ -133,11 +133,9 @@ const contractOptions = [
 
 const filteredJobs = computed(() => jobs.value)
 
-const offersExternalUrl = computed(() => {
+const offersRoute = computed(() => {
   const q = jobFilterText.value.trim()
-  return q
-    ? `${siteConfig.externalLinks.offers}?keywords=${encodeURIComponent(q)}`
-    : siteConfig.externalLinks.offers
+  return q ? { path: '/offres', query: { q } } : { path: '/offres' }
 })
 
 function handleHeroSearch() {
@@ -584,9 +582,9 @@ function slideTeam(dir) {
             >
               Déposer mon CV
             </RouterLink>
-            <a :href="offersExternalUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              Chercher sur offres.rezolibri.fr
-            </a>
+            <RouterLink :to="offersRoute" class="btn-secondary">
+              Voir toutes nos offres
+            </RouterLink>
             <button type="button" class="text-sm font-bold text-brand-navy underline px-3" @click="jobFilterText = ''; jobFilterContract = ''">
               Réinitialiser
             </button>
@@ -594,12 +592,10 @@ function slideTeam(dir) {
         </div>
 
         <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <a
+          <RouterLink
             v-for="job in filteredJobs"
             :key="job.id"
-            :href="job.url"
-            target="_blank"
-            rel="noopener noreferrer"
+            :to="`/offres/${job.slug}`"
             class="slash-card p-5 flex items-center justify-between gap-4 group"
             @click="trackEvent('click_offer', '/', job.title)"
           >
@@ -612,19 +608,22 @@ function slideTeam(dir) {
                 <MapPin class="w-3.5 h-3.5 text-brand-pink" />
                 {{ job.location }}
               </p>
+              <p v-if="job.salaryLabel" class="text-[11px] font-bold text-brand-purple mt-1">
+                {{ job.salaryLabel }}
+              </p>
               <p v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="text-[11px] font-bold text-brand-royal mt-1">
                 Publiée par {{ recruiterByAgency[job.agencyUid].name }}
               </p>
             </div>
-            <ExternalLink class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
-          </a>
+            <ArrowRight class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
+          </RouterLink>
         </div>
 
         <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a :href="offersExternalUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <RouterLink :to="offersRoute" class="btn-primary">
             <span>Voir toutes les offres</span>
-            <ExternalLink class="w-4 h-4" />
-          </a>
+            <ArrowRight class="w-4 h-4" />
+          </RouterLink>
           <RouterLink to="/envoyer-mon-cv" class="btn-secondary">
             <span>Déposer mon CV</span>
             <ArrowRight class="w-4 h-4" />

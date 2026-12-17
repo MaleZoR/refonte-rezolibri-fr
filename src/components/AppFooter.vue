@@ -31,7 +31,7 @@ import { siteConfig } from '../data/siteConfig'
         <div>
           <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-lime mb-4">Candidats</h3>
           <ul class="space-y-2.5 text-sm text-slate-200">
-            <li><a :href="siteConfig.externalLinks.offers" target="_blank" rel="noopener noreferrer" class="hover:text-white">Consulter nos offres</a></li>
+            <li><RouterLink to="/offres" class="hover:text-white">Consulter nos offres</RouterLink></li>
             <li><RouterLink to="/envoyer-mon-cv" class="hover:text-white">Déposer mon CV</RouterLink></li>
             <li><RouterLink to="/recruteurs" class="hover:text-white">Trouver un manager de carrières</RouterLink></li>
             <li><RouterLink to="/espace-candidat-guide-emploi" class="hover:text-white">Guides pratiques emploi</RouterLink></li>

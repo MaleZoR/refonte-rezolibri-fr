@@ -12,7 +12,7 @@ export const siteConfig = {
   addressMain: '14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou',
   addressSecondary: '1 bis Avenue du Général Leclerc – Doué-la-Fontaine, 49700 Doué-en-Anjou',
   externalLinks: {
-    offers: 'https://offres.rezolibri.fr/',
+    offers: '/offres',
     simulator: 'https://simu.rezolibri.fr/?src=bouton-site',
   },
   socials: [
@@ -22,7 +22,7 @@ export const siteConfig = {
     { label: 'YouTube', url: 'https://www.youtube.com/@R%C3%A9zolibri' },
   ],
   navigation: [
-    { label: 'Trouver un job', to: '/envoyer-mon-cv' },
+    { label: 'Trouver un job', to: '/offres' },
     { label: 'Managers', to: '/recruteurs' },
     { label: 'Entreprises', to: '/espace-entreprises' },
     { label: 'Qui sommes-nous', to: '/qui-sommes-nous' },

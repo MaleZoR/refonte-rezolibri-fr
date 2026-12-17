@@ -420,18 +420,16 @@ onUnmounted(() => {
                 Les offres en cours de <HighlightWord variant="wing" tone="pink">{{ firstName }}</HighlightWord> ({{ recruiterJobs.length }})
               </h2>
             </div>
-            <a :href="siteConfig.externalLinks.offers" target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm shrink-0">
+            <RouterLink to="/offres" class="btn-secondary text-sm shrink-0">
               Voir toutes les offres
-            </a>
+            </RouterLink>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a
+            <RouterLink
               v-for="job in recruiterJobs"
               :key="job.id"
-              :href="job.url"
-              target="_blank"
-              rel="noopener noreferrer"
+              :to="`/offres/${job.slug}`"
               class="slash-card p-5 flex items-center justify-between gap-4 group"
               @click="trackEvent('click_offer', `/recruteurs/${recruiter.id}`, job.title)"
             >
@@ -445,8 +443,8 @@ onUnmounted(() => {
                   {{ job.location }}
                 </p>
               </div>
-              <ExternalLink class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
-            </a>
+              <ArrowRight class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
+            </RouterLink>
           </div>
         </div>
       </section>

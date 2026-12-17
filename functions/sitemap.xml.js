@@ -1,5 +1,6 @@
 const STATIC_PATHS = [
   '/',
+  '/offres',
   '/recruteurs',
   '/qui-sommes-nous',
   '/espace-entreprises',
