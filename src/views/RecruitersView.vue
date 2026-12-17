@@ -150,7 +150,7 @@ const filteredRecruiters = computed(() => {
 
     <section class="py-12 lg:py-16 bg-brand-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
           <FranceMap
             :recruiters="mapRecruiters"
             :selected-dept-code="activeDeptCode"
