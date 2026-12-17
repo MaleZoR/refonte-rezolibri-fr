@@ -24,6 +24,7 @@ function parseRecruiter(row) {
     email: row.email,
     phone: row.phone,
     linkedin: row.linkedin,
+    clicnworkAgencyUid: row.clicnwork_agency_uid || '',
     sortOrder: row.sort_order,
   }
 }

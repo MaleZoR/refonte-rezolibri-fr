@@ -18,13 +18,15 @@ const selectedMapDept = ref(null)
 const departments = ref(fallbackDepts)
 const expertiseDomains = ref(fallbackDomains)
 const recruiters = ref([])
+const jobsByAgency = ref({})
 const loading = ref(true)
 
 onMounted(async () => {
   try {
-    const [recRes, taxRes] = await Promise.all([
+    const [recRes, taxRes, jobsRes] = await Promise.all([
       fetch('/api/recruiters'),
       fetch('/api/taxonomies'),
+      fetch('/api/jobs?perPage=100'),
     ])
     const recData = await recRes.json()
     if (recRes.ok && recData.ok) recruiters.value = recData.recruiters || []
@@ -33,6 +35,15 @@ onMounted(async () => {
     if (taxRes.ok && taxData.ok) {
       if (taxData.departments?.length) departments.value = taxData.departments.map((d) => d.label)
       if (taxData.domains?.length) expertiseDomains.value = taxData.domains.map((d) => d.label)
+    }
+
+    const jobsData = await jobsRes.json()
+    if (jobsRes.ok && jobsData.ok) {
+      const counts = {}
+      for (const o of jobsData.offers || []) {
+        if (o.agencyUid) counts[o.agencyUid] = (counts[o.agencyUid] || 0) + 1
+      }
+      jobsByAgency.value = counts
     }
   } catch {
     recruiters.value = []
@@ -209,6 +220,12 @@ const filteredRecruiters = computed(() => {
                       <MapPin class="w-4 h-4 shrink-0" />
                       {{ rec.zone }}
                     </p>
+                    <span
+                      v-if="rec.clicnworkAgencyUid && jobsByAgency[rec.clicnworkAgencyUid]"
+                      class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-brand-limeSoft text-brand-ink border border-brand-lime text-[11px] font-extrabold"
+                    >
+                      {{ jobsByAgency[rec.clicnworkAgencyUid] }} offre(s) en cours
+                    </span>
                   </div>
                 </div>
 

@@ -13,10 +13,11 @@ function stripHtml(html) {
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url)
+  const agencyUid = url.searchParams.get('agencyUid') || ''
   const upstream = new URL('https://offres.rezolibri.fr/api/v1/offers')
 
-  const perPage = url.searchParams.get('perPage') || '18'
-  const page = url.searchParams.get('page') || '1'
+  const perPage = agencyUid ? '100' : url.searchParams.get('perPage') || '18'
+  const page = agencyUid ? '1' : url.searchParams.get('page') || '1'
   upstream.searchParams.set('perPage', perPage)
   upstream.searchParams.set('page', page)
 
@@ -27,10 +28,7 @@ export async function onRequestGet(context) {
 
   try {
     const res = await fetch(upstream.toString(), {
-      headers: {
-        Accept: 'application/json',
-        'User-Agent': 'Rezolibri-Web/1.0',
-      },
+      headers: { Accept: 'application/json', 'User-Agent': 'Rezolibri-Web/1.0' },
     })
     if (!res.ok) {
       return new Response(JSON.stringify({ ok: false, error: 'Source Clicnwork indisponible' }), {
@@ -40,7 +38,7 @@ export async function onRequestGet(context) {
     }
 
     const data = await res.json()
-    const offers = (data.offers || []).map((o) => ({
+    const mapped = (data.offers || []).map((o) => ({
       id: o.offerId,
       title: o.jobTitle,
       location: o.addressGeo || [o.addressZipCode, o.addressCity, o.addressCountry].filter(Boolean).join(' '),
@@ -50,27 +48,28 @@ export async function onRequestGet(context) {
       startDate: o.startDate || '',
       endDate: o.endDate || '',
       publishedAt: o.publishedAt || '',
+      agencyUid: o.uidChildAgency || '',
       slug: o.slug,
       url: `https://offres.rezolibri.fr/offres/${o.slug}`,
       excerpt: stripHtml(o.description).slice(0, 150),
     }))
 
+    const agencyUids = [...new Set(mapped.map((o) => o.agencyUid).filter(Boolean))]
+    const offers = agencyUid ? mapped.filter((o) => o.agencyUid === agencyUid) : mapped
+
     return new Response(
       JSON.stringify({
         ok: true,
-        total: data.total ?? offers.length,
+        total: agencyUid ? offers.length : (data.total ?? offers.length),
         page: data.page ?? 1,
         perPage: data.perPage ?? Number(perPage),
         totalPages: data.totalPages ?? 1,
-        facets: data.facets || {},
+        agencyUids,
         offers,
       }),
       {
         status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=180',
-        },
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=180' },
       }
     )
   } catch {

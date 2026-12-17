@@ -99,6 +99,14 @@ const stickerStyle = computed(() => {
   return { transform: `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)` }
 })
 
+const recruiterByAgency = computed(() => {
+  const map = {}
+  for (const r of recruiters.value) {
+    if (r.clicnworkAgencyUid) map[r.clicnworkAgencyUid] = r
+  }
+  return map
+})
+
 const contractOptions = [
   { label: 'Intérim', value: 'Interim' },
   { label: 'CDD', value: 'CDD' },
@@ -521,6 +529,9 @@ function slideTeam(dir) {
               <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
                 <MapPin class="w-3.5 h-3.5 text-brand-pink" />
                 {{ job.location }}
+              </p>
+              <p v-if="job.agencyUid && recruiterByAgency[job.agencyUid]" class="text-[11px] font-bold text-brand-royal mt-1">
+                Publiée par {{ recruiterByAgency[job.agencyUid].name }}
               </p>
             </div>
             <ExternalLink class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />

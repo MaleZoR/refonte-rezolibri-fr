@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { MapPin, Phone, Mail, ExternalLink, CheckCircle2, ChevronDown, ArrowRight, Sparkles } from 'lucide-vue-next'
+import { MapPin, Phone, Mail, ExternalLink, CheckCircle2, ChevronDown, ArrowRight, Sparkles, Briefcase } from 'lucide-vue-next'
 import HighlightWord from '../components/HighlightWord.vue'
 import RzSelect from '../components/ui/RzSelect.vue'
 import RzCheckbox from '../components/ui/RzCheckbox.vue'
@@ -12,6 +12,7 @@ import { recruiterReasons } from '../data/recruiters'
 const route = useRoute()
 const recruiter = ref(null)
 const others = ref([])
+const recruiterJobs = ref([])
 const loading = ref(true)
 const notFound = ref(false)
 const openFaq = ref(0)
@@ -139,6 +140,7 @@ async function fetchProfile(id) {
   loading.value = true
   notFound.value = false
   formSuccess.value = ''
+  recruiterJobs.value = []
   try {
     const res = await fetch(`/api/recruiters/${encodeURIComponent(id)}`)
     if (!res.ok) {
@@ -150,6 +152,12 @@ async function fetchProfile(id) {
     recruiter.value = data.recruiter
     others.value = data.others || []
     updateSeoAndJsonLd(data.recruiter)
+
+    if (data.recruiter?.clicnworkAgencyUid) {
+      const jobsRes = await fetch(`/api/jobs?agencyUid=${encodeURIComponent(data.recruiter.clicnworkAgencyUid)}`)
+      const jobsData = await jobsRes.json()
+      if (jobsRes.ok && jobsData.ok) recruiterJobs.value = jobsData.offers || []
+    }
   } catch {
     notFound.value = true
   } finally {
@@ -391,6 +399,50 @@ onUnmounted(() => {
                 {{ sending ? 'Envoi...' : `Envoyer à ${firstName}` }}
               </button>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFRES CLICNWORK DU MANAGER -->
+      <section v-if="recruiterJobs.length" class="py-14 bg-white border-b border-brand-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="section-tag mb-2">
+                <Briefcase class="w-4 h-4" />
+                Temps réel Clicnwork
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
+                Les offres en cours de <HighlightWord variant="wing" tone="pink">{{ firstName }}</HighlightWord> ({{ recruiterJobs.length }})
+              </h2>
+            </div>
+            <a :href="siteConfig.externalLinks.offers" target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm shrink-0">
+              Voir toutes les offres
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a
+              v-for="job in recruiterJobs"
+              :key="job.id"
+              :href="job.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slash-card p-5 flex items-center justify-between gap-4 group"
+              @click="trackEvent('click_offer', `/recruteurs/${recruiter.id}`, job.title)"
+            >
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase bg-brand-soft text-brand-navy mb-2">
+                  {{ job.contract }}
+                </span>
+                <h3 class="font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors">{{ job.title }}</h3>
+                <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                  <MapPin class="w-3.5 h-3.5 text-brand-pink" />
+                  {{ job.location }}
+                </p>
+              </div>
+              <ExternalLink class="w-5 h-5 text-slate-400 group-hover:text-brand-pink shrink-0" />
+            </a>
           </div>
         </div>
       </section>

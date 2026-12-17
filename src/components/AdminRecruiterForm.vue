@@ -6,14 +6,22 @@ import { departments as fallbackDepts, expertiseDomains as fallbackDomains } fro
 
 const departments = ref(fallbackDepts)
 const expertiseDomains = ref(fallbackDomains)
+const detectedAgencyUids = ref([])
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/taxonomies')
-    const data = await res.json()
-    if (res.ok && data.ok) {
+    const [taxRes, jobsRes] = await Promise.all([
+      fetch('/api/taxonomies'),
+      fetch('/api/jobs?perPage=100'),
+    ])
+    const data = await taxRes.json()
+    if (taxRes.ok && data.ok) {
       if (data.departments?.length) departments.value = data.departments.map((d) => d.label)
       if (data.domains?.length) expertiseDomains.value = data.domains.map((d) => d.label)
+    }
+    const jobsData = await jobsRes.json()
+    if (jobsRes.ok && jobsData.ok) {
+      detectedAgencyUids.value = jobsData.agencyUids || []
     }
   } catch {}
 })
@@ -35,6 +43,7 @@ const form = reactive({
   email: '',
   phone: '',
   linkedin: '',
+  clicnworkAgencyUid: '',
   sortOrder: 0,
   active: true,
   departments: [],
@@ -60,6 +69,7 @@ watch(
     form.email = r?.email || ''
     form.phone = r?.phone || ''
     form.linkedin = r?.linkedin || ''
+    form.clicnworkAgencyUid = r?.clicnworkAgencyUid || ''
     form.sortOrder = r?.sortOrder ?? 0
     form.active = r?.active ?? true
     form.departments = [...(r?.departments || [])]
@@ -206,6 +216,29 @@ async function saveRecruiter() {
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">LinkedIn URL</label>
             <input v-model="form.linkedin" type="url" class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 slash-input" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-brand-cream border border-brand-lavender/40 space-y-2.5">
+          <label class="block text-xs font-bold uppercase text-brand-navy">ID Agence Clicnwork (uidChildAgency)</label>
+          <input
+            v-model="form.clicnworkAgencyUid"
+            type="text"
+            placeholder="Ex : 1772475856839x344768434420022340"
+            class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-300 bg-white text-xs font-mono slash-input"
+          />
+          <div v-if="detectedAgencyUids.length" class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-500">Détectés sur offres.rezolibri.fr :</span>
+            <button
+              v-for="uid in detectedAgencyUids"
+              :key="uid"
+              type="button"
+              class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border transition-colors"
+              :class="form.clicnworkAgencyUid === uid ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-brand-royal border-brand-lavender hover:bg-brand-soft'"
+              @click="form.clicnworkAgencyUid = uid"
+            >
+              {{ uid }}
+            </button>
           </div>
         </div>
 

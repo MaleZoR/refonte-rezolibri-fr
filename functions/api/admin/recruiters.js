@@ -27,6 +27,7 @@ function parseRow(row) {
     email: row.email,
     phone: row.phone,
     linkedin: row.linkedin,
+    clicnworkAgencyUid: row.clicnwork_agency_uid || '',
     active: Boolean(row.active),
     sortOrder: row.sort_order,
     updatedAt: row.updated_at,
@@ -55,8 +56,8 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString()
   const id = `${slugify(body.name) || 'manager'}-${Date.now().toString(36)}`
   await context.env.DB.prepare(
-    `INSERT INTO recruiters (id, name, zone, departments, predilection, expertises, motto, bio, photo, email, phone, linkedin, active, sort_order, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO recruiters (id, name, zone, departments, predilection, expertises, motto, bio, photo, email, phone, linkedin, clicnwork_agency_uid, active, sort_order, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   )
     .bind(
       id,
@@ -71,6 +72,7 @@ export async function onRequestPost(context) {
       String(body.email || '').trim(),
       String(body.phone || '').trim(),
       String(body.linkedin || '').trim(),
+      String(body.clicnworkAgencyUid || '').trim(),
       body.active === false ? 0 : 1,
       Number(body.sortOrder || 0),
       now,
@@ -93,7 +95,7 @@ export async function onRequestPut(context) {
   const now = new Date().toISOString()
   await context.env.DB.prepare(
     `UPDATE recruiters
-     SET name = ?, zone = ?, departments = ?, predilection = ?, expertises = ?, motto = ?, bio = ?, photo = ?, email = ?, phone = ?, linkedin = ?, active = ?, sort_order = ?, updated_at = ?
+     SET name = ?, zone = ?, departments = ?, predilection = ?, expertises = ?, motto = ?, bio = ?, photo = ?, email = ?, phone = ?, linkedin = ?, clicnwork_agency_uid = ?, active = ?, sort_order = ?, updated_at = ?
      WHERE id = ?`
   )
     .bind(
@@ -108,6 +110,7 @@ export async function onRequestPut(context) {
       String(body.email || '').trim(),
       String(body.phone || '').trim(),
       String(body.linkedin || '').trim(),
+      String(body.clicnworkAgencyUid || '').trim(),
       body.active === false ? 0 : 1,
       Number(body.sortOrder || 0),
       now,
