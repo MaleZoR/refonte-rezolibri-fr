@@ -178,10 +178,12 @@ watch(
 onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
-  if (!reduced && !saveData) {
+  const slowNet = ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)
+  const isDesktop = window.innerWidth >= 768
+  if (isDesktop && !reduced && !saveData && !slowNet) {
     videoDelayTimer = setTimeout(() => {
       canLoadVideo.value = true
-    }, 450)
+    }, 1800)
   }
   loadRecruiters()
   loadJobs()
