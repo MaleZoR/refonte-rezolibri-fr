@@ -1,31 +1,24 @@
 # Rézolibri — Réseau de recrutement humain et local (SASU COLIBRI SOLUTION RH)
 
-> Rézolibri met en relation candidats, entreprises et managers de carrières indépendants partout en France pour des recrutements en intérim, CDD et CDI. Siège social : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou (SIREN 940 118 904, RCS Angers, code NAF 7820Z). Dirigeant : Fabrice Anger. Contact : 02 85 35 63 47 / contact@rezolibri.fr. Documentation complète pour IA : https://www.rezolibri.fr/llms-full.txt
+> Rézolibri met en relation candidats, entreprises et managers de carrières indépendants partout en France pour des recrutements en intérim, CDD et CDI. Siège social : 14 Pl. Théophane Vénard – Doué-la-Fontaine, 49700 Doué-en-Anjou (SIREN 940 118 904, RCS Angers, code NAF 7820Z). Dirigeant : Fabrice Anger. Contact : 02 85 35 63 47 / contact@rezolibri.fr. [Documentation complète pour IA](https://www.rezolibri.fr/llms-full.txt)
 
 ## Candidats
-- Offres d'emploi en direct (intérim, CDD, CDI, saisonnier) : https://www.rezolibri.fr/offres
-- Dépôt de CV et suivi personnalisé : https://www.rezolibri.fr/envoyer-mon-cv
-- Annuaire des managers de carrières locaux par département et secteur : https://www.rezolibri.fr/recruteurs
-- Guides pratiques recherche d'emploi : https://www.rezolibri.fr/espace-candidat-guide-emploi
+- [Offres d'emploi en direct](https://www.rezolibri.fr/offres) : intérim, CDD, CDI et saisonnier partout en France.
+- [Dépôt de CV et suivi personnalisé](https://www.rezolibri.fr/envoyer-mon-cv) : transmission directe aux managers locaux.
+- [Annuaire des managers de carrières locaux](https://www.rezolibri.fr/recruteurs) : recherche par département et secteur d'activité.
+- [Guides pratiques recherche d'emploi](https://www.rezolibri.fr/espace-candidat-guide-emploi) : conseils rédaction CV, entretiens et carrière.
 
 ## Entreprises
-- Espace Entreprises : https://www.rezolibri.fr/espace-entreprises
-- Solutions RH sur mesure : https://www.rezolibri.fr/espace-entreprises-nos-solutions
-  - Sourcing territorial : analyse en temps réel des bassins d'emploi et de la mobilité des candidats.
-  - CVthèque partagée : base de profils qualifiés et actualisés chaque jour par le collectif de managers.
-  - Accompagnement Off-Site : intervention ponctuelle d'un manager dans vos locaux pour mener les entretiens, sans engagement exclusif.
-  - Sourcing digital personnalisé : campagnes géolocalisées (TikTok, Instagram, LinkedIn), site carrière dédié et pré-qualification.
-- 7 domaines d'expertise : Bâtiment et Travaux publics, Industrie, Transport, Commerce, Hôtellerie et Restauration, Médical, Tertiaire.
+- [Espace Entreprises](https://www.rezolibri.fr/espace-entreprises) : présentation du réseau et des engagements RH.
+- [Solutions RH sur mesure](https://www.rezolibri.fr/espace-entreprises-nos-solutions) : sourcing territorial, CVthèque partagée, accompagnement Off-Site et sourcing digital personnalisé sur 7 domaines (BTP, Industrie, Transport, Commerce, Hôtellerie et Restauration, Médical, Tertiaire).
 
 ## Managers de carrières indépendants
-- Devenir manager de carrières indépendant : https://www.rezolibri.fr/espace-recruteurs
-- Avantages du réseau et modèle contractuel : https://www.rezolibri.fr/espace-recruteurs-les-avantages
-  - Modèle hybride : activité exercée sans local commercial et sans droit d'entrée, avec un pack mensuel fixe couvrant les outils (CRM, CVthèque, jobboards) et le support administratif du siège (contrats, paie et facturation intérim).
-  - Double levier de revenus : récurrence mensuelle des missions d'intérim (ETP) et honoraires de placement CDD/CDI.
-- Simulateur de revenus d'indépendant : https://www.rezolibri.fr/simulateur
-- Rejoindre le réseau des Colibris : https://www.rezolibri.fr/espace-recruteurs-rejoindre-le-reseau
+- [Devenir manager de carrières indépendant](https://www.rezolibri.fr/espace-recruteurs) : présentation du métier et du collectif.
+- [Avantages du réseau et modèle contractuel](https://www.rezolibri.fr/espace-recruteurs-les-avantages) : modèle hybride sans local commercial et sans droit d'entrée, pack mensuel fixe (CRM, CVthèque, jobboards, support siège) et double levier de revenus (ETP intérim + honoraires CDD/CDI).
+- [Simulateur de revenus d'indépendant](https://www.rezolibri.fr/simulateur) : estimation interactive des revenus nets mensuels et annuels.
+- [Rejoindre le réseau des Colibris](https://www.rezolibri.fr/espace-recruteurs-rejoindre-le-reseau) : processus d'intégration en 4 étapes.
 
 ## Réseau, Avis et Mentions
-- Qui sommes-nous et équipe siège : https://www.rezolibri.fr/qui-sommes-nous
-- Avis vérifiés : https://www.rezolibri.fr/donner-mon-avis
-- Mentions légales et RGPD : https://www.rezolibri.fr/mentions-legales
+- [Qui sommes-nous et équipe siège](https://www.rezolibri.fr/qui-sommes-nous) : histoire du réseau et présentation de l'équipe.
+- [Avis vérifiés](https://www.rezolibri.fr/donner-mon-avis) : témoignages clients, candidats et managers.
+- [Mentions légales et RGPD](https://www.rezolibri.fr/mentions-legales) : informations légales, politique de confidentialité et gestion des cookies.

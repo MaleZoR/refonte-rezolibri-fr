@@ -46,7 +46,7 @@ onUnmounted(() => observer?.disconnect())
     <span
       aria-hidden="true"
       class="hw-stabilo-bg absolute inset-0 rounded-xl shadow-sm"
-      :class="props.tone === 'lime' ? 'bg-brand-lime' : 'bg-brand-pink'"
+      :class="props.tone === 'lime' ? 'bg-brand-lime' : 'bg-[#C4167F]'"
     />
     <span class="relative z-10"><slot /></span>
   </span>

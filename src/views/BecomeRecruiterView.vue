@@ -139,7 +139,7 @@ onUnmounted(() => {
 
         <div class="lg:col-span-5 min-w-0 space-y-5 hero-line-enter hero-delay-2">
           <img
-            src="/images/rezolibri-recruteur01.png"
+            src="/images/rezolibri-recruteur01.webp"
             alt="Devenir manager de carrières indépendant Rézolibri"
             class="w-full h-64 object-cover rounded-3xl shadow-2xl border-4 border-white/20 will-change-transform"
             :style="mediaFloatStyle"

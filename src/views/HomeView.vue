@@ -295,7 +295,7 @@ function lineGradient(index) {
 
 const manifestoCards = [
   { num: '01', tag: 'Futurs Colibris', title: 'Devenez indépendant', desc: 'Zéro droit d\'entrée, outils Clicnwork & liberté totale.', to: '/espace-recruteurs', badgeClass: 'bg-brand-lime text-brand-ink' },
-  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres en direct & suivi local humain.', to: '/offres', badgeClass: 'bg-brand-pink text-white' },
+  { num: '02', tag: 'Candidats', title: 'Boostez votre carrière', desc: 'Offres en direct & suivi local humain.', to: '/offres', badgeClass: 'bg-[#C4167F] text-white' },
   { num: '03', tag: 'Entreprises', title: 'Recrutez les bons profils', desc: 'Sourcing territorial, CVthèque partagée & Off-Site.', to: '/espace-entreprises', badgeClass: 'bg-brand-navy text-white' },
 ]
 
@@ -504,7 +504,7 @@ function slideTeam(dir) {
           </div>
           <div
             :style="stickerStyle"
-            class="inline-flex items-center px-5 py-3 rounded-2xl bg-brand-pink text-white font-extrabold text-sm shadow-glow self-start"
+            class="inline-flex items-center px-5 py-3 rounded-2xl bg-[#C4167F] text-white font-extrabold text-sm shadow-glow self-start"
           >
             HUMAIN • PROXIMITÉ • RÉACTIVITÉ
           </div>

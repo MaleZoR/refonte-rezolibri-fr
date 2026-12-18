@@ -21,7 +21,7 @@ const displayMembers = computed(() => {
       name: 'Accompagnement dédié',
       role: 'Lancement & Développement',
       bio: 'Un interlocuteur à vos côtés pour démarrer sereinement et structurer votre activité locale.',
-      photo: '/images/rezolibri-recruteur01.png',
+      photo: '/images/rezolibri-recruteur01.webp',
       linkedin: '',
     },
     {
@@ -29,7 +29,7 @@ const displayMembers = computed(() => {
       name: 'Pôle Métiers & Outils',
       role: 'Formation & Back-office',
       bio: 'Contrats, paie, facturation et outils de sourcing gérés pour vous laisser 100 % sur le terrain.',
-      photo: '/images/rezolibri-recruteur-03.png',
+      photo: '/images/rezolibri-recruteur-03.webp',
       linkedin: '',
     },
   ]
