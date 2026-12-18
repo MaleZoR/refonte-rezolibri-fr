@@ -10,7 +10,7 @@ import { openPreferences } from '../utils/cookieConsent'
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-9 border-b border-white/15">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
-            <img src="/images/rezolibri-logo-footer.svg" alt="Rézolibri" class="h-9 w-auto" />
+            <img src="/images/rezolibri-logo-footer.svg" alt="Rézolibri" width="62" height="36" class="h-9 w-auto" />
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">
             Révélez votre potentiel, boostez votre avenir pro. Un accompagnement humain et local pour candidats, entreprises et managers de carrières.

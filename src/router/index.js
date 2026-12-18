@@ -2,25 +2,25 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { trackEvent } from '../utils/tracker'
 import { applyRouteSeo } from '../utils/seoMeta'
 import HomeView from '../views/HomeView.vue'
-import NotFoundView from '../views/NotFoundView.vue'
-import RecruitersView from '../views/RecruitersView.vue'
-import RecruiterDetailView from '../views/RecruiterDetailView.vue'
-import EnterpriseView from '../views/EnterpriseView.vue'
-import EnterpriseSolutionsView from '../views/EnterpriseSolutionsView.vue'
-import GuidesView from '../views/GuidesView.vue'
-import ArticleDetailView from '../views/ArticleDetailView.vue'
-import AboutView from '../views/AboutView.vue'
-import ReviewsView from '../views/ReviewsView.vue'
-import BecomeRecruiterView from '../views/BecomeRecruiterView.vue'
-import RecruiterBenefitsView from '../views/RecruiterBenefitsView.vue'
-import JoinNetworkView from '../views/JoinNetworkView.vue'
-import SendCvView from '../views/SendCvView.vue'
-import ContactView from '../views/ContactView.vue'
-import LegalView from '../views/LegalView.vue'
-import AdminView from '../views/AdminView.vue'
-import JobsView from '../views/JobsView.vue'
-import JobDetailView from '../views/JobDetailView.vue'
-import SimulatorView from '../views/SimulatorView.vue'
+const NotFoundView = () => import('../views/NotFoundView.vue')
+const RecruitersView = () => import('../views/RecruitersView.vue')
+const RecruiterDetailView = () => import('../views/RecruiterDetailView.vue')
+const EnterpriseView = () => import('../views/EnterpriseView.vue')
+const EnterpriseSolutionsView = () => import('../views/EnterpriseSolutionsView.vue')
+const GuidesView = () => import('../views/GuidesView.vue')
+const ArticleDetailView = () => import('../views/ArticleDetailView.vue')
+const AboutView = () => import('../views/AboutView.vue')
+const ReviewsView = () => import('../views/ReviewsView.vue')
+const BecomeRecruiterView = () => import('../views/BecomeRecruiterView.vue')
+const RecruiterBenefitsView = () => import('../views/RecruiterBenefitsView.vue')
+const JoinNetworkView = () => import('../views/JoinNetworkView.vue')
+const SendCvView = () => import('../views/SendCvView.vue')
+const ContactView = () => import('../views/ContactView.vue')
+const LegalView = () => import('../views/LegalView.vue')
+const AdminView = () => import('../views/AdminView.vue')
+const JobsView = () => import('../views/JobsView.vue')
+const JobDetailView = () => import('../views/JobDetailView.vue')
+const SimulatorView = () => import('../views/SimulatorView.vue')
 
 const r = (path, name, component, title, description, props) => ({
   path,

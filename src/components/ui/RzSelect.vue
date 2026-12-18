@@ -64,7 +64,7 @@ onUnmounted(() => {
   <div ref="rootRef" class="relative w-full">
     <button
       type="button"
-      :aria-label="props.ariaLabel"
+      :aria-label="props.ariaLabel ? `${props.ariaLabel} : ${currentLabel}` : undefined"
       :aria-expanded="open"
       class="w-full min-h-[48px] px-4 rounded-xl bg-white border-2 text-left text-base sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200"
       :class="open

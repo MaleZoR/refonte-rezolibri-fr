@@ -146,7 +146,7 @@ onUnmounted(() => {
                 {{ badgeFor(rev.audience).label }}
               </span>
 
-              <div class="flex items-center gap-0.5" :aria-label="`Note ${rev.rating} sur 5`">
+              <div role="img" class="flex items-center gap-0.5" :aria-label="`Note ${rev.rating} sur 5`">
                 <Star
                   v-for="i in 5"
                   :key="i"

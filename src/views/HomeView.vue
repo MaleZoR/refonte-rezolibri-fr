@@ -22,6 +22,7 @@ const heroVideoRef = ref(null)
 const karaokeRef = ref(null)
 const teamTrackRef = ref(null)
 const canLoadVideo = ref(false)
+const heroVideoSrc = ref('/videos/hero-rezolibri.mp4')
 const videoReady = ref(false)
 const videoPlaying = ref(false)
 let videoDelayTimer = null
@@ -179,11 +180,14 @@ onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
   const slowNet = ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)
-  const isDesktop = window.innerWidth >= 768
-  if (isDesktop && !reduced && !saveData && !slowNet) {
+  const isMobile = window.innerWidth < 768
+  heroVideoSrc.value = isMobile || saveData || slowNet
+    ? '/videos/hero-rezolibri-mobile.mp4'
+    : '/videos/hero-rezolibri.mp4'
+  if (!reduced) {
     videoDelayTimer = setTimeout(() => {
       canLoadVideo.value = true
-    }, 1800)
+    }, 1200)
   }
   loadRecruiters()
   loadJobs()
@@ -301,7 +305,7 @@ function slideTeam(dir) {
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"
-        src="/videos/hero-rezolibri.mp4"
+        :src="heroVideoSrc"
         poster="/images/rezolibri-hero01.webp"
         autoplay
         muted
@@ -364,6 +368,7 @@ function slideTeam(dir) {
       id="manifeste-karaoke"
       class="bg-brand-soft py-16 lg:py-24 border-b border-brand-lavender/40"
     >
+      <h2 class="sr-only">Notre manifeste</h2>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Colonne Gauche : Karaoké -->
         <div ref="karaokeRef" class="lg:col-span-7">
@@ -592,7 +597,7 @@ function slideTeam(dir) {
             <img v-if="art.image" :src="art.image" :alt="art.title" class="w-full h-48 object-cover" loading="lazy" />
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-xs font-bold text-brand-pink mb-2">{{ art.publishedDate }}</p>
+                <p class="text-xs font-bold text-brand-royal mb-2">{{ art.publishedDate }}</p>
                 <h3 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors leading-snug mb-2">{{ art.title }}</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">{{ art.excerpt }}</p>
               </div>
