@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { ArrowRight, Sparkles, CheckCircle2, Rocket, GraduationCap, Briefcase, Users } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, Sparkles, CheckCircle2, Rocket, GraduationCap, Briefcase, Users } from 'lucide-vue-next'
 import IncomeSimulator from '../components/IncomeSimulator.vue'
 import FaqTabs from '../components/FaqTabs.vue'
 import HighlightWord from '../components/HighlightWord.vue'
@@ -175,7 +175,85 @@ onUnmounted(() => {
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- MOBILE : CARTE INTERACTIVE UNIFIÉE SANS DOUBLON -->
+        <div class="lg:hidden space-y-4">
+          <div class="rounded-3xl bg-white border-2 border-brand-pink/30 shadow-xl overflow-hidden">
+            <div class="bg-brand-navy text-white p-6 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <span class="px-3 py-1 rounded-full bg-brand-lime text-brand-ink text-xs font-extrabold uppercase tracking-wider">
+                  Étape {{ journeySteps[activeStep].num }} / 04
+                </span>
+                <component :is="journeySteps[activeStep].icon" class="w-6 h-6 text-brand-pink" />
+              </div>
+
+              <div>
+                <p class="text-4xl font-black tracking-tight text-brand-lime">
+                  {{ journeySteps[activeStep].metric }}
+                </p>
+                <p class="text-xs font-extrabold uppercase tracking-widest text-slate-300 mt-1">
+                  {{ journeySteps[activeStep].metricLabel }}
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="h-2 rounded-full bg-white/15 overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-brand-pink via-brand-pinkLight to-brand-lime transition-all duration-300"
+                    :style="{ width: `${(activeStep + 1) * 25}%` }"
+                  />
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                  <button
+                    v-for="(step, idx) in journeySteps"
+                    :key="`mob-${step.num}`"
+                    type="button"
+                    class="min-h-[44px] py-1.5 rounded-xl text-xs font-extrabold transition-colors cursor-pointer"
+                    :class="activeStep === idx ? 'bg-brand-pink text-white shadow' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
+                    @click="activeStep = idx"
+                  >
+                    {{ step.num }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-3">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">
+                {{ journeySteps[activeStep].subtitle }}
+              </p>
+              <h3 class="text-xl font-extrabold text-brand-navy leading-snug">
+                {{ journeySteps[activeStep].title }}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                {{ journeySteps[activeStep].description }}
+              </p>
+
+              <div class="pt-3 flex items-center justify-between gap-2 border-t border-brand-soft">
+                <button
+                  type="button"
+                  :disabled="activeStep === 0"
+                  class="min-h-[44px] px-4 rounded-xl bg-brand-soft text-brand-navy text-xs font-extrabold inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
+                  @click="activeStep = Math.max(0, activeStep - 1)"
+                >
+                  <ArrowLeft class="w-4 h-4" />
+                  <span>Précédent</span>
+                </button>
+                <button
+                  type="button"
+                  :disabled="activeStep === journeySteps.length - 1"
+                  class="min-h-[44px] px-4 rounded-xl bg-brand-navy text-brand-lime text-xs font-extrabold inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
+                  @click="activeStep = Math.min(journeySteps.length - 1, activeStep + 1)"
+                >
+                  <span>Suivant</span>
+                  <ArrowRight class="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESKTOP : STICKY STORYTELLING -->
+        <div class="hidden lg:grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-28">
             <div class="rounded-3xl bg-brand-navy text-white p-7 sm:p-8 shadow-2xl border border-white/15 space-y-6">
               <div class="flex items-center justify-between gap-4">
