@@ -22,7 +22,7 @@ const heroVideoRef = ref(null)
 const karaokeRef = ref(null)
 const teamTrackRef = ref(null)
 const canLoadVideo = ref(false)
-const heroVideoSrc = ref('/videos/hero-rezolibri.mp4')
+const heroVideoBase = ref('/videos/hero-rezolibri')
 const videoReady = ref(false)
 const videoPlaying = ref(false)
 let videoDelayTimer = null
@@ -183,9 +183,9 @@ onMounted(() => {
   const saveData = Boolean(navigator.connection && navigator.connection.saveData)
   const slowNet = ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)
   const isMobile = window.innerWidth < 768
-  heroVideoSrc.value = isMobile || saveData || slowNet
-    ? '/videos/hero-rezolibri-mobile.mp4'
-    : '/videos/hero-rezolibri.mp4'
+  heroVideoBase.value = isMobile || saveData || slowNet
+    ? '/videos/hero-rezolibri-mobile'
+    : '/videos/hero-rezolibri'
   if (!reduced) {
     videoDelayTimer = setTimeout(() => {
       canLoadVideo.value = true
@@ -355,7 +355,6 @@ function slideTeam(dir) {
       <video
         v-if="canLoadVideo"
         ref="heroVideoRef"
-        :src="heroVideoSrc"
         poster="/images/rezolibri-hero01.webp"
         autoplay
         muted
@@ -370,7 +369,10 @@ function slideTeam(dir) {
         @playing="onVideoPlaying"
         @play="videoPlaying = true"
         @pause="videoPlaying = false"
-      />
+      >
+        <source :src="`${heroVideoBase}.webm`" type="video/webm" />
+        <source :src="`${heroVideoBase}.mp4`" type="video/mp4" />
+      </video>
       <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/85 via-brand-navy/65 to-brand-royal/55 pointer-events-none" />
       <div
         class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[36px] border-brand-pink/30 pointer-events-none will-change-transform"
