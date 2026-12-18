@@ -26,6 +26,8 @@ const heroVideoSrc = ref('/videos/hero-rezolibri.mp4')
 const videoReady = ref(false)
 const videoPlaying = ref(false)
 let videoDelayTimer = null
+let heroVideoObserver = null
+let userPausedVideo = false
 
 useRevealOnScroll(pageRef)
 const karaokeProgress = useKaraokeScroll(karaokeRef)
@@ -195,6 +197,23 @@ onMounted(() => {
   loadArticles()
   loadTaxonomies()
 
+  if (heroRef.value && typeof IntersectionObserver !== 'undefined') {
+    heroVideoObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting)
+        const v = heroVideoRef.value
+        if (!v) return
+        if (!visible) {
+          if (!v.paused) v.pause()
+        } else if (canLoadVideo.value && !userPausedVideo && v.paused) {
+          startHeroVideo()
+        }
+      },
+      { threshold: 0.05 }
+    )
+    heroVideoObserver.observe(heroRef.value)
+  }
+
   if (statsRef.value && typeof IntersectionObserver !== 'undefined') {
     statsObserver = new IntersectionObserver(
       (entries) => {
@@ -214,6 +233,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearTimeout(videoDelayTimer)
+  heroVideoObserver?.disconnect()
   statsObserver?.disconnect()
   animFrames.forEach((id) => cancelAnimationFrame(id))
   animFrames.clear()
@@ -247,10 +267,12 @@ function toggleHeroVideo() {
   const v = heroVideoRef.value
   if (!v) return
   if (v.paused) {
+    userPausedVideo = false
     v.muted = true
     videoReady.value = true
     v.play().catch(() => {})
   } else {
+    userPausedVideo = true
     v.pause()
   }
 }
@@ -327,7 +349,8 @@ function slideTeam(dir) {
         alt=""
         fetchpriority="high"
         decoding="async"
-        class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-500"
+        :class="videoReady ? 'opacity-0' : 'opacity-35'"
       />
       <video
         v-if="canLoadVideo"
@@ -340,7 +363,7 @@ function slideTeam(dir) {
         playsinline
         webkit-playsinline
         preload="auto"
-        class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none transform-gpu transition-opacity duration-700"
         :class="videoReady ? 'opacity-100' : 'opacity-0'"
         @loadeddata="onVideoReady"
         @canplay="onVideoReady"
@@ -361,7 +384,7 @@ function slideTeam(dir) {
         v-if="canLoadVideo"
         type="button"
         aria-label="Lire ou mettre en pause la vidéo"
-        class="absolute bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-brand-navy/80 hover:bg-brand-pink text-white border border-white/25 backdrop-blur flex items-center justify-center transition-colors shadow-lg cursor-pointer"
+        class="absolute bottom-5 right-5 z-20 w-12 h-12 rounded-full bg-brand-navy/85 hover:bg-brand-pink text-white border border-white/25 flex items-center justify-center transition-colors shadow-lg cursor-pointer"
         @click="toggleHeroVideo"
       >
         <Pause v-if="videoPlaying" class="w-4 h-4" />
@@ -369,7 +392,7 @@ function slideTeam(dir) {
       </button>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div class="max-w-3xl space-y-6">
-          <span class="hero-line-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
+          <span class="hero-line-enter inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/65 border border-white/20 text-xs font-extrabold uppercase tracking-wider text-brand-pinkSoft">
             <Sparkles class="w-4 h-4 text-brand-pink" />
             Votre réseau de recrutement humain &amp; local
           </span>

@@ -118,7 +118,7 @@ const barStyle = computed(() => {
   const bgR = lerpChannel(255, 65, t)
   const bgG = lerpChannel(255, 4, t)
   const bgB = lerpChannel(255, 131, t)
-  const bgA = lerp(0.96, 0.9, t).toFixed(3)
+  const bgA = lerp(0.97, 0.95, t).toFixed(3)
 
   const brR = lerpChannel(196, 255, t)
   const brG = lerpChannel(159, 77, t)
@@ -196,7 +196,7 @@ const burgerStyle = computed(() => {
 <template>
   <header class="fixed inset-x-0 z-50 pointer-events-none" :style="headerWrapperStyle">
     <div
-      class="relative mx-auto w-full backdrop-blur-[20px] flex items-center will-change-transform"
+      class="relative mx-auto w-full flex items-center will-change-transform"
       :class="headerRevealed ? 'pointer-events-auto' : 'pointer-events-none'"
       :style="barStyle"
     >
