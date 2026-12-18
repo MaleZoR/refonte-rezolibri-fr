@@ -57,13 +57,13 @@ export const STATIC_SEO_ROUTES = {
   ),
   '/espace-entreprises': r(
     'Solutions RH pour entreprises | Rézolibri',
-    'Découvrez le géosourcing, l\'Off-Site, la CVthèque partagée et le sourcing digital Rézolibri.',
+    'Découvrez le sourcing territorial, l\'Off-Site, la CVthèque partagée et le sourcing digital Rézolibri.',
     'Solutions RH territoriales pour les entreprises',
     'Recrutez plus vite grâce au sourcing territorial, à la CVthèque partagée, à l\'Off-Site sans engagement exclusif et aux campagnes sociales ciblées.'
   ),
   '/espace-entreprises-nos-solutions': r(
     'Nos solutions RH territoriales | Rézolibri',
-    'Géosourcing, CVthèque partagée, Off-Site sans exclusivité et sourcing social personnalisé.',
+    'Sourcing territorial, CVthèque partagée, Off-Site sans exclusivité et sourcing social personnalisé.',
     'Nos 4 solutions de recrutement B2B',
     'Sourcing territorial, CVthèque qualifiée en continu, intervention Off-Site sur site sans exclusivité et sourcing social (TikTok, Instagram, LinkedIn).'
   ),
@@ -111,9 +111,9 @@ export const STATIC_SEO_ROUTES = {
   ),
   '/simulateur': r(
     'Simulateur de revenus | Rézolibri',
-    'Estimez gratuitement votre chiffre d\'affaires et votre revenu net en tant que manager de carrières indépendant Rézolibri.',
+    'Estimez gratuitement votre chiffre d\'affaires et votre marge disponible en tant que manager de carrières indépendant Rézolibri.',
     'Simulateur de revenus d\'indépendant Rézolibri',
-    'Calculez en 3 étapes votre chiffre d\'affaires, vos charges réelles et votre revenu net d\'exploitation avec synthèse PDF personnalisée.'
+    'Calculez en 3 étapes votre chiffre d\'affaires, vos charges réelles et votre marge disponible avec synthèse PDF personnalisée.'
   ),
   '/envoyer-mon-cv': r(
     'Déposer mon CV | Rézolibri',
@@ -132,5 +132,5 @@ export const STATIC_SEO_ROUTES = {
 
 export function buildFallbackHtml(meta) {
   const bulletsHtml = (meta.bullets || []).length ? `<ul>${meta.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''
-  return `<main data-ssr-fallback="1"><h1>${escapeHtml(meta.h1 || meta.title)}</h1><p>${escapeHtml(meta.summary || meta.description)}</p>${bulletsHtml}<nav aria-label="Navigation principale"><a href="/offres">Offres d'emploi</a><a href="/recruteurs">Managers de carrières</a><a href="/espace-entreprises">Espace Entreprises</a><a href="/espace-recruteurs">Devenir manager</a><a href="/simulateur">Simulateur de revenus</a></nav></main>`
+  return `<style>@keyframes rz-fb-in{to{opacity:1}}[data-ssr-fallback]{min-height:100vh;background:#410483;color:#fff;padding:6rem 1.5rem;font-family:Figtree,system-ui,sans-serif}[data-ssr-fallback] .rz-fb-inner{max-width:64rem;margin:0 auto;opacity:0;animation:rz-fb-in .35s ease .4s forwards}[data-ssr-fallback] a{color:#A9FE00;margin-right:1rem}</style><main data-ssr-fallback="1"><div class="rz-fb-inner"><h1>${escapeHtml(meta.h1 || meta.title)}</h1><p>${escapeHtml(meta.summary || meta.description)}</p>${bulletsHtml}<nav aria-label="Navigation principale"><a href="/offres">Offres d'emploi</a><a href="/recruteurs">Managers de carrières</a><a href="/espace-entreprises">Espace Entreprises</a><a href="/espace-recruteurs">Devenir manager</a><a href="/simulateur">Simulateur de revenus</a></nav></div></main>`
 }
