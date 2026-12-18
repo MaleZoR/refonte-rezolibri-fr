@@ -330,7 +330,7 @@ const burgerStyle = computed(() => {
           </RouterLink>
         </nav>
 
-        <div class="bg-brand-cream border-t border-brand-soft p-4 space-y-2.5 pb-safe">
+        <div class="bg-brand-cream border-t border-brand-soft p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-2.5">
           <RouterLink
             :to="siteConfig.ctaNav.to"
             class="btn-primary w-full justify-center min-h-[48px] rounded-2xl whitespace-nowrap"
