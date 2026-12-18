@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { Menu, X, ArrowRight } from 'lucide-vue-next'
+import { Menu, X, ArrowRight, ChevronRight, Sparkles } from 'lucide-vue-next'
 import { siteConfig } from '../data/siteConfig'
 
 const route = useRoute()
@@ -290,40 +290,65 @@ const burgerStyle = computed(() => {
 
     <div
       v-if="mobileOpen"
-      class="lg:hidden max-w-7xl mx-auto mt-2 pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-[18px] border border-brand-lavender/40 px-4 py-5 pb-safe space-y-2 text-brand-navy shadow-2xl max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
+      class="lg:hidden fixed inset-0 bg-brand-navy/55 backdrop-blur-sm z-[-1] pointer-events-auto"
+      aria-hidden="true"
+      @click="mobileOpen = false"
+    />
+
+    <Transition
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0 -translate-y-2 scale-[0.98]"
+      enter-to-class="opacity-100 translate-y-0 scale-100"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100 translate-y-0 scale-100"
+      leave-to-class="opacity-0 -translate-y-2 scale-[0.98]"
     >
-      <RouterLink
-        v-for="item in siteConfig.navigation"
-        :key="item.to"
-        :to="item.to"
-        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold uppercase text-sm text-brand-navy/90 hover:bg-brand-soft"
-        @click="mobileOpen = false"
+      <div
+        v-if="mobileOpen"
+        class="lg:hidden max-w-7xl mx-auto mt-2.5 pointer-events-auto rounded-3xl bg-white border border-brand-lavender/50 text-brand-navy shadow-2xl overflow-hidden max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain"
       >
-        {{ item.label }}
-      </RouterLink>
-      <RouterLink
-        to="/contact"
-        class="flex items-center min-h-[48px] px-4 rounded-xl font-bold uppercase text-sm text-brand-navy/90 hover:bg-brand-soft"
-        @click="mobileOpen = false"
-      >
-        Contact
-      </RouterLink>
-      <div class="pt-2 grid grid-cols-2 gap-2.5">
-        <RouterLink
-          to="/simulateur?src=header-mobile"
-          class="inline-flex items-center justify-center min-h-[48px] px-3 sm:px-6 rounded-full border-2 border-brand-navy/25 text-brand-navy font-extrabold text-sm w-full active:scale-95 transition-transform"
-          @click="mobileOpen = false"
-        >
-          Simuler
-        </RouterLink>
-        <RouterLink
-          :to="siteConfig.ctaNav.to"
-          class="btn-primary w-full justify-center px-3 sm:px-6"
-          @click="mobileOpen = false"
-        >
-          <span>{{ siteConfig.ctaNav.label }}</span>
-        </RouterLink>
+        <nav class="divide-y divide-brand-soft/80 px-2 py-1.5" aria-label="Navigation mobile">
+          <RouterLink
+            v-for="item in siteConfig.navigation"
+            :key="item.to"
+            :to="item.to"
+            class="flex items-center justify-between min-h-[50px] px-4 rounded-xl font-extrabold text-[15px] text-brand-navy hover:bg-brand-soft/60 transition-colors"
+            active-class="bg-brand-soft text-brand-pink"
+            @click="mobileOpen = false"
+          >
+            <span>{{ item.label }}</span>
+            <ChevronRight class="w-4 h-4 text-brand-pink/70 shrink-0" />
+          </RouterLink>
+          <RouterLink
+            to="/contact"
+            class="flex items-center justify-between min-h-[50px] px-4 rounded-xl font-extrabold text-[15px] text-brand-navy hover:bg-brand-soft/60 transition-colors"
+            active-class="bg-brand-soft text-brand-pink"
+            @click="mobileOpen = false"
+          >
+            <span>Contact</span>
+            <ChevronRight class="w-4 h-4 text-brand-pink/70 shrink-0" />
+          </RouterLink>
+        </nav>
+
+        <div class="bg-brand-cream border-t border-brand-soft p-4 space-y-2.5 pb-safe">
+          <RouterLink
+            :to="siteConfig.ctaNav.to"
+            class="btn-primary w-full justify-center min-h-[48px] rounded-2xl whitespace-nowrap"
+            @click="mobileOpen = false"
+          >
+            <span>{{ siteConfig.ctaNav.label }}</span>
+            <ArrowRight class="w-4 h-4 shrink-0" />
+          </RouterLink>
+          <RouterLink
+            to="/simulateur?src=header-mobile"
+            class="w-full min-h-[48px] px-4 rounded-2xl bg-brand-navy text-brand-lime font-extrabold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap active:scale-95 transition-transform"
+            @click="mobileOpen = false"
+          >
+            <Sparkles class="w-4 h-4 shrink-0" />
+            <span>Simuler mes revenus</span>
+          </RouterLink>
+        </div>
       </div>
-    </div>
+    </Transition>
   </header>
 </template>
