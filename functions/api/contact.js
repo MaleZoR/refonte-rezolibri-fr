@@ -1,11 +1,13 @@
 import { getCorsHeaders } from './_lib/auth'
+import { consumeRateLimit } from './_lib/rateLimit'
 
-function jsonResponse(payload, status = 200, request = null) {
+function jsonResponse(payload, status = 200, request = null, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       ...getCorsHeaders(request, 'POST, OPTIONS'),
       'Content-Type': 'application/json; charset=utf-8',
+      ...extraHeaders,
     },
   })
 }
@@ -24,32 +26,42 @@ export async function onRequestPost(context) {
 
   // Honeypot anti-spam invisible
   if (body.website && String(body.website).trim() !== '') {
-    return jsonResponse({ ok: true, message: 'Votre demande a bien été transmise à l\'équipe Rézolibri.' }, 200)
+    return jsonResponse({ ok: true, message: 'Votre demande a bien été transmise à l\'équipe Rézolibri.' }, 200, context.request)
   }
 
-  const nom = String(body.nom || '').trim()
-  const email = String(body.email || '').trim()
-  const telephone = String(body.telephone || '').replace(/\D/g, '')
-  const message = String(body.message || body.demande || '').trim()
-  const type = String(body.type || 'contact').trim()
-  const recruiterId = String(body.recruiterId || '').trim()
-  const sujet = String(body.sujet || '').trim()
+  const rl = await consumeRateLimit(context.env?.DB, context.request, 'contact', 5, 15 * 60 * 1000)
+  if (!rl.allowed) {
+    return jsonResponse(
+      { ok: false, error: 'Trop de demandes envoyées. Merci de réessayer dans quelques minutes.' },
+      429,
+      context.request,
+      { 'Retry-After': String(rl.retryAfter) }
+    )
+  }
+
+  const nom = String(body.nom || '').trim().slice(0, 120)
+  const email = String(body.email || '').trim().slice(0, 160)
+  const telephone = String(body.telephone || '').replace(/\D/g, '').slice(0, 20)
+  const message = String(body.message || body.demande || '').trim().slice(0, 4000)
+  const type = String(body.type || 'contact').trim().slice(0, 40)
+  const recruiterId = String(body.recruiterId || '').trim().slice(0, 80)
+  const sujet = String(body.sujet || '').trim().slice(0, 160)
 
   if (nom.length < 2) {
-    return jsonResponse({ ok: false, error: 'Veuillez renseigner votre nom complet.' }, 400)
+    return jsonResponse({ ok: false, error: 'Veuillez renseigner votre nom complet.' }, 400, context.request)
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   if (!emailRegex.test(email)) {
-    return jsonResponse({ ok: false, error: 'Adresse e-mail invalide.' }, 400)
+    return jsonResponse({ ok: false, error: 'Adresse e-mail invalide.' }, 400, context.request)
   }
 
   if (telephone.length < 8) {
-    return jsonResponse({ ok: false, error: 'Numéro de téléphone invalide.' }, 400)
+    return jsonResponse({ ok: false, error: 'Numéro de téléphone invalide.' }, 400, context.request)
   }
 
   if (message.length < 3) {
-    return jsonResponse({ ok: false, error: 'Veuillez préciser votre demande.' }, 400)
+    return jsonResponse({ ok: false, error: 'Veuillez préciser votre demande.' }, 400, context.request)
   }
 
   const db = context.env?.DB
@@ -157,6 +169,7 @@ export async function onRequestPost(context) {
       type,
       message: 'Votre demande a bien été transmise à l\'équipe Rézolibri.',
     },
-    200
+    200,
+    context.request
   )
 }

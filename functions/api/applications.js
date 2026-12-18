@@ -1,4 +1,5 @@
 import { getCorsHeaders } from './_lib/auth'
+import { consumeRateLimit } from './_lib/rateLimit'
 
 const UPSTREAM = 'https://offres.rezolibri.fr/api/v1/applications'
 const DEFAULT_AGENCY = '1749133145266x811487441563156500'
@@ -8,20 +9,36 @@ export function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: getCorsHeaders(request, 'POST, OPTIONS') })
 }
 
-function jsonResp(payload, status = 200, request = null) {
-  return Response.json(payload, { status, headers: getCorsHeaders(request, 'POST, OPTIONS') })
+function jsonResp(payload, status = 200, request = null, extraHeaders = {}) {
+  return Response.json(payload, {
+    status,
+    headers: {
+      ...getCorsHeaders(request, 'POST, OPTIONS'),
+      ...extraHeaders,
+    },
+  })
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   let form
   try {
     form = await request.formData()
   } catch {
-    return jsonResp({ ok: false, error: 'Format de requête invalide.' }, 400)
+    return jsonResp({ ok: false, error: 'Format de requête invalide.' }, 400, request)
   }
 
   if (String(form.get('website') || '').trim() !== '') {
-    return jsonResp({ ok: true, message: 'Votre candidature a bien été transmise.' })
+    return jsonResp({ ok: true, message: 'Votre candidature a bien été transmise.' }, 200, request)
+  }
+
+  const rl = await consumeRateLimit(env?.DB, request, 'applications', 10, 60 * 60 * 1000)
+  if (!rl.allowed) {
+    return jsonResp(
+      { ok: false, error: 'Trop de candidatures envoyées. Merci de réessayer plus tard.' },
+      429,
+      request,
+      { 'Retry-After': String(rl.retryAfter) }
+    )
   }
 
   const offerId = String(form.get('offer_id') || '').trim()
@@ -34,13 +51,13 @@ export async function onRequestPost({ request }) {
   const cv = form.get('cv')
 
   if (firstName.length < 2 || lastName.length < 2) {
-    return jsonResp({ ok: false, error: 'Merci de renseigner votre prénom et votre nom.' }, 400)
+    return jsonResp({ ok: false, error: 'Merci de renseigner votre prénom et votre nom.' }, 400, request)
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return jsonResp({ ok: false, error: 'Adresse e-mail invalide.' }, 400)
+    return jsonResp({ ok: false, error: 'Adresse e-mail invalide.' }, 400, request)
   }
   if (phoneDigits.length < 8) {
-    return jsonResp({ ok: false, error: 'Numéro de téléphone invalide.' }, 400)
+    return jsonResp({ ok: false, error: 'Numéro de téléphone invalide.' }, 400, request)
   }
 
   const out = new FormData()
@@ -56,7 +73,7 @@ export async function onRequestPost({ request }) {
 
   if (cv && typeof cv === 'object' && typeof cv.arrayBuffer === 'function' && cv.size > 0) {
     if (cv.size > MAX_CV_BYTES) {
-      return jsonResp({ ok: false, error: 'Votre CV dépasse la taille maximale de 8 Mo.' }, 400)
+      return jsonResp({ ok: false, error: 'Votre CV dépasse la taille maximale de 8 Mo.' }, 400, request)
     }
     out.append('cv', cv, cv.name || 'cv.pdf')
   }
@@ -82,14 +99,14 @@ export async function onRequestPost({ request }) {
         data?.message ||
         data?.error ||
         'Impossible de transmettre votre candidature pour le moment.'
-      return jsonResp({ ok: false, error: String(errMsg) }, upstream.status >= 400 && upstream.status < 500 ? 400 : 502)
+      return jsonResp({ ok: false, error: String(errMsg) }, upstream.status >= 400 && upstream.status < 500 ? 400 : 502, request)
     }
 
     return jsonResp({
       ok: true,
       message: 'Votre candidature a bien été transmise au Manager de carrières en charge.',
-    })
+    }, 200, request)
   } catch {
-    return jsonResp({ ok: false, error: 'Service momentanément indisponible, merci de réessayer.' }, 502)
+    return jsonResp({ ok: false, error: 'Service momentanément indisponible, merci de réessayer.' }, 502, request)
   }
 }

@@ -1,7 +1,7 @@
 # Rapport d'Audit de Sécurité — REZOLIBRI (refonte-rezolibri-fr)
 
 **Date :** 2026-12-18  
-**Statut Global :** 🟠 Risques Élevés (0 secret exposé, 1 CVE SCA critique atténuée côté navigateur, 3 failles backend élevées)
+**Statut Global :** 🟡 Failles P0 Patchées (0 secret exposé, 3 failles élevées corrigées le 2026-12-18, reste P1/P2)
 
 ---
 
@@ -107,9 +107,9 @@
 
 ## 5. Plan d'Action Recommandé
 
-1. [ ] **P0 — Bloquer le bruteforce admin** : activer Cloudflare Turnstile ou un rate limiting strict sur `POST /api/admin/auth` et passer la comparaison de `ADMIN_PASSWORD` + signature HMAC en temps constant (`crypto.subtle.timingSafeEqual` ou double HMAC).
-2. [ ] **P0 — Verrouiller `functions/api/media/[key].js`** : forcer `X-Content-Type-Options: nosniff`, n'autoriser que les clés image attendues et une whitelist stricte de `Content-Type` (`image/png`, `image/jpeg`, `image/webp`).
-3. [ ] **P0 — Sécuriser `functions/api/simulator/lead.js` et formulaires publics** : recalculer les projections côté serveur (ou supprimer l'envoi libre de montants/PDF arbitraires), ajouter Turnstile/rate limiting Cloudflare et borner les champs texte + `pdfBase64`.
+1. [x] **P0 — Bloquer le bruteforce admin** : rate limiting D1 (5 essais / 15 min) + comparaison temps constant (`timingSafeEqualStr`) sur `POST /api/admin/auth` et cookie HMAC.
+2. [x] **P0 — Verrouiller `functions/api/media/[key].js`** : `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; sandbox`, `Cross-Origin-Resource-Policy: same-origin`, validation stricte de clé et whitelist `Content-Type` (`image/png`, `image/jpeg`, `image/webp`).
+3. [x] **P0 — Sécuriser `functions/api/simulator/lead.js` et formulaires publics** : recalcul serveur des projections, validation `pdfBase64` (`%PDF-`, max 1.5 Mo), bornes de longueur et rate limiting D1 sur `simulator/lead.js`, `contact.js`, `reviews.js` et `applications.js`.
 4. [ ] **P1 — Mettre à jour `jspdf` (`>= 4.2.1`) et `vite` (`>= 5.4.18`)** puis valider le build sur Cloudflare Pages.
 5. [ ] **P1 — Corriger les points modérés** : ancrer la regex du cookie dans `auth.js`, vérifier les magic bytes dans `admin/upload.js` et les extensions/MIME CV dans `applications.js` / `cv-parse.js`, filtrer les `:href` (`https?://`) côté front et `simulatorEmails.js`, masquer `err.message` sur les 500, passer `request` partout dans `contact.js` / `applications.js`, échapper le XML dans `sitemap.xml.js`, compléter `.gitignore`.
 6. [ ] **P2 — Durcissement** : retirer `email` de `jobs/[slug].js`, sécuriser `Number.isFinite` dans `admin/simulator/stats.js`, bloquer `//` dans `markdown.js`, ajouter `frame-ancestors 'none'` dans `public/_headers`.

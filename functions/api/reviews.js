@@ -1,4 +1,5 @@
 import { json } from './_lib/auth'
+import { consumeRateLimit } from './_lib/rateLimit'
 
 const ALLOWED_AUDIENCES = ['candidat', 'entreprise', 'manager']
 
@@ -45,11 +46,20 @@ export async function onRequestPost(context) {
     return json({ ok: true, message: 'Merci pour votre avis !' }, 200)
   }
 
-  const authorName = String(body.authorName || '').trim()
-  const authorRole = String(body.authorRole || '').trim()
+  const rl = await consumeRateLimit(context.env?.DB, context.request, 'reviews', 5, 60 * 60 * 1000)
+  if (!rl.allowed) {
+    return json(
+      { ok: false, error: 'Trop d’avis soumis. Merci de réessayer plus tard.' },
+      429,
+      { 'Retry-After': String(rl.retryAfter) }
+    )
+  }
+
+  const authorName = String(body.authorName || '').trim().slice(0, 120)
+  const authorRole = String(body.authorRole || '').trim().slice(0, 120)
   const audience = String(body.audience || '').trim()
   const rating = Number(body.rating)
-  const comment = String(body.comment || '').trim()
+  const comment = String(body.comment || '').trim().slice(0, 2000)
 
   if (authorName.length < 2) {
     return json({ ok: false, error: 'Nom requis (2 caractères minimum).' }, 400)

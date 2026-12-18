@@ -53,16 +53,31 @@ export function clearSessionCookie() {
   return `${COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`
 }
 
+export async function timingSafeEqualStr(a, b) {
+  const enc = new TextEncoder()
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(String(a ?? ''))),
+    crypto.subtle.digest('SHA-256', enc.encode(String(b ?? ''))),
+  ])
+  const bufA = new Uint8Array(hashA)
+  const bufB = new Uint8Array(hashB)
+  let diff = 0
+  for (let i = 0; i < bufA.length; i++) {
+    diff |= bufA[i] ^ bufB[i]
+  }
+  return diff === 0
+}
+
 export async function isAuthenticated(request, env) {
   if (!env?.ADMIN_SESSION_SECRET) return false
   const cookieHeader = request.headers.get('Cookie') || ''
-  const match = cookieHeader.match(new RegExp(`${COOKIE_NAME}=([^;]+)`))
+  const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${COOKIE_NAME}=([^;]+)`))
   if (!match) return false
   const [expStr, sig] = match[1].split('.')
   const exp = Number(expStr)
   if (!exp || !sig || Date.now() > exp) return false
   const expected = await hmacHex(env.ADMIN_SESSION_SECRET, expStr)
-  return sig === expected
+  return timingSafeEqualStr(sig, expected)
 }
 
 export async function requireAdmin(context) {
