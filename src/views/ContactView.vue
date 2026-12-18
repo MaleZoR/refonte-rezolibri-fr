@@ -100,23 +100,23 @@ async function handleSubmit() {
             <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
-                <input v-model="form.prenom" required type="text" autocomplete="given-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="contact-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
+                <input id="contact-prenom" v-model="form.prenom" required type="text" autocomplete="given-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                <input v-model="form.nom" required type="text" autocomplete="family-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="contact-nom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
+                <input id="contact-nom" v-model="form.nom" required type="text" autocomplete="family-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                <input v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="contact-email" class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
+                <input id="contact-email" v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                <input v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="contact-tel" class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
+                <input id="contact-tel" v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
             </div>
 
@@ -126,14 +126,14 @@ async function handleSubmit() {
                 <RzSelect v-model="form.sujet" :options="subjectOptions" placeholder="" aria-label="Sujet" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Localisation *</label>
-                <input v-model="form.localisation" required type="text" inputmode="text" autocomplete="address-level2" enterkeyhint="next" placeholder="Ville ou département" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="contact-loc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Localisation *</label>
+                <input id="contact-loc" v-model="form.localisation" required type="text" inputmode="text" autocomplete="address-level2" enterkeyhint="next" placeholder="Ville ou département" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Message *</label>
-              <textarea v-model="form.message" required rows="4" enterkeyhint="send" class="w-full p-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+              <label for="contact-msg" class="block text-xs font-bold uppercase text-slate-600 mb-1">Message *</label>
+              <textarea id="contact-msg" v-model="form.message" required rows="4" enterkeyhint="send" class="w-full p-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
             </div>
 
             <RzCheckbox v-model="form.rgpd">

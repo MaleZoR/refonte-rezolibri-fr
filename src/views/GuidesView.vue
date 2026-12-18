@@ -61,7 +61,7 @@ const filteredArticles = computed(() => {
             :key="tab.id"
             type="button"
             class="min-h-[48px] px-5 py-2.5 rounded-full font-bold text-sm transition-all"
-            :class="activeFilter === tab.id ? 'bg-brand-pink text-white shadow-lg' : 'bg-white/15 text-white hover:bg-white/25'"
+            :class="activeFilter === tab.id ? 'bg-[#C4167F] text-white shadow-lg' : 'bg-white/15 text-white hover:bg-white/25'"
             @click="activeFilter = tab.id"
           >
             {{ tab.label }}
@@ -100,7 +100,7 @@ const filteredArticles = computed(() => {
                   {{ cat }}
                 </span>
               </div>
-              <p class="text-xs font-bold text-brand-pink mb-1.5">{{ art.publishedDate }}</p>
+              <p class="text-xs font-bold text-[#C4167F] mb-1.5">{{ art.publishedDate }}</p>
               <h2 class="text-lg font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors leading-snug mb-2 break-words">
                 {{ art.title }}
               </h2>

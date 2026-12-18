@@ -77,7 +77,7 @@ async function handleSubmit() {
     <section class="bg-brand-navy text-white pt-32 pb-14 lg:pt-36 lg:pb-20">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
-          Donner votre <HighlightWord tone="pink">avis</HighlightWord>
+          Donner votre <HighlightWord tone="lime">avis</HighlightWord>
         </h1>
         <p class="mt-4 text-brand-soft/90 text-base sm:text-lg">
           Votre retour aide d'autres candidats, entreprises et managers à découvrir l'accompagnement Rézolibri.

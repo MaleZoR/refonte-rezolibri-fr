@@ -371,7 +371,7 @@ const steps = [
                     />
                     <div class="min-w-0">
                       <p class="text-sm font-extrabold text-brand-navy truncate">{{ selectedRecruiter.name }}</p>
-                      <p class="text-xs text-brand-pink font-semibold truncate">{{ selectedRecruiter.zone }}</p>
+                      <p class="text-xs text-[#C4167F] font-semibold truncate">{{ selectedRecruiter.zone }}</p>
                     </div>
                   </div>
                   <a

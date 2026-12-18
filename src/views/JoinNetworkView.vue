@@ -103,34 +103,34 @@ async function handleSubmit() {
             <input v-model="form.website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
-                <input v-model="form.nom" required type="text" autocomplete="family-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="join-nom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom *</label>
+                <input id="join-nom" v-model="form.nom" required type="text" autocomplete="family-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
-                <input v-model="form.prenom" required type="text" autocomplete="given-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
-                <input v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-                <input v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="join-prenom" class="block text-xs font-bold uppercase text-slate-600 mb-1">Prénom *</label>
+                <input id="join-prenom" v-model="form.prenom" required type="text" autocomplete="given-name" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Code postal *</label>
-                <input v-model="form.codePostal" required type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="join-email" class="block text-xs font-bold uppercase text-slate-600 mb-1">E-mail *</label>
+                <input id="join-email" v-model="form.email" required type="email" inputmode="email" autocomplete="email" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville *</label>
-                <input v-model="form.ville" required type="text" autocomplete="address-level2" enterkeyhint="done" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+                <label for="join-tel" class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
+                <input id="join-tel" v-model="form.telephone" required type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="join-cp" class="block text-xs font-bold uppercase text-slate-600 mb-1">Code postal *</label>
+                <input id="join-cp" v-model="form.codePostal" required type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" enterkeyhint="next" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
+              </div>
+              <div>
+                <label for="join-ville" class="block text-xs font-bold uppercase text-slate-600 mb-1">Ville *</label>
+                <input id="join-ville" v-model="form.ville" required type="text" autocomplete="address-level2" enterkeyhint="done" class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 text-base sm:text-sm slash-input" />
               </div>
             </div>
 
