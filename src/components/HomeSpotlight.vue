@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
                   <span class="text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                     Devenir recruteur indépendant
                   </span>
-                  <span class="text-white/30">•</span>
+                  <span class="hidden sm:inline text-white/30">•</span>
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-slate-100">
                     <MapPin class="w-3.5 h-3.5 text-brand-pink" />
                     Partout en France — 96 départements
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
                   <span class="text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                     {{ active.predilection || 'Multi-secteurs' }}
                   </span>
-                  <span class="text-white/30">•</span>
+                  <span class="hidden sm:inline text-white/30">•</span>
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-slate-100">
                     <MapPin class="w-3.5 h-3.5 text-brand-pink" />
                     {{ active.zone }}
@@ -298,22 +298,22 @@ onBeforeUnmount(() => {
           @focusin="paused = true"
           @focusout="paused = false"
         >
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex flex-nowrap items-center gap-2 sm:gap-2.5 overflow-x-auto py-1.5 px-1 max-w-full">
             <button
               v-for="(slide, idx) in slides"
               :key="slide.id"
               type="button"
               :aria-label="slide.isJoin ? 'Et si c\'était vous le prochain Manager de carrières ?' : `Afficher ${slide.name}`"
               :title="slide.isJoin ? 'Et si c\'était vous le prochain Manager de carrières ?' : slide.name"
-              class="rounded-full transition-all duration-300 cursor-pointer"
+              class="shrink-0 rounded-full transition-all duration-300 cursor-pointer"
               :class="idx === activeIdx ? 'ring-2 ring-brand-lime scale-110 opacity-100' : 'opacity-60 hover:opacity-100'"
               @click="goTo(idx)"
             >
               <span
                 v-if="slide.isJoin"
-                class="w-12 h-12 rounded-full border-2 border-dashed border-brand-lime/80 bg-brand-pink/25 text-brand-lime flex items-center justify-center"
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-dashed border-brand-lime/80 bg-brand-pink/25 text-brand-lime flex items-center justify-center"
               >
-                <UserPlus class="w-5 h-5" />
+                <UserPlus class="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
               <img
                 v-else-if="slide.photo"
@@ -321,11 +321,11 @@ onBeforeUnmount(() => {
                 :alt="slide.name"
                 loading="lazy"
                 decoding="async"
-                class="w-12 h-12 rounded-full object-cover object-top"
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover object-top"
               />
               <span
                 v-else
-                class="w-12 h-12 rounded-full bg-brand-royal text-white text-xs font-extrabold flex items-center justify-center"
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-royal text-white text-xs font-extrabold flex items-center justify-center"
               >
                 {{ slide.initials }}
               </span>

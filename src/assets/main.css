@@ -297,7 +297,9 @@
 
 @media (max-width: 767px) {
   .crisp-client .cc-1brb6,
-  .crisp-client [data-full-view="false"] {
+  .crisp-client [data-full-view="false"],
+  .crisp-client [data-visible="true"],
+  .crisp-client a[role="button"] {
     bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
