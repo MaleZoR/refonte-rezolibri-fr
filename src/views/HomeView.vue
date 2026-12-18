@@ -360,12 +360,11 @@ function slideTeam(dir) {
     <!-- BLOC MANIFESTE BENTO LUMINEUX RÉZOLIBRI -->
     <section
       id="manifeste-karaoke"
-      ref="karaokeRef"
       class="bg-brand-soft py-16 lg:py-24 border-b border-brand-lavender/40"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Colonne Gauche : Karaoké -->
-        <div class="lg:col-span-7">
+        <div ref="karaokeRef" class="lg:col-span-7">
           <div class="space-y-1.5">
             <p
               v-for="(line, idx) in karaokeLines"

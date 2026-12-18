@@ -61,7 +61,7 @@ export function useKaraokeScroll(containerRef) {
     if (!el) return
     const rect = el.getBoundingClientRect()
     const vh = window.innerHeight || 800
-    const raw = (vh * 0.78 - rect.top) / (rect.height + vh * 0.25)
+    const raw = (vh * 0.85 - rect.top) / Math.max(180, rect.height + vh * 0.35)
     progress.value = Math.max(0, Math.min(1, raw)) * 100
   }
   const onScroll = () => {
@@ -71,10 +71,12 @@ export function useKaraokeScroll(containerRef) {
   onMounted(() => {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
   })
   onUnmounted(() => {
     cancelAnimationFrame(raf)
     window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onScroll)
   })
   return progress
 }
