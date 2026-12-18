@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Briefcase, ArrowRight, ChevronLeft, ChevronRight, Users, Sparkles, ExternalLink, Play, Pause, MapPin, Layers } from 'lucide-vue-next'
 import FaqTabs from '../components/FaqTabs.vue'
@@ -187,7 +187,8 @@ onMounted(() => {
   if (!reduced) {
     videoDelayTimer = setTimeout(() => {
       canLoadVideo.value = true
-    }, 1200)
+      nextTick(() => startHeroVideo())
+    }, 600)
   }
   loadRecruiters()
   loadJobs()
@@ -218,10 +219,36 @@ onUnmounted(() => {
   animFrames.clear()
 })
 
+function startHeroVideo() {
+  const v = heroVideoRef.value
+  if (!v) return
+  v.muted = true
+  v.defaultMuted = true
+  v.playsInline = true
+  if (v.readyState >= 2) {
+    videoReady.value = true
+  }
+  v.play()?.catch(() => {})
+}
+
+function onVideoReady() {
+  videoReady.value = true
+  if (heroVideoRef.value?.paused) {
+    startHeroVideo()
+  }
+}
+
+function onVideoPlaying() {
+  videoReady.value = true
+  videoPlaying.value = true
+}
+
 function toggleHeroVideo() {
   const v = heroVideoRef.value
   if (!v) return
   if (v.paused) {
+    v.muted = true
+    videoReady.value = true
     v.play().catch(() => {})
   } else {
     v.pause()
@@ -311,10 +338,13 @@ function slideTeam(dir) {
         muted
         loop
         playsinline
-        preload="metadata"
+        webkit-playsinline
+        preload="auto"
         class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700"
         :class="videoReady ? 'opacity-100' : 'opacity-0'"
-        @canplay="videoReady = true"
+        @loadeddata="onVideoReady"
+        @canplay="onVideoReady"
+        @playing="onVideoPlaying"
         @play="videoPlaying = true"
         @pause="videoPlaying = false"
       />
