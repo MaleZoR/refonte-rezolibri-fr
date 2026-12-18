@@ -45,7 +45,7 @@ onUnmounted(() => {
 <template>
   <div class="min-h-screen min-h-dvh overflow-x-clip flex flex-col bg-brand-cream">
     <AppHeader />
-    <main class="flex-1">
+    <main class="flex-1 min-h-screen">
       <RouterView />
     </main>
     <AppFooter />

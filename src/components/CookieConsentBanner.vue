@@ -26,9 +26,10 @@ function closeWithoutChange() {
 </script>
 
 <template>
-  <aside
+  <div
     v-if="bannerOpen && !route.path.startsWith('/admin')"
     role="dialog"
+    aria-modal="false"
     aria-label="Gestion des cookies"
     class="fixed inset-x-3 sm:inset-x-auto sm:right-6 bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-6 z-[60] sm:max-w-lg rounded-3xl bg-brand-navy text-white border border-white/15 shadow-2xl p-5 sm:p-6 space-y-4"
   >
@@ -120,5 +121,5 @@ function closeWithoutChange() {
         Enregistrer mes choix
       </button>
     </div>
-  </aside>
+  </div>
 </template>

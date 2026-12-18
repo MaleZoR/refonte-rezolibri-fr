@@ -208,7 +208,7 @@ onUnmounted(() => {
                     :key="`mob-${step.num}`"
                     type="button"
                     class="min-h-[44px] py-1.5 rounded-xl text-xs font-extrabold transition-colors cursor-pointer"
-                    :class="activeStep === idx ? 'bg-brand-pink text-white shadow' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
+                    :class="activeStep === idx ? 'bg-[#C4167F] text-white shadow' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
                     @click="activeStep = idx"
                   >
                     {{ step.num }}
@@ -294,7 +294,7 @@ onUnmounted(() => {
                     :key="step.num"
                     type="button"
                     class="min-h-[44px] py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer"
-                    :class="activeStep === idx ? 'bg-brand-pink text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'"
+                    :class="activeStep === idx ? 'bg-[#C4167F] text-white' : 'bg-white/10 text-slate-300 hover:bg-white/20'"
                     @click="scrollToStep(idx)"
                   >
                     {{ step.num }}
@@ -318,7 +318,7 @@ onUnmounted(() => {
               <div class="flex items-start gap-4">
                 <span
                   class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 font-black text-base transition-colors"
-                  :class="activeStep === idx ? 'bg-brand-pink text-white' : 'bg-brand-soft text-brand-navy'"
+                  :class="activeStep === idx ? 'bg-[#C4167F] text-white' : 'bg-brand-soft text-brand-navy'"
                 >
                   {{ step.num }}
                 </span>

@@ -1,0 +1,53 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Rézolibri",
+    "identifier": "www.rezolibri.fr"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:rezolibri.fr:doc:llms-txt",
+      "displayName": "Rézolibri — Index IA (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://www.rezolibri.fr/llms.txt",
+      "description": "Présentation structurée du réseau de recrutement Rézolibri pour assistants et agents IA.",
+      "representativeQueries": [
+        "qu'est-ce que Rézolibri",
+        "trouver un recruteur indépendant Rézolibri"
+      ]
+    },
+    {
+      "identifier": "urn:air:rezolibri.fr:doc:llms-full",
+      "displayName": "Rézolibri — Documentation complète IA",
+      "type": "text/markdown",
+      "url": "https://www.rezolibri.fr/llms-full.txt",
+      "description": "Documentation détaillée des offres, solutions RH entreprises et modèle manager de carrières.",
+      "representativeQueries": [
+        "solutions RH entreprises Rézolibri",
+        "devenir manager de carrières indépendant Rézolibri"
+      ]
+    },
+    {
+      "identifier": "urn:air:rezolibri.fr:api:jobs",
+      "displayName": "Catalogue des offres d'emploi Rézolibri",
+      "type": "application/json",
+      "url": "https://www.rezolibri.fr/api/jobs",
+      "description": "Flux JSON temps réel des offres d'emploi CDI, CDD, intérim et saisonnier partout en France.",
+      "representativeQueries": [
+        "offres d'emploi intérim CDD CDI Rézolibri",
+        "postes disponibles près de chez moi Rézolibri"
+      ]
+    },
+    {
+      "identifier": "urn:air:rezolibri.fr:api:recruiters",
+      "displayName": "Annuaire des managers de carrières Rézolibri",
+      "type": "application/json",
+      "url": "https://www.rezolibri.fr/api/recruiters",
+      "description": "Liste des managers de carrières locaux Rézolibri par département et secteur d'expertise.",
+      "representativeQueries": [
+        "contacter un manager de carrières Rézolibri",
+        "recruteur local Rézolibri par département"
+      ]
+    }
+  ]
+}

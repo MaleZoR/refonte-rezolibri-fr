@@ -122,7 +122,7 @@ function handleTargetInput(e) {
             @input="(e) => emit('update:etp', parseFloat(e.target.value))"
           />
         </div>
-        <div class="flex justify-between text-xs font-bold text-slate-400 mt-1">
+        <div class="flex justify-between text-xs font-bold text-slate-600 mt-1">
           <span>0,5 ETP</span>
           <span>15 ETP</span>
           <span>30 ETP</span>
@@ -171,7 +171,7 @@ function handleTargetInput(e) {
       <div class="p-5 rounded-2xl bg-brand-soft/60 border border-brand-lavender/50">
         <p class="text-xs font-extrabold uppercase tracking-wider text-brand-royal">CA mensuel HT estimé</p>
         <p class="text-3xl font-black text-brand-navy mt-1">{{ caMensuel.toLocaleString('fr-FR') }} €</p>
-        <p class="text-xs text-slate-500 mt-1">Base {{ config.marginPerEtp }} € HT / ETP</p>
+        <p class="text-xs text-slate-700 mt-1">Base {{ config.marginPerEtp }} € HT / ETP</p>
       </div>
       <div class="p-5 rounded-2xl bg-brand-navy text-white">
         <p class="text-xs font-extrabold uppercase tracking-wider text-brand-lime">CA annuel HT estimé</p>

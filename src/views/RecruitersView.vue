@@ -249,7 +249,7 @@ const filteredRecruiters = computed(() => {
                   </div>
                   <div class="min-w-0">
                     <h2 class="text-xl font-extrabold text-brand-navy">{{ rec.name }}</h2>
-                    <p class="text-sm font-semibold text-brand-pink flex items-center gap-1 mt-0.5">
+                    <p class="text-sm font-semibold text-[#C4167F] flex items-center gap-1 mt-0.5">
                       <MapPin class="w-4 h-4 shrink-0" />
                       {{ rec.zone }}
                     </p>
@@ -263,7 +263,7 @@ const filteredRecruiters = computed(() => {
                 </div>
 
                 <div>
-                  <p class="text-xs font-extrabold uppercase text-slate-400">Prédilection</p>
+                  <p class="text-xs font-extrabold uppercase text-slate-600">Prédilection</p>
                   <p class="text-sm font-bold text-slate-800">{{ rec.predilection || 'Multi-secteurs' }}</p>
                 </div>
 

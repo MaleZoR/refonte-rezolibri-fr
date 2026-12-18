@@ -135,7 +135,7 @@ onMounted(async () => {
           >
             <img v-if="art.image" :src="art.image" :alt="art.title" class="w-full h-44 object-cover" loading="lazy" />
             <div class="p-5">
-              <p class="text-xs font-bold text-brand-pink mb-1">{{ art.publishedDate }}</p>
+              <p class="text-xs font-bold text-[#C4167F] mb-1">{{ art.publishedDate }}</p>
               <h3 class="font-extrabold text-brand-navy group-hover:text-brand-pink transition-colors text-base leading-snug">
                 {{ art.title }}
               </h3>

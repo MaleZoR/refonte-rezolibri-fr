@@ -57,7 +57,7 @@ onUnmounted(() => observer?.disconnect())
     class="relative inline-block font-display italic font-extrabold pb-2.5"
     :class="[
       { 'is-drawn': drawn },
-      props.tone === 'lime' ? 'text-brand-lime' : 'text-brand-pink',
+      props.tone === 'lime' ? 'text-brand-lime' : 'text-[#C4167F]',
     ]"
   >
     <span class="relative z-10"><slot /></span>
